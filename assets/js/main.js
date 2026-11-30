@@ -211,6 +211,7 @@
 
     let currentSlide = 0;
     let heroTransitionTimer = null;
+    let queuedHeroSlide = null;
     const discoveryHero = carousel.classList.contains('vmg-discovery-hero');
     const totalSlides = slides.length;
     let autoPlayTimer = null;
@@ -261,9 +262,11 @@
     // Function to show specific slide
     function showSlide(index) {
       index = getLoopedIndex(index);
+      if (discoveryHero && heroTransitionTimer !== null) { queuedHeroSlide = index; return; }
       const previousIndex = currentSlide;
       const animate = discoveryHero && previousIndex !== index && !prefersReducedMotion.matches;
       clearTimeout(heroTransitionTimer);
+      heroTransitionTimer = null;
       slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
       slides.forEach(slide => {
         slide.classList.remove('active');
@@ -297,8 +300,8 @@
         pair.hidden = !(active || exiting);
         pair.inert = !active;
         pair.setAttribute('aria-hidden', String(!active));
-        if (exiting) { void pair.offsetWidth; pair.classList.add('vmg-pair-exit'); }
-        if (active && animate) { void pair.offsetWidth; pair.classList.add('vmg-pair-enter'); }
+        if (exiting) pair.classList.add('vmg-pair-exit');
+        if (active && animate) pair.classList.add('vmg-pair-enter');
       });
       slides.forEach((slide, i) => {
         if (carousel.classList.contains('vmg-discovery-hero')) {
@@ -315,7 +318,11 @@
             pair.hidden = Number(pair.dataset.actionSlide) !== currentSlide + 1;
             pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
           });
-        }, 650);
+          heroTransitionTimer = null;
+          const queued = queuedHeroSlide;
+          queuedHeroSlide = null;
+          if (queued !== null && queued !== currentSlide) { showSlide(queued); restartAutoPlay(); }
+        }, 780);
       }
     }
 
@@ -505,7 +512,7 @@
     carousel.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a, button, input, select, textarea')) return;
-      if (discoveryHero && !e.target.closest('.carousel-container')) return;
+      if (discoveryHero && (heroTransitionTimer !== null || !e.target.closest('.carousel-container'))) return;
 
       stopAutoPlay();
       dragState = {
@@ -532,7 +539,7 @@
         e.preventDefault();
       }
 
-      if (dragState.hasMoved) {
+      if (dragState.hasMoved && !discoveryHero) {
         updateDragFrame(dx);
       }
     });
