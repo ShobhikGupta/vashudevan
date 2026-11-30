@@ -210,6 +210,8 @@
     const totalSlidesSpan = carousel.querySelector('.total-slides');
 
     let currentSlide = 0;
+    let heroTransitionTimer = null;
+    const discoveryHero = carousel.classList.contains('vmg-discovery-hero');
     const totalSlides = slides.length;
     let autoPlayTimer = null;
     let isHovering = false;
@@ -259,7 +261,10 @@
     // Function to show specific slide
     function showSlide(index) {
       index = getLoopedIndex(index);
-
+      const previousIndex = currentSlide;
+      const animate = discoveryHero && previousIndex !== index && !prefersReducedMotion.matches;
+      clearTimeout(heroTransitionTimer);
+      slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
       slides.forEach(slide => {
         slide.classList.remove('active');
         resetSlideStyle(slide);
@@ -287,6 +292,8 @@
       carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
         const active = Number(pair.dataset.actionSlide) === index + 1;
         pair.hidden = !active;
+        pair.classList.remove('vmg-pair-enter');
+        if (active && animate) { void pair.offsetWidth; pair.classList.add('vmg-pair-enter'); }
       });
       slides.forEach((slide, i) => {
         if (carousel.classList.contains('vmg-discovery-hero')) {
@@ -294,6 +301,14 @@
           slide.inert = i !== index;
         }
       });
+      if (animate) {
+        slides[previousIndex].classList.add('vmg-slide-exit');
+        slides[index].classList.add('vmg-slide-enter');
+        heroTransitionTimer = window.setTimeout(() => {
+          slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
+          carousel.querySelectorAll('.vmg-pair-enter').forEach(pair => pair.classList.remove('vmg-pair-enter'));
+        }, 650);
+      }
     }
 
     // Function to go to next slide
@@ -439,6 +454,7 @@
 
     function finishDrag(shouldCommit, direction) {
       if (!dragState) return;
+      if (discoveryHero) { dragState = null; showSlide(shouldCommit ? currentSlide + direction : currentSlide); startAutoPlay(); return; }
       const width = dragState.width || carousel.clientWidth || 1;
       const active = slides[currentSlide];
       const targetIndex = getLoopedIndex(currentSlide + direction);
@@ -481,6 +497,7 @@
     carousel.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a, button, input, select, textarea')) return;
+      if (discoveryHero && !e.target.closest('.carousel-container')) return;
 
       stopAutoPlay();
       dragState = {
