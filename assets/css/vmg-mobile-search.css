@@ -139,7 +139,7 @@
 .vmg-global-search-slot:empty,.vmg-global-search-dock:empty{display:none!important}
 .vmg-global-search-slot{min-width:0}
 .vmg-global-search-dock{padding:7px 12px 9px;background:#fff;border-top:1px solid #edf0f2}
-.vmg-hero-search-slot{position:absolute;left:13%;bottom:15%;width:min(440px,74%);z-index:8;min-height:42px}
+.vmg-hero-search-slot{position:relative;width:min(100%,440px);height:44px;min-height:44px;margin:16px 0 18px;z-index:8;flex:none}
 .vmg-hero-search-slot:empty{pointer-events:none}
 .vmg-hero-search-slot .vmg-global-search-trigger{box-shadow:0 3px 12px #09152533}
 .vmg-search-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#102339;margin:0 0 10px;font-weight:800}
@@ -167,16 +167,43 @@
 @media(min-width:992px){
  .vmg-global-search-slot{flex:0 1 300px!important;display:block;padding:5px 12px!important}
  .vmg-global-search-slot .vmg-global-search-trigger{height:36px}
- .vmg-mobile-search-dialog{inset:auto;top:var(--vmg-search-top,70px);right:var(--vmg-search-right,16px);width:min(540px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - var(--vmg-search-top,70px) - 12px);border:1px solid #dbe2e8;border-radius:8px;box-shadow:0 12px 36px #09152533}
+ .vmg-mobile-search-dialog{inset:auto;top:var(--vmg-search-top,70px);left:var(--vmg-search-left,12px);right:auto;width:min(540px,calc(100vw - 24px));height:auto;max-height:var(--vmg-search-height,560px);border:1px solid #dbe2e8;border-radius:8px;box-shadow:0 12px 36px #09152533}
  .vmg-mobile-search-head{padding:10px 14px}
  .vmg-mobile-search-topline{margin-bottom:8px}
 }
 @media(max-width:991px){
  .vmg-global-search-slot{display:none!important}
  .vmg-search-mobile-offset{padding-top:122px!important}
- .vmg-hero-search-slot{left:7%;width:86%;bottom:15%}
+ .vmg-hero-search-slot{width:min(100%,440px);margin:12px 0 14px}
  .vmg-econship-header .vmg-nav-brand-row>.nav-toggle{margin-left:auto!important}
  .vmg-search-docked.vmg-menu-open .vmg-global-search-dock{display:none}
  .vmg-mobile-search-dialog{background:#fff}
 }
 @media(prefers-reduced-motion:reduce){.vmg-global-search-example{transition:none!important}}
+
+/* Search QA: reserve hero space in normal flow, keep Tier 2 on one line. */
+.vmg-global-search-example{min-width:0}
+.vmg-hero-search-slot .vmg-global-search-trigger{height:44px}
+.home-view .home-main .home-hero .hero-overlay{box-sizing:border-box}
+.home-view .home-main .home-hero .overlay-ctas{margin-top:0!important}
+.vmg-mobile-search-dialog{background:#fff}
+.vmg-mobile-search-body{background:#fff;min-width:0}
+.vmg-mobile-search-dialog .vmg-mobile-search-block{margin-bottom:14px}
+.vmg-mobile-search-dialog .vmg-popular-row{gap:8px;padding-bottom:6px}
+.vmg-mobile-search-dialog .vmg-popular-item{flex-basis:72px}
+.vmg-mobile-search-dialog .vmg-popular-item img{width:60px;height:46px}
+@media(min-width:992px){
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(210px,300px)!important;align-items:center;min-height:54px;gap:0}
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul>li.vmg-global-search-slot{grid-column:7;grid-row:1;padding:5px 0 5px 8px!important}
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul>li>a{padding-inline:6px!important;font-size:clamp(12px,1vw,15px)}
+ .vmg-mobile-search-dialog{position:fixed;bottom:auto;right:auto;z-index:1400;max-height:var(--vmg-search-height,560px);overflow:hidden}
+ .home-view .home-main .home-hero,.home-view .home-main .home-hero .carousel-container{min-height:clamp(680px,86svh,820px)!important;max-height:none!important}
+ .home-view .home-main .home-hero .hero-overlay{padding-block:42px 72px!important}
+}
+@media(min-width:992px) and (max-width:1199px){
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(180px,230px)!important}
+}
+@media(max-width:991px){
+ .home-view .home-main .home-hero,.home-view .home-main .home-hero .carousel-container{min-height:clamp(670px,92svh,820px)!important;max-height:none!important}
+ .vmg-global-search-dock .vmg-global-search-trigger{height:40px}
+}
