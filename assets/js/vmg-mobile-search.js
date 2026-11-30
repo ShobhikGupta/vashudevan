@@ -116,7 +116,7 @@
     var placeFrame=0;function schedulePlace(){if(!placeFrame)placeFrame=requestAnimationFrame(function(){placeFrame=0;place();});}place();window.addEventListener('scroll',schedulePlace,{passive:true});window.addEventListener('resize',schedulePlace,{passive:true});if(hero)new MutationObserver(schedulePlace).observe(hero,{subtree:true,attributes:true,attributeFilter:['class']});
     var examples=["6063 Extrusions (TOTO)","6061 Truck Wheels (TROMA)","Used Beverage Cans (TALDON) (UBC)","Bare Bright Wire (BARLEY)","#1 Copper (BERRY/CANDY)","HMS 1 & 2","304 Solids (SABOT)","Yellow Brass (HONEY)","Cast Aluminum (TENSE)","ZORBA","316 Solids","EC Wire (TALON)","#2 Copper (BIRCH/CLIFF)","304 Turnings (ULTRA)","Aluminum Extrusions (TATA)","Red Brass (EBONY)","ZURIK","PNS","Mixed Motors (ELMO)","Drained Lead Acid Batteries (RAINS)","AC Compressors"];
     var example=button.querySelector('.vmg-global-search-example'),exampleIndex=0;example.textContent='Search for “'+examples[0]+'”';
-    function roll(){if(!opened&&!document.hidden&&document.activeElement!==button&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){example.classList.add('vmg-example-leave');setTimeout(function(){exampleIndex=(exampleIndex+1)%examples.length;example.textContent='Search for “'+examples[exampleIndex]+'”';example.classList.remove('vmg-example-leave');example.classList.add('vmg-example-enter');requestAnimationFrame(function(){requestAnimationFrame(function(){example.classList.remove('vmg-example-enter');});});},240);}setTimeout(roll,1390);}setTimeout(roll,1150);
+    function roll(){if(!opened&&!directoryQuery()&&!document.hidden&&document.activeElement!==button&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){example.classList.add('vmg-example-leave');setTimeout(function(){exampleIndex=(exampleIndex+1)%examples.length;example.textContent='Search for “'+examples[exampleIndex]+'”';example.classList.remove('vmg-example-leave');example.classList.add('vmg-example-enter');requestAnimationFrame(function(){requestAnimationFrame(function(){example.classList.remove('vmg-example-enter');});});},240);}setTimeout(roll,1390);}setTimeout(roll,1150);
     var dialog=el('div','vmg-mobile-search-dialog');
     dialog.id='vmg-mobile-search-dialog';
     dialog.setAttribute('role','dialog');
@@ -151,6 +151,27 @@
     dialog.append(head,body);
     document.body.appendChild(dialog);
     var opened=false,snapshot=[],lastFocus=null,restoreScroll=0,pushed=false;
+    var directoryInput=document.getElementById('product-search');
+    function directoryQuery(){return directoryInput?directoryInput.value.trim():'';}
+    function syncDirectory(value,writeUrl){
+      if(!directoryInput)return;
+      value=String(value||'').slice(0,120);
+      directoryInput.value=value;
+      directoryInput.dispatchEvent(new Event('input',{bubbles:true}));
+      if(writeUrl){var url=new URL(location.href);if(value.trim())url.searchParams.set('q',value.trim());else url.searchParams.delete('q');history.replaceState(history.state,'',url);}
+      if(!opened)example.textContent=value.trim()||'Search for “'+examples[exampleIndex]+'”';
+    }
+    function submitSearch(){
+      var q=input.value.trim().slice(0,120);
+      if(directoryInput){
+        if(pushed){var state=Object.assign({},history.state);delete state.vmgSearchOverlay;history.replaceState(state,'',location.href);}
+        close(true);syncDirectory(q,true);
+        var target=document.getElementById('vmg-results-title')||document.getElementById('main-products-grid');
+        if(target&&q){var section=document.querySelector('.vmg-products-directory');if(section)section.scrollIntoView({block:'start',behavior:'auto'});}
+      }else if(q){location.assign('/products/?q='+encodeURIComponent(q));}
+    }
+    document.addEventListener('vmg:directory-query-reset',function(){if(!directoryInput)return;input.value='';syncDirectory('',true);if(opened)render();});
+    document.addEventListener('vmg:directory-browse',function(){if(!opened)open();input.value='';render();});
     var products=null,error=null,activeTab='products',limit=20;
     function setBody(){
       snapshot=[];
@@ -176,6 +197,7 @@
       dialog.setAttribute('aria-hidden','true');
       button.setAttribute('aria-expanded','false');
       restoreBody();
+      if(directoryInput)example.textContent=directoryQuery()||'Search for “'+examples[exampleIndex]+'”';
       if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
       if(!fromHistory&&pushed&&history.state&&history.state.vmgSearchOverlay===true){
         pushed=false;history.back();
@@ -196,7 +218,7 @@
       dialog.setAttribute('aria-modal',String(!desktop));
       if(desktop){currentSlot.appendChild(field);button.classList.add('vmg-trigger-replaced');positionDialog();}
       button.setAttribute('aria-expanded','true');
-      input.value='';activeTab='products';limit=20;render();
+      input.value=directoryQuery();activeTab='products';limit=20;render();
       requestAnimationFrame(function(){if(opened)input.focus({preventScroll:true});});
       if(window.innerWidth<992)try{
         var previous=history.state&&typeof history.state==='object'?history.state:{};
@@ -266,6 +288,7 @@
         if(rows.length>limit){var more=el('button','vmg-mobile-search-more','Show more results');more.type='button';more.onclick=function(){limit+=20;render();};body.appendChild(more);}
         if(relevantGuides.length){var res=group('Knowledge Guides',relevantGuides.length);relevantGuides.forEach(function(g){res.appendChild(makeLink({title:g.name,meta:'VMG Resources',href:g.href,query:query}));});body.appendChild(res);}
       }
+      var viewAll=el('button','vmg-mobile-search-more vmg-search-view-all','View All Results →');viewAll.type='button';viewAll.onclick=submitSearch;body.appendChild(viewAll);
       landing();
     }
     function load(){
@@ -277,14 +300,14 @@
     new MutationObserver(function(){if(opened&&document.querySelector('.opening-popup-overlay'))close(false);}).observe(document.body,{childList:true});
     button.addEventListener('click',open);
     closeButton.addEventListener('click',function(){close(false);});
-    clearButton.addEventListener('click',function(){input.value='';render();input.focus();});
-    input.addEventListener('input',function(){activeTab='products';limit=20;render();});
+    clearButton.addEventListener('click',function(){input.value='';if(directoryInput)syncDirectory('',window.innerWidth>=992);render();input.focus();});
+    input.addEventListener('input',function(){activeTab='products';limit=20;if(directoryInput&&window.innerWidth>=992)syncDirectory(input.value,true);render();});
     document.addEventListener('keydown',function(event){
       if(!opened||(!dialog.contains(event.target)&&!field.contains(event.target)))return;
       if(event.key==='Escape'){
         event.preventDefault();event.stopPropagation();close(false);return;
       }
-      if(event.key==='Enter'&&event.target===input){var firstResult=body.querySelector('.vmg-mobile-search-result');if(firstResult){event.preventDefault();firstResult.click();}return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();if(input.value.trim()||directoryInput)submitSearch();return;}
       if(event.key==='ArrowDown'&&event.target===input){var firstLink=body.querySelector('.vmg-mobile-search-result,.vmg-popular-item');if(firstLink){event.preventDefault();firstLink.focus();}return;}
       if(event.key!=='Tab'||window.innerWidth>=992)return;
       var focusable=Array.from(dialog.querySelectorAll('button:not([hidden]):not([disabled]), a[href], input:not([disabled])'))
@@ -294,7 +317,8 @@
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     });
-    window.addEventListener('popstate',function(){if(opened)close(true);});
+    window.addEventListener('popstate',function(){if(opened)close(true);if(directoryInput)syncDirectory(new URLSearchParams(location.search).get('q')||'',false);});
+    if(directoryInput){example.textContent=directoryQuery()||example.textContent;}
     var wasMobile=window.innerWidth<992;window.addEventListener('resize',function(){var mobile=window.innerWidth<992;if(opened&&mobile!==wasMobile)close(false);else if(opened&&!mobile)positionDialog();wasMobile=mobile;},{passive:true});
     document.addEventListener('click',function(event){
       if(!opened)return;
