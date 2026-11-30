@@ -284,6 +284,16 @@
       }
 
       currentSlide = index;
+      carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
+        const active = Number(pair.dataset.actionSlide) === index + 1;
+        pair.hidden = !active;
+      });
+      slides.forEach((slide, i) => {
+        if (carousel.classList.contains('vmg-discovery-hero')) {
+          slide.setAttribute('aria-hidden', String(i !== index));
+          slide.inert = i !== index;
+        }
+      });
     }
 
     // Function to go to next slide
@@ -299,7 +309,7 @@
     // Function to start auto-play
     function startAutoPlay() {
       stopAutoPlay();
-      if (prefersReducedMotion.matches || document.hidden || isHovering) return;
+      if (prefersReducedMotion.matches || document.hidden || isHovering || carousel.contains(document.activeElement) || document.body.classList.contains('vmg-global-search-open')) return;
 
       autoPlayTimer = window.setTimeout(() => {
         nextSlide();
@@ -363,6 +373,12 @@
       isHovering = false;
       startAutoPlay();
     });
+
+    carousel.addEventListener('focusin', stopAutoPlay);
+    carousel.addEventListener('focusout', () => { window.setTimeout(startAutoPlay, 0); });
+    if (carousel.classList.contains('vmg-discovery-hero')) {
+      new MutationObserver(() => { if (document.body.classList.contains('vmg-global-search-open')) stopAutoPlay(); else startAutoPlay(); }).observe(document.body, {attributes:true,attributeFilter:['class']});
+    }
 
     // Only pause auto-play when page is not visible (tab switch), not when scrolling
     document.addEventListener('visibilitychange', () => {
