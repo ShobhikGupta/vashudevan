@@ -492,3 +492,23 @@
  .home-view .home-main .vmg-discovery-hero .carousel-next::after{right:17px}
 }
 @media(prefers-reduced-motion:reduce){.vmg-search-name{transition:none!important}}
+
+/* Unified inset submit controls and exact desktop dropdown alignment. */
+.vmg-mobile-search-field{padding:4px 5px 4px 12px;gap:7px;box-sizing:border-box;border-radius:999px}
+.vmg-mobile-search-field .vmg-search-submit{flex:none;align-self:center;border:0;border-radius:999px;background:#b87943;color:white;font:700 12px/1 Manrope,Arial,sans-serif;padding:0 15px;height:32px;cursor:pointer}
+.vmg-mobile-search-field .vmg-search-submit:hover{background:#9e6739}
+.vmg-mobile-search-field .vmg-mobile-search-clear{width:24px;min-width:24px}
+.vmg-mobile-search-field .vmg-mobile-search-input{height:100%;min-height:0}
+@media(min-width:992px){
+ .vmg-mobile-search-dialog{width:var(--vmg-search-width,540px)!important;max-width:none!important}
+ .vmg-global-search-slot .vmg-mobile-search-field{padding:3px 4px 3px 10px;border-radius:6px}
+ .vmg-global-search-slot .vmg-search-submit{height:26px;padding:0 10px;font-size:11px}
+ .vmg-hero-search-slot .vmg-mobile-search-field{padding:5px 6px 5px 16px}
+ .vmg-hero-search-slot .vmg-search-submit{height:38px;padding:0 20px;font-size:13px}
+}
+@media(max-width:991px){
+ .vmg-mobile-search-field .vmg-search-submit{height:36px;padding:0 12px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-top:14px!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{border-top:0}
+ .site-header.vmg-econship-header{border-bottom:1px solid #e5e9ed!important;box-shadow:0 3px 12px rgba(8,23,38,.09)!important}
+}
