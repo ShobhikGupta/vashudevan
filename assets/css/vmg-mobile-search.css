@@ -2,7 +2,7 @@
    No React/Tailwind dependency and no changes to desktop navigation. */
 .vmg-mobile-search-trigger{display:none}
 .vmg-mobile-search-dialog[hidden]{display:none!important}
-@media(max-width:991px){
+@media(min-width:0px){
  .vmg-econship-header .vmg-nav-brand-row>.vmg-mobile-search-trigger{
   display:inline-flex!important;flex:0 0 44px;width:44px;height:44px;min-width:44px;
   align-items:center;justify-content:center;margin-left:auto!important;margin-right:0!important;
@@ -126,9 +126,57 @@
  .vmg-econship-header .vmg-nav-brand-row>.vmg-mobile-search-trigger{width:42px;min-width:42px;flex-basis:42px}
  .vmg-econship-header .vmg-nav-brand-row>.logo span{max-width:calc(100vw - 143px)}
 }
-@media(min-width:992px){
- .vmg-mobile-search-dialog{display:none!important}
-}
+
 @media(prefers-reduced-motion:reduce){
  .vmg-mobile-search-dialog,.vmg-mobile-search-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* Shared global search, retaining the existing VMG palette and catalogue assets. */
+.vmg-global-search-trigger{display:flex!important;align-items:center;gap:10px;width:100%;min-width:0;height:42px;padding:0 12px;background:#fff;color:#0a1728;border:1px solid #d5dfe8;border-radius:6px;cursor:pointer;text-align:left;overflow:hidden;box-sizing:border-box}
+.vmg-global-search-trigger svg{width:19px;height:19px;flex:none}
+.vmg-global-search-example{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1.4 Manrope,Arial,sans-serif;color:#647386;transition:transform 240ms ease,opacity 240ms ease}
+.vmg-global-search-example.vmg-example-leave{transform:translateY(-110%);opacity:0}
+.vmg-global-search-example.vmg-example-enter{transform:translateY(110%);opacity:0;transition:none}
+.vmg-global-search-slot:empty,.vmg-global-search-dock:empty{display:none!important}
+.vmg-global-search-slot{min-width:0}
+.vmg-global-search-dock{padding:7px 12px 9px;background:#fff;border-top:1px solid #edf0f2}
+.vmg-hero-search-slot{position:absolute;left:13%;bottom:15%;width:min(440px,74%);z-index:8;min-height:42px}
+.vmg-hero-search-slot:empty{pointer-events:none}
+.vmg-hero-search-slot .vmg-global-search-trigger{box-shadow:0 3px 12px #09152533}
+.vmg-search-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#102339;margin:0 0 10px;font-weight:800}
+.vmg-search-section-title small{font-weight:500;color:#68798a;font-size:11px}
+.vmg-popular-row{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 9px;scrollbar-width:thin}
+.vmg-popular-item{display:flex;flex:0 0 80px;flex-direction:column;gap:5px;align-items:center;color:#102339;text-decoration:none;scroll-snap-align:start;text-align:center;font:600 11px/1.35 Manrope,Arial,sans-serif}
+.vmg-popular-item img{width:68px;height:52px;object-fit:cover;border-radius:5px;background:#edf1f4}
+.vmg-search-browse-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #e0e5eb;color:#102339;text-decoration:none;font-size:12px}
+.vmg-search-browse-row strong{flex:1}
+.vmg-search-browse-row small{color:#68798a}
+.vmg-search-browse-row span{color:#b87943}
+.vmg-search-match{background:#f0decc;color:inherit;border-radius:2px}
+.vmg-global-result-tabs,.vmg-home-product-tabs{display:flex;justify-content:center;gap:4px;margin:0 0 16px}
+.vmg-global-result-tabs button,.vmg-home-product-tabs button{font:700 12px/1.4 Manrope,Arial,sans-serif;border:1px solid #dbe2e8;background:#fff;color:#102339;padding:9px 14px;border-radius:5px;cursor:pointer}
+.vmg-global-result-tabs button[aria-selected=true],.vmg-home-product-tabs button[aria-selected=true]{background:#102339;border-color:#102339;color:#fff}
+.vmg-search-help{background:#f4f3f0;border:1px solid #e8e2da;border-radius:7px;padding:14px;margin:12px 0 18px;font-size:13px;color:#102339}
+.vmg-search-help p{font-size:12px;color:#647386;margin:6px 0 12px}
+.vmg-search-help button{width:100%;padding:10px;border:0;border-radius:5px;background:#102339;color:white;font-weight:700;cursor:pointer}
+.vmg-search-bot-context{padding:8px 12px;font-size:12px;overflow-wrap:anywhere}
+#vmg-home-category-panel[hidden],#vmg-home-popular-panel[hidden]{display:none!important}
+#vmg-home-popular-panel{min-height:120px}
+#vmg-home-popular-panel .vmg-popular-item{flex-basis:112px}
+#vmg-home-popular-panel .vmg-popular-item img{width:100%;height:80px}
+.vmg-global-search-trigger:focus-visible,.vmg-popular-item:focus-visible,.vmg-search-browse-row:focus-visible,.vmg-global-result-tabs button:focus-visible,.vmg-home-product-tabs button:focus-visible{outline:2px solid #b87943;outline-offset:2px}
+@media(min-width:992px){
+ .vmg-global-search-slot{flex:0 1 300px!important;display:block;padding:5px 12px!important}
+ .vmg-global-search-slot .vmg-global-search-trigger{height:36px}
+ .vmg-mobile-search-dialog{inset:auto;top:var(--vmg-search-top,70px);right:var(--vmg-search-right,16px);width:min(540px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - var(--vmg-search-top,70px) - 12px);border:1px solid #dbe2e8;border-radius:8px;box-shadow:0 12px 36px #09152533}
+ .vmg-mobile-search-head{padding:10px 14px}
+ .vmg-mobile-search-topline{margin-bottom:8px}
+}
+@media(max-width:991px){
+ .vmg-global-search-slot{display:none!important}
+ .vmg-search-mobile-offset{padding-top:122px!important}
+ .vmg-hero-search-slot{left:7%;width:86%;bottom:15%}
+ .vmg-econship-header .vmg-nav-brand-row>.nav-toggle{margin-left:auto!important}
+ .vmg-search-docked.vmg-menu-open .vmg-global-search-dock{display:none}
+ .vmg-mobile-search-dialog{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){.vmg-global-search-example{transition:none!important}}
