@@ -366,3 +366,30 @@
 .vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter,.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation-duration:740ms;animation-timing-function:cubic-bezier(.42,0,.25,1);animation-fill-mode:both;will-change:transform}
 .vmg-hero-action-zone>.vmg-hero-action-pair{position:relative;align-self:stretch}
 @media(prefers-reduced-motion:reduce){.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter,.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:none!important}}
+
+/* One visible search input; symmetric desktop navigation and mobile card geometry. */
+.vmg-global-search-trigger.vmg-trigger-replaced{display:none!important}
+@media(min-width:992px){
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul{box-sizing:border-box!important;width:calc(100% - 96px)!important;max-width:1440px!important;margin-inline:auto!important;padding:0!important;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(200px,290px)!important}
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul>li:first-child>a{justify-content:flex-start!important;padding-left:0!important}
+ .site-header.vmg-econship-header.vmg-search-in-nav .site-nav>ul>li.vmg-global-search-slot{padding:5px 0!important}
+ .vmg-global-search-slot .vmg-mobile-search-field,.vmg-hero-search-slot .vmg-mobile-search-field{box-sizing:border-box;width:100%;min-width:0;min-height:36px;height:36px;padding:0 10px;background:white;border:1px solid #d5dfe8;border-radius:6px;display:flex;gap:8px;pointer-events:auto}
+ .vmg-global-search-slot .vmg-mobile-search-input,.vmg-hero-search-slot .vmg-mobile-search-input{height:100%;font-size:13px;min-width:0}
+ .vmg-hero-search-slot .vmg-mobile-search-field{height:50px;border-radius:40px;padding-inline:16px}
+ .vmg-mobile-search-dialog{z-index:2147482000!important}
+}
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone{box-sizing:border-box;width:calc(100% - 24px)!important;margin-inline:auto!important;margin-top:-31px!important;margin-bottom:28px!important;padding:0!important;position:relative;left:auto!important;right:auto!important;transform:none!important}
+ .vmg-hero-action-zone>.vmg-hero-action-pair{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ .vmg-hero-action-zone .vmg-hero-action{width:100%;min-width:0;height:62px;min-height:62px;grid-template-columns:18px minmax(0,1fr) 18px;padding:6px 7px;gap:4px}
+ .vmg-hero-action-zone .vmg-hero-action>span:nth-child(2){white-space:normal;overflow-wrap:normal;text-align:center;line-height:1.2}
+}
+@keyframes vmgHeroSlideInBackward{from{transform:translateX(-100%);opacity:1}to{transform:translateX(0);opacity:1}}
+@keyframes vmgHeroSlideOutBackward{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:1}}
+@keyframes vmgHeroCardsEnterBackward{0%{transform:translateX(calc(50vw + 50% + 12px));opacity:1}82%{transform:translateX(-5px);opacity:1}94%{transform:translateX(1px)}100%{transform:translateX(0);opacity:1}}
+@keyframes vmgHeroCardsExitBackward{0%{transform:translateX(0)}82%,100%{transform:translateX(calc(-50vw - 50% - 12px))}}
+.home-view .home-main .vmg-discovery-hero[data-motion-direction=backward] .carousel-slide.vmg-slide-enter{animation-name:vmgHeroSlideInBackward}
+.home-view .home-main .vmg-discovery-hero[data-motion-direction=backward] .carousel-slide.vmg-slide-exit{animation-name:vmgHeroSlideOutBackward}
+.vmg-discovery-hero[data-motion-direction=backward] .vmg-hero-action-zone>.vmg-pair-enter{animation-name:vmgHeroCardsEnterBackward}
+.vmg-discovery-hero[data-motion-direction=backward] .vmg-hero-action-zone>.vmg-pair-exit{animation-name:vmgHeroCardsExitBackward}
+@media(prefers-reduced-motion:reduce){.home-view .home-main .vmg-discovery-hero[data-motion-direction] .carousel-slide.vmg-slide-enter,.home-view .home-main .vmg-discovery-hero[data-motion-direction] .carousel-slide.vmg-slide-exit,.vmg-discovery-hero[data-motion-direction] .vmg-hero-action-zone>.vmg-pair-enter,.vmg-discovery-hero[data-motion-direction] .vmg-hero-action-zone>.vmg-pair-exit{animation:none!important}}
