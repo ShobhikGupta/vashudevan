@@ -287,7 +287,7 @@
 .vmg-hero-action{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;justify-items:center;text-align:center}
 .vmg-hero-action>span:nth-child(2){width:100%;text-align:center;align-self:center}
 .vmg-hero-action-pair.vmg-pair-enter{animation:vmgHeroCardsEnter 620ms cubic-bezier(.22,.65,.35,1) both}
-@keyframes vmgHeroCardsEnter{0%{transform:translateX(calc(-50vw - 50% - 12px));opacity:1}78%{transform:translateX(6px);opacity:1}91%{transform:translateX(-2px)}100%{transform:translateX(0);opacity:1}}
+@keyframes vmgHeroCardsEnter{0%{transform:translateX(calc(-50vw - 50% - 12px));opacity:1}82%{transform:translateX(5px);opacity:1}94%{transform:translateX(-1px)}100%{transform:translateX(0);opacity:1}}
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter{animation:vmgHeroSlideIn 580ms cubic-bezier(.22,.75,.25,1) both;z-index:3}
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit{animation:vmgHeroSlideOut 580ms cubic-bezier(.22,.75,.25,1) both;z-index:2}
 @keyframes vmgHeroSlideIn{from{transform:translateX(100%);opacity:1}to{transform:translateX(0);opacity:1}}
@@ -358,6 +358,11 @@
 .vmg-hero-action-zone>.vmg-hero-action-pair{grid-area:1/1;min-width:0}
 .vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:vmgHeroCardsExit 620ms cubic-bezier(.22,.65,.35,1) both;pointer-events:none;z-index:1}
 .vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter{z-index:2}
-@keyframes vmgHeroCardsExit{from{transform:translateX(0)}to{transform:translateX(calc(50vw + 50% + 12px))}}
+@keyframes vmgHeroCardsExit{0%{transform:translateX(0)}82%,100%{transform:translateX(calc(50vw + 50% + 12px))}}
 .home-view .home-main .home-hero.vmg-discovery-hero{overflow-x:clip!important;overflow-y:visible!important}
 @media(prefers-reduced-motion:reduce){.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:none!important;visibility:hidden}}
+
+/* Synchronized travel: a shared duration and linear interpolation of matching keyframe intervals. */
+.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter,.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation-duration:740ms;animation-timing-function:cubic-bezier(.42,0,.25,1);animation-fill-mode:both;will-change:transform}
+.vmg-hero-action-zone>.vmg-hero-action-pair{position:relative;align-self:stretch}
+@media(prefers-reduced-motion:reduce){.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter,.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:none!important}}
