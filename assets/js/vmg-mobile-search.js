@@ -170,14 +170,15 @@
     field.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg>';
     var input=el('input','vmg-mobile-search-input');
     input.type='search';input.autocomplete='off';input.autocorrect='off';input.spellcheck=false;
-    input.placeholder='';
+    input.placeholder='';input.enterKeyHint='search';
     input.setAttribute('aria-label','Search materials, grades, and guides');
     input.setAttribute('aria-controls','vmg-mobile-search-results');
     var clearButton=el('button','vmg-mobile-search-clear','×');clearButton.type='button';
     clearButton.setAttribute('aria-label','Clear search');clearButton.hidden=true;
     var inputWrap=el('div','vmg-search-input-wrap');
     var promptRoot=el('span','vmg-search-input-prompt');promptRoot.setAttribute('aria-hidden','true');overlayPrompt=makePrompt(promptRoot);
-    inputWrap.append(input,promptRoot);field.append(inputWrap,clearButton);
+    var submitButton=el('button','vmg-search-submit','Search');submitButton.type='button';submitButton.addEventListener('click',function(){if(input.value.trim()||directoryInput)submitSearch();else input.focus();});
+    inputWrap.append(input,promptRoot);field.append(inputWrap,clearButton,submitButton);
     head.append(titleRow,field);
     var body=el('div','vmg-mobile-search-body');
     body.id='vmg-mobile-search-results';
@@ -245,12 +246,12 @@
     function positionDialog(){
       if(!opened||window.innerWidth<992)return;
       var anchor=field.parentNode===head?button:field,rect=anchor.getBoundingClientRect();
-      var viewportHeight=window.innerHeight,w=Math.min(540,window.innerWidth-24);
-      var left=currentSlot===heroSlot?rect.left:rect.right-w;
-      left=Math.min(Math.max(12,left),window.innerWidth-w-12);
+      var viewportHeight=window.innerHeight,w=rect.width;
+      var left=rect.left;
+      dialog.style.setProperty('--vmg-search-width',w+'px');
       var top=Math.max(0,rect.bottom+6),available=Math.max(0,viewportHeight-top-12);
       dialog.style.setProperty('--vmg-search-top',Math.round(top)+'px');
-      dialog.style.setProperty('--vmg-search-left',Math.round(left)+'px');
+      dialog.style.setProperty('--vmg-search-left',left+'px');
       dialog.style.setProperty('--vmg-search-height',Math.floor(Math.min(560,available))+'px');
       dialog.style.visibility=available<44?'hidden':'visible';
     }
