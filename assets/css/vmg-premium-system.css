@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .vmg-track-status-rail.is-visible {
   opacity:1!important;
   visibility:visible!important;
-  transform:translateX(0)!important;
+  transform:translateX(0);
   transition:transform 280ms cubic-bezier(.22,1,.36,1),opacity 280ms ease,visibility 0s linear 0s!important;
 }
 .vmg-track-status-rail.is-exiting {
