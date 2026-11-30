@@ -393,3 +393,13 @@
 .vmg-discovery-hero[data-motion-direction=backward] .vmg-hero-action-zone>.vmg-pair-enter{animation-name:vmgHeroCardsEnterBackward}
 .vmg-discovery-hero[data-motion-direction=backward] .vmg-hero-action-zone>.vmg-pair-exit{animation-name:vmgHeroCardsExitBackward}
 @media(prefers-reduced-motion:reduce){.home-view .home-main .vmg-discovery-hero[data-motion-direction] .carousel-slide.vmg-slide-enter,.home-view .home-main .vmg-discovery-hero[data-motion-direction] .carousel-slide.vmg-slide-exit,.vmg-discovery-hero[data-motion-direction] .vmg-hero-action-zone>.vmg-pair-enter,.vmg-discovery-hero[data-motion-direction] .vmg-hero-action-zone>.vmg-pair-exit{animation:none!important}}
+
+/* Desktop dropdown has no internal input; keep its title strip compact.
+   Preserve the full-size close target in the mobile full-screen overlay. */
+@media(min-width:992px){
+ .vmg-mobile-search-dialog .vmg-mobile-search-head{padding:5px 12px!important;box-shadow:none}
+ .vmg-mobile-search-dialog .vmg-mobile-search-topline{margin:0!important;min-height:30px;gap:8px}
+ .vmg-mobile-search-dialog .vmg-mobile-search-topline strong{font-size:14px;line-height:1.25;font-weight:750}
+ .vmg-mobile-search-dialog .vmg-mobile-search-close{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:5px;background:#f6f4f0}
+ .vmg-mobile-search-dialog .vmg-mobile-search-close svg{width:15px;height:15px}
+}
