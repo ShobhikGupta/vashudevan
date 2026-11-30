@@ -452,3 +452,43 @@
  .vmg-hero-action-zone .vmg-hero-action-arrow{width:18px;height:18px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.vmg-hero-action-zone .vmg-hero-action-arrow{transition:none}}
+
+/* Stationary search prefix and clipped rotating material name. */
+.vmg-global-search-example,.vmg-search-input-prompt{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;line-height:1.4}
+.vmg-global-search-example{flex:1}
+.vmg-search-prefix{flex:none;white-space:pre}
+.vmg-search-prefix[hidden],.vmg-search-input-prompt[hidden]{display:none!important}
+.vmg-search-name-window{display:block;min-width:0;overflow:hidden}
+.vmg-search-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:transform 240ms ease,opacity 240ms ease}
+.vmg-search-name.vmg-example-leave{transform:translateY(-110%);opacity:0}
+.vmg-search-name.vmg-example-enter{transform:translateY(110%);opacity:0;transition:none}
+.vmg-search-input-wrap{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+.vmg-search-input-wrap .vmg-mobile-search-input{width:100%;position:relative;z-index:1;background:transparent}
+.vmg-search-input-prompt{position:absolute;inset:0;pointer-events:none;color:#647386;font:500 15px/1.4 Manrope,Arial,sans-serif}
+@media(min-width:992px){.vmg-search-input-prompt{font-size:13px}}
+@media(max-width:991px){
+ /* Align brand and menu with the docked search's outer edges. */
+ .site-header.vmg-econship-header .vmg-nav-brand-row{box-sizing:border-box;width:calc(100% - 24px)!important;margin-inline:auto!important;padding-inline:0!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0 0 0 auto!important;right:0!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle span{left:0!important;right:auto!important;margin-inline:auto!important;transform-origin:center}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .site-header.vmg-econship-header .vmg-global-search-dock{padding-inline:12px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-top:34px!important;padding-bottom:15px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{background:#fff;border-top:1px solid #e5e9ed}
+ .vmg-discovery-hero .vmg-hero-shortcuts{gap:6px}
+ .vmg-discovery-hero .vmg-hero-shortcuts a{font-size:11px;padding:4px 8px 4px 5px;gap:6px}
+ .vmg-discovery-hero .vmg-hero-shortcuts img{width:19px;height:19px}
+ .vmg-discovery-hero .vmg-hero-shortcuts a:last-child{padding:7px 12px}
+ /* No fill, blur or shadow on full-height edge tap targets, including interaction states. */
+ .home-view .home-main .vmg-discovery-hero .carousel-nav,
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button,
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button:hover,
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button:active,
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button:focus-visible{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button::before{content:none!important;display:none!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button::after{width:15px;height:15px;border-width:2px;top:35%;background:transparent!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-prev::after{left:17px}
+ .home-view .home-main .vmg-discovery-hero .carousel-next::after{right:17px}
+}
+@media(prefers-reduced-motion:reduce){.vmg-search-name{transition:none!important}}
