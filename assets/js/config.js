@@ -101,41 +101,18 @@
   }
 
   var TRACK_STATUS_MESSAGE = 'Shipment tracking portal is coming soon.';
-  var TRACK_ENTRY_MS = 280;
-  var TRACK_READING_MS = 3400;
-  var TRACK_EXIT_MS = 240;
-
   function ensureTrackStatus() {
-    var header = document.querySelector('.site-header.vmg-econship-header');
-    if (!header) return null;
-    var status = header.querySelector(':scope > .vmg-track-status-rail');
+    var status = document.querySelector('body > .vmg-track-status-rail');
     if (status) return status;
     status = document.createElement('div');
     status.className = 'vmg-track-status-rail';
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
-    status.setAttribute('aria-atomic', 'true');
-    status.innerHTML = '<strong>' + TRACK_STATUS_MESSAGE + '</strong>';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    status.setAttribute('aria-atomic','true');
     status.hidden = true;
-    header.appendChild(status);
-    status._vmgScrollBound = true;
-    window.addEventListener('scroll', function () {
-      if (!window.matchMedia('(max-width: 991px)').matches) return;
-      if (!status.classList.contains('is-visible') && !status.classList.contains('is-exiting')) return;
-      var startY = typeof status._vmgStartScrollY === 'number' ? status._vmgStartScrollY : window.scrollY;
-      status.style.setProperty('--vmg-track-scroll-offset', (startY - window.scrollY) + 'px');
-    }, { passive: true });
+    document.body.appendChild(status);
     return status;
   }
-
-  function clearTrackStatusTimers(status) {
-    if (!status) return;
-    window.clearTimeout(status._vmgReadTimer);
-    window.clearTimeout(status._vmgHideTimer);
-    status._vmgReadTimer = 0;
-    status._vmgHideTimer = 0;
-  }
-
   function closeMobileNavForTrack() {
     var nav = document.getElementById('site-nav');
     var toggle = document.querySelector('.nav-toggle');
@@ -145,41 +122,32 @@
     }
     return false;
   }
-
   function showTrackStatus() {
     var status = ensureTrackStatus();
-    if (!status) return;
-
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var entryDuration = reducedMotion ? 160 : TRACK_ENTRY_MS;
-    var exitDuration = reducedMotion ? 160 : TRACK_EXIT_MS;
-    var wasVisible = status.classList.contains('is-visible') && !status.classList.contains('is-exiting');
-    var wasExiting = status.classList.contains('is-exiting');
-
-    clearTrackStatusTimers(status);
-    status.hidden = false;
-    status.innerHTML = '<strong>' + TRACK_STATUS_MESSAGE + '</strong>';
-    status._vmgStartScrollY = window.scrollY;
-    status.style.setProperty('--vmg-track-scroll-offset', '0px');
+    var header = document.querySelector('.site-header.vmg-econship-header');
+    var nav = header && header.querySelector('.site-nav');
+    var bottom = header ? header.getBoundingClientRect().bottom : 0;
+    if (nav && window.innerWidth >= 992) bottom = Math.max(bottom,nav.getBoundingClientRect().bottom);
+    status.style.setProperty('--vmg-toast-top',Math.max(12,bottom+12)+'px');
+    clearTimeout(status._vmgHideTimer);
+    if(status._vmgMotion)status._vmgMotion.cancel();
+    status.hidden=false;
     status.classList.remove('is-exiting');
-
-    if (!wasVisible) {
-      if (!wasExiting) {
-        status.classList.remove('is-visible');
-        void status.offsetWidth;
-      }
-      status.classList.add('is-visible');
+    status.classList.add('is-visible');
+    status.textContent=TRACK_STATUS_MESSAGE;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced && status.animate){
+      status._vmgMotion=status.animate([
+        {transform:'translateX(calc(-50vw - 100%))',offset:0},
+        {transform:'translateX(-50%)',offset:0.15,easing:'linear'},
+        {transform:'translateX(-50%)',offset:0.85,easing:'cubic-bezier(.4,0,.2,1)'},
+        {transform:'translateX(50vw)',offset:1}
+      ],{duration:3000,fill:'both'});
     }
-
-    status._vmgReadTimer = window.setTimeout(function () {
-      status.classList.remove('is-visible');
-      status.classList.add('is-exiting');
-      status._vmgHideTimer = window.setTimeout(function () {
-        status.classList.remove('is-exiting');
-        status.hidden = true;
-        status.style.removeProperty('--vmg-track-scroll-offset');
-      }, exitDuration);
-    }, (wasVisible ? 0 : entryDuration) + TRACK_READING_MS);
+    status._vmgHideTimer=setTimeout(function(){
+      status.hidden=true;status.classList.remove('is-visible');
+      if(status._vmgMotion){status._vmgMotion.cancel();status._vmgMotion=null;}
+    },reduced?2100:3000);
   }
 
   function bindTrackForms() {
