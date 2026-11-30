@@ -286,8 +286,8 @@
 .home-view .home-main .vmg-discovery-hero .carousel-container{flex-shrink:0}
 .vmg-hero-action{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;justify-items:center;text-align:center}
 .vmg-hero-action>span:nth-child(2){width:100%;text-align:center;align-self:center}
-.vmg-hero-action-pair.vmg-pair-enter{animation:vmgHeroCardsEnter 620ms cubic-bezier(.2,.78,.24,1) both}
-@keyframes vmgHeroCardsEnter{0%{transform:translateX(-32px);opacity:0}65%{transform:translateX(5px);opacity:1}83%{transform:translateX(-2px)}100%{transform:translateX(0);opacity:1}}
+.vmg-hero-action-pair.vmg-pair-enter{animation:vmgHeroCardsEnter 620ms cubic-bezier(.22,.65,.35,1) both}
+@keyframes vmgHeroCardsEnter{0%{transform:translateX(calc(-50vw - 50% - 12px));opacity:1}78%{transform:translateX(6px);opacity:1}91%{transform:translateX(-2px)}100%{transform:translateX(0);opacity:1}}
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter{animation:vmgHeroSlideIn 580ms cubic-bezier(.22,.75,.25,1) both;z-index:3}
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit{animation:vmgHeroSlideOut 580ms cubic-bezier(.22,.75,.25,1) both;z-index:2}
 @keyframes vmgHeroSlideIn{from{transform:translateX(100%);opacity:1}to{transform:translateX(0);opacity:1}}
