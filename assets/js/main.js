@@ -875,7 +875,7 @@
     let data=null,pending=false,failed=false,activeTab='products';
     const originalBrowse=menu?menu.querySelector('.vmg-browse-options')?.innerHTML||'':'';
     const parentCards=()=>Array.from(grid.querySelectorAll('.vmg-atlas-parent'));
-    const setStatus=value=>{if(count)count.textContent=value;};
+    const setStatus=value=>{if(count)count.textContent=value;const reset=document.getElementById('vmg-directory-reset');if(reset)reset.hidden=!input.value.trim();};
     const closeMenu=()=>{if(menu)menu.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false');};
     const showError=show=>{if(errorBox)errorBox.hidden=!show;};
     const setTab=(which,focus)=>{
@@ -981,7 +981,7 @@
       showError(false);
       const categories=rankItems(data,term,p=>p.name,p=>p.slug);
       const entries=[];data.forEach(p=>(p.subproducts||[]).forEach(sub=>entries.push({p,sub})));
-      const materials=rankItems(entries,term,x=>x.sub.name,x=>x.sub.slug);
+      const materials=entries.map((item,i)=>{const direct=score(item.sub.name,item.sub.slug,term);const parent=score(item.p.name,item.p.slug,term);const combined=score(item.p.name+' '+item.sub.name,item.sub.slug,term);return {item,i,rank:Math.min(direct,combined+.5,parent+3)};}).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
       const total=categories.length+materials.length;
       if(resultsSummary)resultsSummary.textContent=materials.length+' material'+(materials.length===1?'':'s')+' · '+categories.length+' categor'+(categories.length===1?'y':'ies');
       if(productsTabCount)productsTabCount.textContent='('+materials.length+')';
@@ -1062,7 +1062,8 @@
       render();
     });
     if(retry)retry.addEventListener('click',fetchCatalogue);
-    if(browseEmpty)browseEmpty.addEventListener('click',()=>{closeMenu();if(toggle)toggle.click();});
+    if(browseEmpty)browseEmpty.addEventListener('click',()=>{closeMenu();if(toggle)toggle.click();else document.dispatchEvent(new Event('vmg:directory-browse'));});
+    document.getElementById('vmg-directory-reset')?.addEventListener('click',()=>{input.value='';activeTab='products';visibleLimit=PAGE_SIZE;render();document.dispatchEvent(new Event('vmg:directory-query-reset'));});
     document.addEventListener('vmg:products-rendered',render);
     // Support direct search links from the mobile header overlay.
     try{
