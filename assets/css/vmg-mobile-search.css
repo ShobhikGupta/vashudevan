@@ -324,3 +324,30 @@
  .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter,.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit,.vmg-hero-action-pair.vmg-pair-enter{animation:none!important}
  .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit{opacity:0!important}
 }
+
+/* Align slide copy with the permanent headline, not the search row. */
+@media(min-width:992px){
+ .vmg-hero-fixed::after{top:calc(clamp(45px,5vw,80px) + 34px);height:clamp(120px,12vw,172px);transform:translateX(-50%)}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:calc(clamp(45px,5vw,80px) + 29px)!important;transform:none!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment,
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials{width:300px!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;flex-wrap:nowrap!important;gap:6px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment{justify-self:start;justify-content:space-between}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-title{flex:0 0 auto!important;font-size:12px!important;white-space:nowrap}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-form{width:auto!important;min-width:0!important;flex:1 1 0!important;height:38px!important;min-height:38px!important;grid-template-columns:25px minmax(0,1fr) 48px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-form::before{width:25px!important;background-size:14px 14px}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-input{font-size:11px!important;padding-right:2px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-button{width:48px!important;min-width:48px!important;font-size:11px!important;padding:0 4px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials{justify-self:end;justify-content:space-between!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials .vmg-feedback-trigger{white-space:nowrap;margin:0!important;min-width:0!important;padding-inline:8px!important;font-size:11px!important;flex:1 1 auto;justify-content:center}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials .vmg-nav-social-icons{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;flex:none}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials .vmg-social-link{width:31px!important;height:31px!important;flex:0 0 31px!important}
+}
+@media(min-width:992px) and (max-width:1199px){
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment,
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials{width:270px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-track-shipment .vmg-track-title{font-size:11px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.vmg-nav-socials .vmg-social-link{width:28px!important;height:28px!important;flex-basis:28px!important}
+}
+/* Keep outgoing slide painted until the incoming slide completes. */
+.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter,
+.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit{visibility:visible!important;transition:none!important}
