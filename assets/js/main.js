@@ -260,10 +260,12 @@
     }
 
     // Function to show specific slide
-    function showSlide(index) {
+    function showSlide(index, direction) {
       index = getLoopedIndex(index);
-      if (discoveryHero && heroTransitionTimer !== null) { queuedHeroSlide = index; return; }
+      if (discoveryHero && heroTransitionTimer !== null) { queuedHeroSlide = {index, direction}; return; }
       const previousIndex = currentSlide;
+      const motionDirection = direction || (index < previousIndex ? -1 : 1);
+      carousel.dataset.motionDirection = motionDirection < 0 ? 'backward' : 'forward';
       const animate = discoveryHero && previousIndex !== index && !prefersReducedMotion.matches;
       clearTimeout(heroTransitionTimer);
       heroTransitionTimer = null;
@@ -321,19 +323,19 @@
           heroTransitionTimer = null;
           const queued = queuedHeroSlide;
           queuedHeroSlide = null;
-          if (queued !== null && queued !== currentSlide) { showSlide(queued); restartAutoPlay(); }
+          if (queued !== null && queued.index !== currentSlide) { showSlide(queued.index, queued.direction); restartAutoPlay(); }
         }, 780);
       }
     }
 
     // Function to go to next slide
     function nextSlide() {
-      showSlide(currentSlide + 1);
+      showSlide(currentSlide + 1, 1);
     }
 
     // Function to go to previous slide
     function prevSlide() {
-      showSlide(currentSlide - 1);
+      showSlide(currentSlide - 1, -1);
     }
 
     // Function to start auto-play
@@ -469,7 +471,7 @@
 
     function finishDrag(shouldCommit, direction) {
       if (!dragState) return;
-      if (discoveryHero) { dragState = null; showSlide(shouldCommit ? currentSlide + direction : currentSlide); startAutoPlay(); return; }
+      if (discoveryHero) { dragState = null; showSlide(shouldCommit ? currentSlide + direction : currentSlide, direction); startAutoPlay(); return; }
       const width = dragState.width || carousel.clientWidth || 1;
       const active = slides[currentSlide];
       const targetIndex = getLoopedIndex(currentSlide + direction);
