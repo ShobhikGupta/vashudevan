@@ -403,3 +403,19 @@
  .vmg-mobile-search-dialog .vmg-mobile-search-close{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:5px;background:#f6f4f0}
  .vmg-mobile-search-dialog .vmg-mobile-search-close svg{width:15px;height:15px}
 }
+
+/* Opaque left edge blends into the fixed discovery column.
+   A stationary veil keeps the left side stable while images move. */
+@media(min-width:992px){
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(90deg,#081726 0%,#081726 9%,rgba(8,23,38,.91) 27%,rgba(8,23,38,.68) 46%,rgba(8,23,38,.22) 72%,transparent 100%)!important}
+ .vmg-discovery-hero .vmg-hero-fixed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081726 0%,rgba(8,23,38,.94) 7%,rgba(8,23,38,.4) 30%,transparent 51%);pointer-events:none}
+}
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.18) 17%,transparent 34%),linear-gradient(0deg,#071524 0%,rgba(7,21,36,.65) 29%,transparent 78%)!important}
+}
+.vmg-directory-search-status{margin:12px auto 0!important;padding:0!important;max-width:100%!important}
+.vmg-directory-search-status .search-results-info{margin:0!important;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+#vmg-directory-reset{border:1px solid #d5dfe8;border-radius:5px;background:white;color:#102339;font:650 12px Manrope,Arial,sans-serif;padding:5px 9px;cursor:pointer}
+#vmg-directory-reset[hidden]{display:none!important}
+.vmg-search-view-all{width:100%;margin:8px 0 14px}
+.vmg-products-directory{scroll-margin-top:130px}
