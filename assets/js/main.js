@@ -217,7 +217,7 @@
     let autoPlayTimer = null;
     let isHovering = false;
     let dragState = null;
-    const slideDuration = 6800;
+    const slideDuration = discoveryHero ? 4000 : 6800;
 
     if (!totalSlides) return;
 
@@ -341,7 +341,7 @@
     // Function to start auto-play
     function startAutoPlay() {
       stopAutoPlay();
-      if (prefersReducedMotion.matches || document.hidden || isHovering || carousel.contains(document.activeElement) || document.body.classList.contains('vmg-global-search-open')) return;
+      if (prefersReducedMotion.matches || document.hidden || (!discoveryHero && isHovering) || (carousel.contains(document.activeElement) && !document.activeElement.closest('.carousel-nav,.carousel-indicators')) || document.body.classList.contains('vmg-global-search-open')) return;
 
       autoPlayTimer = window.setTimeout(() => {
         nextSlide();
@@ -399,14 +399,14 @@
     // Pause auto-play on hover
     carousel.addEventListener('mouseenter', () => {
       isHovering = true;
-      stopAutoPlay();
+      if (!discoveryHero) stopAutoPlay();
     });
     carousel.addEventListener('mouseleave', () => {
       isHovering = false;
       startAutoPlay();
     });
 
-    carousel.addEventListener('focusin', stopAutoPlay);
+    carousel.addEventListener('focusin', (e) => { if (!discoveryHero || !e.target.closest('.carousel-nav,.carousel-indicators')) stopAutoPlay(); });
     carousel.addEventListener('focusout', () => { window.setTimeout(startAutoPlay, 0); });
     if (carousel.classList.contains('vmg-discovery-hero')) {
       new MutationObserver(() => { if (document.body.classList.contains('vmg-global-search-open')) stopAutoPlay(); else startAutoPlay(); }).observe(document.body, {attributes:true,attributeFilter:['class']});
@@ -579,7 +579,7 @@
     
     // Start auto-play with a small delay to ensure everything is ready
     window.setTimeout(() => {
-      if (!isHovering) {
+      if (discoveryHero || !isHovering) {
         startAutoPlay();
       }
     }, 120);
