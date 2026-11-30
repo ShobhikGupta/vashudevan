@@ -682,3 +682,10 @@ body.vmg-help-open .vmg-floating-actions > .whatsapp-float { opacity:0!important
   .vmg-mobile-brochure-cta,
   .vmg-help-trigger { min-height:44px!important; }
 }
+
+/* Shared inset shipment submit and viewport-fixed notification. */
+.site-header.vmg-econship-header .vmg-track-form{border-radius:999px!important;padding:4px!important;align-items:center!important}
+.site-header.vmg-econship-header .vmg-track-form .vmg-track-button{border-radius:999px!important;border:0!important;height:100%!important;max-height:34px;padding-inline:6px!important}
+body>.vmg-track-status-rail{position:fixed!important;top:var(--vmg-toast-top,80px)!important;left:50%!important;right:auto!important;width:max-content!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box;z-index:2147481900!important;text-align:center!important;transform:translateX(-50%);transition:none!important;opacity:1!important;visibility:visible!important}
+body>.vmg-track-status-rail.is-visible{transform:translateX(-50%);transition:none!important}
+body>.vmg-track-status-rail[hidden]{display:none!important}
