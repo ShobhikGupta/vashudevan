@@ -110,10 +110,10 @@
     button.appendChild(el('span','vmg-global-search-example','Search materials, grades, trade codes…'));
     var dock=el('div','vmg-global-search-dock'),desktopSlot=el('li','vmg-global-search-slot'),hero=document.querySelector('.home-hero'),heroSlot=null;
     header.appendChild(dock);if(navList)navList.appendChild(desktopSlot);
-    if(hero){heroSlot=el('div','vmg-hero-search-slot');hero.appendChild(heroSlot);}
+    if(hero){hero.querySelectorAll('.overlay-ctas').forEach(function(cta){var slot=el('div','vmg-hero-search-slot');cta.before(slot);});heroSlot=hero.querySelector('.carousel-slide.active .vmg-hero-search-slot');}
     var currentSlot=null;
-    function place(){var mobile=window.innerWidth<992,threshold=mobile?64:((nav&&nav.getBoundingClientRect().height)||55);var heroVisible=heroSlot&&heroSlot.getBoundingClientRect().bottom>threshold;var target=heroVisible?heroSlot:(mobile?dock:(navList?desktopSlot:dock));if(target!==currentSlot){target.appendChild(button);currentSlot=target;}header.classList.toggle('vmg-search-docked',target===dock);document.body.classList.toggle('vmg-search-mobile-offset',mobile&&!heroSlot);}
-    place();window.addEventListener('scroll',place,{passive:true});window.addEventListener('resize',place,{passive:true});
+    function place(){var mobile=window.innerWidth<992,threshold=mobile?64:((nav&&nav.getBoundingClientRect().height)||55);if(hero)heroSlot=hero.querySelector('.carousel-slide.active .vmg-hero-search-slot')||heroSlot;var heroVisible=heroSlot&&heroSlot.getBoundingClientRect().bottom>threshold;var target=heroVisible?heroSlot:(mobile?dock:(navList?desktopSlot:dock));if(target!==currentSlot){target.appendChild(button);currentSlot=target;}header.classList.toggle('vmg-search-docked',target===dock);header.classList.toggle('vmg-search-in-nav',target===desktopSlot);document.body.classList.toggle('vmg-search-mobile-offset',mobile&&!hero);if(opened&& !mobile)positionDialog();}
+    var placeFrame=0;function schedulePlace(){if(!placeFrame)placeFrame=requestAnimationFrame(function(){placeFrame=0;place();});}place();window.addEventListener('scroll',schedulePlace,{passive:true});window.addEventListener('resize',schedulePlace,{passive:true});if(hero)new MutationObserver(schedulePlace).observe(hero,{subtree:true,attributes:true,attributeFilter:['class']});
     var examples=["6063 Extrusions (TOTO)","6061 Truck Wheels (TROMA)","Used Beverage Cans (TALDON) (UBC)","Bare Bright Wire (BARLEY)","#1 Copper (BERRY/CANDY)","HMS 1 & 2","304 Solids (SABOT)","Yellow Brass (HONEY)","Cast Aluminum (TENSE)","ZORBA","316 Solids","EC Wire (TALON)","#2 Copper (BIRCH/CLIFF)","304 Turnings (ULTRA)","Aluminum Extrusions (TATA)","Red Brass (EBONY)","ZURIK","PNS","Mixed Motors (ELMO)","Drained Lead Acid Batteries (RAINS)","AC Compressors"];
     var example=button.querySelector('.vmg-global-search-example'),exampleIndex=0;example.textContent='Search for “'+examples[0]+'”';
     function roll(){if(!opened&&!document.hidden&&document.activeElement!==button&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){example.classList.add('vmg-example-leave');setTimeout(function(){exampleIndex=(exampleIndex+1)%examples.length;example.textContent='Search for “'+examples[exampleIndex]+'”';example.classList.remove('vmg-example-leave');example.classList.add('vmg-example-enter');requestAnimationFrame(function(){requestAnimationFrame(function(){example.classList.remove('vmg-example-enter');});});},240);}setTimeout(roll,1390);}setTimeout(roll,1150);
@@ -168,7 +168,7 @@
     }
     function close(fromHistory){
       if(!opened)return;
-      opened=false;
+      opened=false;document.body.classList.remove('vmg-global-search-open');
       dialog.hidden=true;
       dialog.setAttribute('aria-hidden','true');
       button.setAttribute('aria-expanded','false');
@@ -178,17 +178,19 @@
         pushed=false;history.back();
       }else pushed=false;
     }
+    function positionDialog(){if(!opened||window.innerWidth<992)return;var rect=button.getBoundingClientRect(),w=Math.min(540,window.innerWidth-24),h=Math.min(560,window.innerHeight-24);var left=Math.min(Math.max(12,rect.left),window.innerWidth-w-12);var below=window.innerHeight-rect.bottom-12,above=rect.top-12;var top=below>=Math.min(340,h)||below>=above?Math.max(12,rect.bottom+6):Math.max(12,rect.top-h-6);top=Math.min(top,Math.max(12,window.innerHeight-Math.min(340,h)-12));dialog.style.setProperty('--vmg-search-top',Math.round(top)+'px');dialog.style.setProperty('--vmg-search-left',Math.round(left)+'px');dialog.style.setProperty('--vmg-search-height',Math.max(120,Math.min(h,window.innerHeight-top-12))+'px');}
     function open(){
-      if(opened)return;
+      if(opened){close(false);return;}
+      if(document.querySelector('.opening-popup-overlay'))return;
       var nav=document.getElementById('site-nav');
       if(nav&&nav.classList.contains('open'))hamburger.click();
       var feedback=document.querySelector('.vmg-feedback-drawer[aria-hidden="false"] .vmg-feedback-close');
       if(feedback)feedback.click();
       lastFocus=document.activeElement;
-      opened=true;if(window.innerWidth<992)setBody();
-      dialog.hidden=false;dialog.setAttribute('aria-hidden','false');if(window.innerWidth>=992){var rect=button.getBoundingClientRect();dialog.style.setProperty('--vmg-search-top',Math.round(rect.bottom+6)+'px');dialog.style.setProperty('--vmg-search-right',Math.max(12,Math.round(window.innerWidth-rect.right))+'px');}
+      opened=true;document.body.classList.add('vmg-global-search-open');if(window.innerWidth<992)setBody();
+      dialog.hidden=false;dialog.setAttribute('aria-hidden','false');if(window.innerWidth>=992)positionDialog();
       button.setAttribute('aria-expanded','true');
-      input.value='';activeTab='products';render();
+      input.value='';activeTab='products';limit=20;render();
       requestAnimationFrame(function(){input.focus({preventScroll:true});});
       if(window.innerWidth<992)try{
         var previous=history.state&&typeof history.state==='object'?history.state:{};
@@ -266,6 +268,7 @@
       catalogue().then(function(data){products=data;if(opened)render();})
         .catch(function(e){error=e;if(opened)render();});
     }
+    new MutationObserver(function(){if(opened&&document.querySelector('.opening-popup-overlay'))close(false);}).observe(document.body,{childList:true});
     button.addEventListener('click',open);
     closeButton.addEventListener('click',function(){close(false);});
     clearButton.addEventListener('click',function(){input.value='';render();input.focus();});
@@ -285,7 +288,7 @@
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     });
     window.addEventListener('popstate',function(){if(opened)close(true);});
-    window.addEventListener('resize',function(){if(opened)close(false);},{passive:true});
+    var wasMobile=window.innerWidth<992;window.addEventListener('resize',function(){var mobile=window.innerWidth<992;if(opened&&mobile!==wasMobile)close(false);else if(opened&&!mobile)positionDialog();wasMobile=mobile;},{passive:true});
     document.addEventListener('click',function(event){
       if(!opened)return;
       if(event.target.closest('.nav-toggle')||(window.innerWidth>=992&&!dialog.contains(event.target)&&!button.contains(event.target)))close(false);
