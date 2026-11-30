@@ -351,3 +351,13 @@
 /* Keep outgoing slide painted until the incoming slide completes. */
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter,
 .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit{visibility:visible!important;transition:none!important}
+
+/* Opposing full-width action-card carousel. Both pairs share a grid cell,
+   so the outgoing pair remains visible without changing the section height. */
+.vmg-hero-action-zone{display:grid;grid-template-columns:minmax(0,1fr)}
+.vmg-hero-action-zone>.vmg-hero-action-pair{grid-area:1/1;min-width:0}
+.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:vmgHeroCardsExit 620ms cubic-bezier(.22,.65,.35,1) both;pointer-events:none;z-index:1}
+.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-enter{z-index:2}
+@keyframes vmgHeroCardsExit{from{transform:translateX(0)}to{transform:translateX(calc(50vw + 50% + 12px))}}
+.home-view .home-main .home-hero.vmg-discovery-hero{overflow-x:clip!important;overflow-y:visible!important}
+@media(prefers-reduced-motion:reduce){.vmg-hero-action-zone>.vmg-hero-action-pair.vmg-pair-exit{animation:none!important;visibility:hidden}}
