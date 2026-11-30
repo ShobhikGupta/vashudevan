@@ -290,9 +290,14 @@
 
       currentSlide = index;
       carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
-        const active = Number(pair.dataset.actionSlide) === index + 1;
-        pair.hidden = !active;
-        pair.classList.remove('vmg-pair-enter');
+        const pairIndex = Number(pair.dataset.actionSlide) - 1;
+        const active = pairIndex === index;
+        const exiting = animate && pairIndex === previousIndex;
+        pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
+        pair.hidden = !(active || exiting);
+        pair.inert = !active;
+        pair.setAttribute('aria-hidden', String(!active));
+        if (exiting) { void pair.offsetWidth; pair.classList.add('vmg-pair-exit'); }
         if (active && animate) { void pair.offsetWidth; pair.classList.add('vmg-pair-enter'); }
       });
       slides.forEach((slide, i) => {
@@ -306,7 +311,10 @@
         slides[index].classList.add('vmg-slide-enter');
         heroTransitionTimer = window.setTimeout(() => {
           slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
-          carousel.querySelectorAll('.vmg-pair-enter').forEach(pair => pair.classList.remove('vmg-pair-enter'));
+          carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
+            pair.hidden = Number(pair.dataset.actionSlide) !== currentSlide + 1;
+            pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
+          });
         }, 650);
       }
     }
