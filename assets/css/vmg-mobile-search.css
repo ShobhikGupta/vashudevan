@@ -512,3 +512,40 @@
  .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{border-top:0}
  .site-header.vmg-econship-header{border-bottom:1px solid #e5e9ed!important;box-shadow:0 3px 12px rgba(8,23,38,.09)!important}
 }
+
+/* Final hero refinement: stationary opaque discovery half, unboxed chevrons,
+   and matching visible mobile header/search edges. */
+.home-view .home-main .vmg-discovery-hero .hero-freight{display:none!important;animation:none!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;padding:0!important;display:flex!important;justify-content:space-between;pointer-events:none;z-index:8;background:transparent!important;backdrop-filter:none!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;flex:0 0 7%;width:7%!important;height:100%!important;min-height:44px;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important;color:transparent!important;pointer-events:auto;overflow:visible;opacity:1!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button::before{content:none!important;display:none!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-top:2px solid rgba(255,255,255,.65);border-right:2px solid rgba(255,255,255,.65);background:transparent!important;filter:drop-shadow(0 1px 3px #071524);pointer-events:none;transition:border-color .18s ease}
+.home-view .home-main .vmg-discovery-hero .carousel-prev::after{left:clamp(12px,2.4vw,38px);transform:translateY(-50%) rotate(-135deg)}
+.home-view .home-main .vmg-discovery-hero .carousel-next::after{right:clamp(12px,2.4vw,38px);transform:translateY(-50%) rotate(45deg)}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button:hover::after,.home-view .home-main .vmg-discovery-hero .carousel-nav button:focus-visible::after{border-color:#fff}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button:focus-visible{outline:2px solid #d6a160!important;outline-offset:-4px!important}
+@media(min-width:992px){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{isolation:isolate}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#081726 0%,#081726 46%,rgba(8,23,38,.98) 48%,rgba(8,23,38,.82) 51%,rgba(8,23,38,.38) 57%,transparent 69%)}
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(90deg,#081726 0%,#081726 36%,rgba(8,23,38,.88) 49%,rgba(8,23,38,.28) 72%,transparent 100%)!important}
+ /* Fade moving copy before it enters the stationary headline area. */
+ .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter .home-hero-container{opacity:0;animation:vmgHeroCopyArrival 580ms linear both!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit .home-hero-container{animation:vmgHeroCopyDeparture 580ms linear both!important}
+}
+@keyframes vmgHeroCopyArrival{0%,70%{opacity:0}100%{opacity:1}}
+@keyframes vmgHeroCopyDeparture{0%{opacity:1}23%,100%{opacity:0}}
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button{flex-basis:20%;width:20%!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-nav button::after{top:35%;width:15px;height:15px}
+ .home-view .home-main .vmg-discovery-hero .carousel-prev::after{left:17px}
+ .home-view .home-main .vmg-discovery-hero .carousel-next::after{right:17px}
+ /* Match the visible right edge of the hamburger (not just its touch box)
+    to the search field in both its hero and docked positions. */
+ .site-header.vmg-econship-header .vmg-nav-brand-row{width:calc(100% - 32px)!important;max-width:none!important;padding:0!important;margin-inline:auto!important}
+ .site-header.vmg-econship-header .vmg-global-search-dock{box-sizing:border-box;padding-inline:16px!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle{position:relative!important;flex:0 0 44px!important;width:44px!important;height:44px!important;margin:0 0 0 auto!important;padding:0!important;align-items:flex-end!important;justify-content:center!important;right:0!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle span{position:relative!important;left:0!important;right:auto!important;margin:3px 0!important;width:24px!important;transform-origin:center!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg)!important}
+ .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)!important}
+}
+@media(prefers-reduced-motion:reduce){.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter .home-hero-container,.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit .home-hero-container{animation:none!important;opacity:1}}
