@@ -218,6 +218,89 @@
     let isHovering = false;
     let dragState = null;
     const slideDuration = discoveryHero ? 4000 : 6800;
+    const imageViewport = carousel.querySelector('.carousel-container');
+    const finePointer = window.matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+    let clockStart = 0, clockElapsed = 0, userPaused = false, cursor = null, ring = null, cursorFrame = 0, pauseBtn = null;
+    function updateRing() {
+      if (!ring) return;
+      const elapsed = autoPlayTimer ? performance.now() - clockStart : clockElapsed;
+      ring.style.strokeDashoffset = String(100 * (1 - Math.min(1, elapsed / slideDuration)));
+    }
+    function hideCursor() {
+      if (!cursor) return;
+      cursor.classList.remove('is-visible');
+      carousel.classList.remove('vmg-cursor-active');
+      cancelAnimationFrame(cursorFrame); cursorFrame = 0;
+    }
+    function cursorTick() {
+      updateRing();
+      if (cursor && cursor.classList.contains('is-visible')) cursorFrame = requestAnimationFrame(cursorTick);
+      else cursorFrame = 0;
+    }
+    function interactiveTarget(target) {
+      return !!target.closest('a,button,input,select,textarea,[contenteditable],.vmg-hero-search-slot,.vmg-hero-shortcuts,.hero-utility,.vmg-hero-action-zone');
+    }
+    function fitHero() {
+      if (!discoveryHero || !imageViewport) return;
+      const top = Math.max(0, carousel.getBoundingClientRect().top + window.scrollY);
+      const fixed = carousel.querySelector('.vmg-hero-fixed');
+      const inner = carousel.querySelector('.vmg-hero-fixed-inner');
+      const actions = carousel.querySelector('.vmg-hero-action-zone');
+      if (!fixed || !inner || !actions) return;
+      const actionHeight = Math.max(64, actions.offsetHeight);
+      const available = window.innerHeight - top - actionHeight - 8;
+      if (window.innerWidth >= 992) {
+        const minHeight = Math.max(320, inner.offsetHeight + 94);
+        carousel.style.setProperty('--vmg-fit-hero-height', Math.max(minHeight, available) + 'px');
+      } else {
+        const remaining = available - fixed.offsetHeight;
+        carousel.style.setProperty('--vmg-fit-mobile-height', Math.max(270, remaining) + 'px');
+      }
+    }
+    if (discoveryHero && imageViewport) {
+      cursor = document.createElement('span');
+      cursor.className = 'vmg-hero-cursor';
+      cursor.setAttribute('aria-hidden','true');
+      cursor.innerHTML = '<svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" class="vmg-cursor-track"/><circle cx="30" cy="30" r="28" pathLength="100" class="vmg-cursor-ring" transform="rotate(-90 30 30)"/><path class="vmg-cursor-chevron" d="M27 23l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      imageViewport.appendChild(cursor);
+      ring = cursor.querySelector('.vmg-cursor-ring');
+      carousel.addEventListener('pointermove', e => {
+        const r = imageViewport.getBoundingClientRect();
+        if (!finePointer.matches || e.pointerType !== 'mouse' || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom || interactiveTarget(e.target) || document.body.classList.contains('vmg-global-search-open')) { hideCursor(); return; }
+        const x = e.clientX-r.left, y = e.clientY-r.top;
+        cursor.style.left = Math.min(r.width-31,Math.max(31,x))+'px';
+        cursor.style.top = Math.min(r.height-31,Math.max(31,y))+'px';
+        cursor.dataset.direction = x < r.width/2 ? 'previous' : 'next';
+        cursor.classList.add('is-visible'); carousel.classList.add('vmg-cursor-active');
+        if (!cursorFrame) cursorFrame=requestAnimationFrame(cursorTick);
+      });
+      carousel.addEventListener('pointerleave', hideCursor);
+      finePointer.addEventListener('change',hideCursor);
+      carousel.addEventListener('click', e => {
+        if (!finePointer.matches || !cursor.classList.contains('is-visible') || interactiveTarget(e.target) || document.body.classList.contains('vmg-global-search-open')) return;
+        const r=imageViewport.getBoundingClientRect();
+        if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right) return;
+        if(e.clientX-r.left<r.width/2) prevSlide(); else nextSlide();
+        restartAutoPlay();
+      });
+      const progress = carousel.querySelector('.hero-progress');
+      if (progress) {
+        pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='vmg-hero-pause';
+        pauseBtn.setAttribute('aria-label','Pause slideshow'); pauseBtn.setAttribute('aria-pressed','false'); pauseBtn.textContent='Ⅱ';
+        progress.appendChild(pauseBtn);
+        pauseBtn.addEventListener('click',()=>{
+          userPaused=!userPaused; pauseBtn.setAttribute('aria-pressed',String(userPaused));
+          pauseBtn.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
+          pauseBtn.textContent=userPaused?'▶':'Ⅱ';
+          if(userPaused)stopAutoPlay(); else startAutoPlay();
+        });
+      }
+      window.addEventListener('resize',fitHero);
+      window.addEventListener('load',fitHero,{once:true});
+      if(document.fonts)document.fonts.ready.then(fitHero);
+      if(window.ResizeObserver){const ro=new ResizeObserver(fitHero);const inner=carousel.querySelector('.vmg-hero-fixed-inner');if(inner)ro.observe(inner);}
+      requestAnimationFrame(fitHero);
+    }
 
     if (!totalSlides) return;
 
@@ -320,6 +403,7 @@
             pair.hidden = Number(pair.dataset.actionSlide) !== currentSlide + 1;
             pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
           });
+          carousel.style.removeProperty('--vmg-swipe-exit-start');carousel.style.removeProperty('--vmg-swipe-enter-start');
           heroTransitionTimer = null;
           const queued = queuedHeroSlide;
           queuedHeroSlide = null;
@@ -341,7 +425,10 @@
     // Function to start auto-play
     function startAutoPlay() {
       stopAutoPlay();
-      if (prefersReducedMotion.matches || document.hidden || (!discoveryHero && isHovering) || (carousel.contains(document.activeElement) && !document.activeElement.closest('.carousel-nav,.carousel-indicators')) || document.body.classList.contains('vmg-global-search-open')) return;
+      if (userPaused || prefersReducedMotion.matches || document.hidden || dragState || (!discoveryHero && isHovering) || (carousel.contains(document.activeElement) && !document.activeElement.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) || document.body.classList.contains('vmg-global-search-open')) return;
+      clockStart=performance.now();clockElapsed=0;
+      if(discoveryHero && indicators[currentSlide]){const i=indicators[currentSlide];i.style.animation='none';void i.offsetWidth;i.style.animation=`progressBar ${slideDuration}ms linear forwards`;i.style.animationPlayState='running';}
+      updateRing();
 
       autoPlayTimer = window.setTimeout(() => {
         nextSlide();
@@ -352,8 +439,11 @@
     // Function to stop auto-play
     function stopAutoPlay() {
       if (autoPlayTimer) {
+        clockElapsed=Math.min(slideDuration,performance.now()-clockStart);
         window.clearTimeout(autoPlayTimer);
         autoPlayTimer = null;
+        if(discoveryHero && indicators[currentSlide])indicators[currentSlide].style.animationPlayState='paused';
+        updateRing();
       }
     }
 
@@ -387,6 +477,7 @@
 
     // Keyboard navigation
     carousel.addEventListener('keydown', (e) => {
+      if (interactiveTarget(e.target) && !e.target.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) return;
       if (e.key === 'ArrowLeft') {
         prevSlide();
         restartAutoPlay();
@@ -403,13 +494,13 @@
     });
     carousel.addEventListener('mouseleave', () => {
       isHovering = false;
-      startAutoPlay();
+      if (!discoveryHero) startAutoPlay();
     });
 
-    carousel.addEventListener('focusin', (e) => { if (!discoveryHero || !e.target.closest('.carousel-nav,.carousel-indicators')) stopAutoPlay(); });
+    carousel.addEventListener('focusin', (e) => { if (!discoveryHero || !e.target.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) stopAutoPlay(); });
     carousel.addEventListener('focusout', () => { window.setTimeout(startAutoPlay, 0); });
     if (carousel.classList.contains('vmg-discovery-hero')) {
-      new MutationObserver(() => { if (document.body.classList.contains('vmg-global-search-open')) stopAutoPlay(); else startAutoPlay(); }).observe(document.body, {attributes:true,attributeFilter:['class']});
+      new MutationObserver(() => { if (document.body.classList.contains('vmg-global-search-open')) {hideCursor();stopAutoPlay();} else if(!autoPlayTimer)startAutoPlay(); }).observe(document.body, {attributes:true,attributeFilter:['class']});
     }
 
     // Only pause auto-play when page is not visible (tab switch), not when scrolling
@@ -459,6 +550,7 @@
 
       prepareDragSlide(active);
       prepareDragSlide(target);
+      if(discoveryHero){const x=Math.max(-width,Math.min(width,dx));active.style.zIndex='3';active.style.opacity='1';active.style.transform=`translateX(${x}px)`;target.style.zIndex='2';target.style.opacity='1';target.style.transform=`translateX(${x+direction*width}px)`;return;}
 
       active.style.zIndex = '3';
       active.style.opacity = String(1 - Math.min(progress * 0.24, 0.24));
@@ -471,7 +563,20 @@
 
     function finishDrag(shouldCommit, direction) {
       if (!dragState) return;
-      if (discoveryHero) { dragState = null; showSlide(shouldCommit ? currentSlide + direction : currentSlide, direction); startAutoPlay(); return; }
+      if (discoveryHero) {
+        const width=dragState.width||carousel.clientWidth||1;
+        const x=Math.max(-width,Math.min(width,dragState.currentX-dragState.startX));
+        const oldIndex=currentSlide,targetIndex=dragState.targetIndex;
+        const active=slides[oldIndex],target=slides[targetIndex];
+        dragState=null;
+        if(shouldCommit && target && targetIndex===getLoopedIndex(oldIndex+direction)){
+          carousel.style.setProperty('--vmg-swipe-exit-start',x+'px');
+          carousel.style.setProperty('--vmg-swipe-enter-start',(x+direction*width)+'px');
+          showSlide(targetIndex,direction);
+          if(prefersReducedMotion.matches){carousel.style.removeProperty('--vmg-swipe-exit-start');carousel.style.removeProperty('--vmg-swipe-enter-start');}
+        }else{showSlide(oldIndex);}
+        startAutoPlay();return;
+      }
       const width = dragState.width || carousel.clientWidth || 1;
       const active = slides[currentSlide];
       const targetIndex = getLoopedIndex(currentSlide + direction);
@@ -514,7 +619,7 @@
     carousel.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a, button, input, select, textarea')) return;
-      if (discoveryHero && (heroTransitionTimer !== null || !e.target.closest('.carousel-container'))) return;
+      if (discoveryHero && (e.pointerType === 'mouse' || heroTransitionTimer !== null || !e.target.closest('.carousel-container'))) return;
 
       stopAutoPlay();
       dragState = {
@@ -541,9 +646,7 @@
         e.preventDefault();
       }
 
-      if (dragState.hasMoved && !discoveryHero) {
-        updateDragFrame(dx);
-      }
+      if (dragState.hasMoved) updateDragFrame(dx);
     });
 
     function handlePointerEnd(e) {
