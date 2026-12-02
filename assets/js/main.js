@@ -252,6 +252,12 @@
       if (window.innerWidth >= 992) {
         const minHeight = Math.max(320, inner.offsetHeight + 94);
         carousel.style.setProperty('--vmg-fit-hero-height', Math.max(minHeight, available) + 'px');
+        const headline=inner.querySelector('.vmg-hero-main-title');
+        if(headline){
+          const titleRect=headline.getBoundingClientRect(),imageRect=imageViewport.getBoundingClientRect();
+          carousel.style.setProperty('--vmg-headline-top',(titleRect.top-imageRect.top)+'px');
+          carousel.style.setProperty('--vmg-headline-height',titleRect.height+'px');
+        }
       } else {
         const remaining = available - fixed.offsetHeight;
         carousel.style.setProperty('--vmg-fit-mobile-height', Math.max(270, remaining) + 'px');
