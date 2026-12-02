@@ -549,3 +549,48 @@
  .site-header.vmg-econship-header .vmg-nav-brand-row>.nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)!important}
 }
 @media(prefers-reduced-motion:reduce){.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-enter .home-hero-container,.home-view .home-main .vmg-discovery-hero .carousel-slide.vmg-slide-exit .home-hero-container{animation:none!important;opacity:1}}
+
+/* Cursor navigation and viewport-aware hero. */
+.vmg-hero-cursor{display:none;position:absolute;width:60px;height:60px;z-index:12;pointer-events:none;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .16s ease,transform .16s ease}
+.vmg-hero-cursor svg{width:100%;height:100%;display:block}
+.vmg-cursor-track{fill:rgba(255,255,255,.92);stroke:rgba(255,255,255,.6);stroke-width:1}
+.vmg-cursor-ring{stroke:#b87943;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100}
+.vmg-cursor-chevron{stroke:#102339;stroke-width:2}
+.vmg-hero-cursor[data-direction=previous] .vmg-cursor-chevron{transform:rotate(180deg);transform-origin:30px 30px}
+.vmg-discovery-hero .vmg-hero-pause{border:0;background:transparent;color:white;min-width:28px;min-height:32px;font-size:15px;cursor:pointer}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button{position:absolute!important;width:44px!important;height:44px!important;min-height:44px;top:50%!important;transform:translateY(-50%)!important;opacity:0!important;pointer-events:none!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button:focus-visible{opacity:1!important;pointer-events:auto!important;background:#102339!important}
+.home-view .home-main .vmg-discovery-hero .carousel-prev{left:12px!important}
+.home-view .home-main .vmg-discovery-hero .carousel-next{right:12px!important}
+.home-view .home-main .vmg-discovery-hero .carousel-nav button::after{left:50%!important;right:auto!important;top:50%!important}
+@media(min-width:992px) and (hover:hover) and (pointer:fine){
+ .vmg-hero-cursor{display:block}
+ .vmg-hero-cursor.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ .vmg-discovery-hero.vmg-cursor-active,.vmg-discovery-hero.vmg-cursor-active .carousel-container{cursor:none}
+ .vmg-discovery-hero a,.vmg-discovery-hero button{cursor:pointer}
+}
+@media(min-width:992px){
+ .home-view .home-main .home-hero.vmg-discovery-hero{min-height:0!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-container{height:var(--vmg-fit-hero-height,clamp(320px,calc(100svh - 205px),680px))!important;min-height:0!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{height:var(--vmg-fit-hero-height,clamp(320px,calc(100svh - 205px),680px));display:flex;align-items:center}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-top:0!important;padding-bottom:30px!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed::before{background:linear-gradient(90deg,#081726 0%,#081726 43%,rgba(8,23,38,.98) 46%,rgba(8,23,38,.82) 48%,rgba(8,23,38,.38) 51%,transparent 56%)}
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(90deg,#081726 0%,#081726 30%,rgba(8,23,38,.82) 44%,rgba(8,23,38,.16) 57%,transparent 69%)!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:calc(50% - 15px)!important;transform:translateY(-50%)!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed::after{top:calc(50% - 15px);transform:translate(-50%,-50%)}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone{margin-bottom:24px!important}
+ .home-view .home-main .vmg-discovery-hero .hero-utility{bottom:45px!important}
+}
+@media(min-width:992px) and (max-height:760px){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-main-title{font-size:clamp(28px,3.15vw,48px);margin-bottom:16px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-brandline{margin-bottom:10px}
+}
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero .carousel-nav{display:none!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-container{height:clamp(270px,var(--vmg-fit-mobile-height,76vw),440px)!important;min-height:270px!important}
+}
+@keyframes vmgHeroSlideIn{from{transform:translateX(var(--vmg-swipe-enter-start,100%));opacity:1}to{transform:translateX(0);opacity:1}}
+@keyframes vmgHeroSlideOut{from{transform:translateX(var(--vmg-swipe-exit-start,0px));opacity:1}to{transform:translateX(-100%);opacity:1}}
+@keyframes vmgHeroSlideInBackward{from{transform:translateX(var(--vmg-swipe-enter-start,-100%));opacity:1}to{transform:translateX(0);opacity:1}}
+@keyframes vmgHeroSlideOutBackward{from{transform:translateX(var(--vmg-swipe-exit-start,0px));opacity:1}to{transform:translateX(100%);opacity:1}}
+@media(prefers-reduced-motion:reduce){.vmg-hero-cursor{transition:none}}
