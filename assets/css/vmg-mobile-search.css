@@ -633,28 +633,32 @@
 @media(prefers-reduced-motion:reduce){.vmg-hero-shortcuts a{transition:none!important;transform:none!important}}
 
 /* Mobile homepage: a landscape photo at its natural aspect ratio.
-   The search and shortcuts stay on white; a single stationary fade starts
-   at the photo edge. No overlapping surfaces or scroll-driven image crop. */
+   The search ends at the photo's invisible top edge; shortcuts sit over
+   the existing stationary fade. The fixed layer is transparent so it cannot
+   draw a seam across the photo. No scroll-driven image crop. */
 @media(max-width:991px){
  body.home-view > .site-header.vmg-econship-header{
   border-bottom:1px solid #d8dfe5!important;
   box-shadow:0 1px 0 #d8dfe5!important;
  }
  .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{
-  position:relative!important;z-index:6;background:#fff!important;
+  position:relative!important;z-index:6;background:transparent!important;
   border:0!important;box-shadow:none!important;pointer-events:none;
  }
- .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-bottom:8px!important}
+ .home-view .home-main .vmg-discovery-hero{--vmg-mobile-shortcut-overlap:40px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-bottom:0!important}
  .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot{
-  margin:0 0 9px!important;position:relative;z-index:2;pointer-events:auto;
+  margin:0!important;position:relative;z-index:2;pointer-events:auto;
  }
  .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts{
   position:relative;z-index:1;pointer-events:auto;box-sizing:border-box;
-  height:auto;min-height:32px;align-items:center;padding:3px 0 5px!important;
+  height:var(--vmg-mobile-shortcut-overlap);min-height:var(--vmg-mobile-shortcut-overlap);
+  align-items:center;padding:3px 0 5px!important;background:transparent!important;
   margin:0!important;border:0!important;box-shadow:none!important;
  }
  .home-view .home-main .vmg-discovery-hero .carousel-container{
-  margin-top:0!important;height:clamp(270px,72vw,720px)!important;
+  margin-top:calc(-1 * var(--vmg-mobile-shortcut-overlap))!important;
+  height:clamp(270px,72vw,720px)!important;
   min-height:0!important;max-height:none!important;border:0!important;
   box-shadow:none!important;overflow:hidden!important;isolation:isolate;
   background:#071524!important;
@@ -662,7 +666,7 @@
  .home-view .home-main .vmg-discovery-hero .carousel-container::after{
   content:"";position:absolute;z-index:5;inset:0 0 auto;
   height:clamp(42px,12vw,80px);pointer-events:none;
-  background:linear-gradient(180deg,#fff 0%,#fff 2px,rgba(255,255,255,.22) 56%,transparent 100%);
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.22) 56%,transparent 100%);
  }
  .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide]{
   background:#071524!important;border:0!important;box-shadow:none!important;
