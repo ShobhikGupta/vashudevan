@@ -493,7 +493,7 @@
         document.querySelector('.vmg-page-scroll-progress')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204b';
+    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204c';
     document.head.appendChild(link);
     var rail = document.createElement('div');
     rail.className = 'vmg-page-scroll-progress';
@@ -534,4 +534,62 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initScrollProgress, { once: true });
   } else initScrollProgress();
+})();
+
+/* Enhance shared navigation and mobile search without changing link targets,
+   search state or dialog's accessible title. */
+(function () {
+  'use strict';
+  function initRolls() {
+    var header = document.querySelector('.site-header.vmg-econship-header');
+    if (!header) return;
+    header.querySelectorAll('.site-nav > ul > li > a').forEach(function (link) {
+      if (link.children.length || link.querySelector('.vmg-nav-roll-window')) return;
+      var label = link.textContent.trim();
+      if (!label) return;
+      var viewport = document.createElement('span');
+      viewport.className = 'vmg-nav-roll-window';
+      var track = document.createElement('span');
+      track.className = 'vmg-nav-roll-track';
+      track.textContent = label;
+      track.setAttribute('data-roll-label', label);
+      viewport.appendChild(track);
+      link.replaceChildren(viewport);
+      if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', label);
+    });
+    function enhanceSearchTitle() {
+      var title = document.getElementById('vmg-mobile-search-title');
+      if (!title) return false;
+      if (title.querySelector('.vmg-search-heading-track')) return true;
+      var label = title.textContent.trim() || 'Search VMG';
+      var track = document.createElement('span');
+      track.className = 'vmg-search-heading-track';
+      var first = document.createElement('span');
+      first.className = 'vmg-search-heading-label';
+      first.textContent = label;
+      var brand = document.createElement('span');
+      brand.className = 'vmg-search-heading-logo';
+      brand.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img');
+      img.src = '/assets/img/vmg-header-logo-combined.png';
+      img.alt = '';
+      img.decoding = 'async';
+      brand.appendChild(img);
+      var last = first.cloneNode(true);
+      last.classList.add('vmg-search-heading-repeat');
+      last.setAttribute('aria-hidden', 'true');
+      track.append(first, brand, last);
+      title.replaceChildren(track);
+      return true;
+    }
+    if (!enhanceSearchTitle() && 'MutationObserver' in window) {
+      var observer = new MutationObserver(function () {
+        if (enhanceSearchTitle()) observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRolls, { once: true });
+  } else initRolls();
 })();
