@@ -493,7 +493,7 @@
         document.querySelector('.vmg-page-scroll-progress')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204a';
+    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204b';
     document.head.appendChild(link);
     var rail = document.createElement('div');
     rail.className = 'vmg-page-scroll-progress';

@@ -20,7 +20,7 @@
 }
 
 /* Center the three strokes as a single group within the mobile brand row.
-   Keep the visible right edge aligned with the search's 16px gutter. */
+   Keep the existing button position; center the artwork within its touch area. */
 @media(max-width:991px){
  .site-header.vmg-econship-header > .header-inner{
   width:100%!important;max-width:none!important;box-sizing:border-box!important;
@@ -36,12 +36,12 @@
   max-width:44px!important;box-sizing:border-box!important;
   margin:auto 0!important;padding:0!important;transform:none!important;
   display:flex!important;flex-direction:column!important;
-  align-items:flex-end!important;justify-content:center!important;gap:6px!important;
+  align-items:center!important;justify-content:center!important;gap:6px!important;
  }
  .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle > span{
   display:block!important;position:relative!important;inset:auto!important;
   flex:0 0 2px!important;width:24px!important;height:2px!important;
-  margin:0!important;padding:0!important;align-self:flex-end!important;
+  margin:0!important;padding:0!important;align-self:center!important;
   transform-origin:center!important;
  }
  .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle.open > span:nth-child(1){
@@ -53,4 +53,24 @@
 }
 @media(prefers-reduced-motion:reduce){
  .vmg-page-scroll-progress > span{transition:none!important}
+}
+
+/* Slightly smaller rotating examples in hero, docked and desktop search.
+   Match the stationary prefix to the animated name; leave the actual
+   input and submit button alone. */
+.vmg-global-search-trigger .vmg-global-search-example,
+.vmg-mobile-search-dialog .vmg-search-input-prompt,
+.vmg-mobile-search-field .vmg-search-input-prompt{
+ font-size:12px!important;
+}
+.vmg-global-search-example .vmg-search-prefix,
+.vmg-global-search-example .vmg-search-name,
+.vmg-search-input-prompt .vmg-search-prefix,
+.vmg-search-input-prompt .vmg-search-name{
+ font-size:inherit!important;
+}
+@media(max-width:991px){
+ .vmg-global-search-trigger .vmg-global-search-example{font-size:11.5px!important}
+ .vmg-mobile-search-dialog .vmg-search-input-prompt,
+ .vmg-mobile-search-field .vmg-search-input-prompt{font-size:13px!important}
 }
