@@ -493,7 +493,7 @@
         document.querySelector('.vmg-page-scroll-progress')) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204c';
+    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204d';
     document.head.appendChild(link);
     var rail = document.createElement('div');
     rail.className = 'vmg-page-scroll-progress';
@@ -571,10 +571,32 @@
       brand.className = 'vmg-search-heading-logo';
       brand.setAttribute('aria-hidden', 'true');
       var img = document.createElement('img');
-      img.src = '/assets/img/vmg-header-logo-combined.png';
+      img.src = '/assets/img/vmg-combined-logo.png';
       img.alt = '';
       img.decoding = 'async';
       brand.appendChild(img);
+      // Reuse the actual combined header artwork and its rendered dimensions
+      // whenever the public header uses a single combined image.
+      function syncBrandSize() {
+        if (window.innerWidth >= 992) return;
+        var live = header.querySelector('.logo img');
+        if (!live) return;
+        var src = live.currentSrc || live.src || '';
+        if (!/combined|lockup/i.test(src + ' ' + live.className)) return;
+        var rect = live.getBoundingClientRect();
+        if (rect.width < 60 || rect.height < 20) return;
+        if (img.src !== src) img.src = src;
+        title.style.setProperty('--vmg-search-brand-width', rect.width + 'px');
+        title.style.setProperty('--vmg-search-brand-height', rect.height + 'px');
+        title.style.setProperty('--vmg-search-heading-height', Math.max(60, Math.ceil(rect.height)) + 'px');
+      }
+      syncBrandSize();
+      window.addEventListener('resize', syncBrandSize, { passive: true });
+      window.addEventListener('load', syncBrandSize, { once: true });
+      if ('ResizeObserver' in window) {
+        var liveLogo = header.querySelector('.logo');
+        if (liveLogo) new ResizeObserver(syncBrandSize).observe(liveLogo);
+      }
       var last = first.cloneNode(true);
       last.classList.add('vmg-search-heading-repeat');
       last.setAttribute('aria-hidden', 'true');
