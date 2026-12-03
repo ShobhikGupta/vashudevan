@@ -750,3 +750,10 @@
   content:none!important;display:none!important;
  }
 }
+
+/* Option 2: intentional mobile-only headline break, preserving the desktop
+   headline and a consistent type size and weight on all three lines. */
+.vmg-hero-main-title .vmg-hero-mobile-break{display:none}
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-main-title .vmg-hero-mobile-break{display:inline}
+}
