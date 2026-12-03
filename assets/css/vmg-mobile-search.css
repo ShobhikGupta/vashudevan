@@ -663,10 +663,24 @@
   box-shadow:none!important;overflow:hidden!important;isolation:isolate;
   background:#fff!important;
  }
+ /* Paint the fade on the stationary discovery layer, spanning the join
+    instead of clipping it at the photo's top edge. */
+ .home-view .home-main .vmg-discovery-hero{
+  --vmg-mobile-fade-height:clamp(49px,14vw,90px);
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{
+  overflow:visible!important;isolation:isolate;
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed::after{
+  content:"";display:block;position:absolute;z-index:0;
+  left:0;right:0;top:auto;
+  bottom:calc(var(--vmg-mobile-shortcut-overlap) - var(--vmg-mobile-fade-height));
+  width:100%;height:calc(var(--vmg-mobile-fade-height) + 4px);
+  transform:none;pointer-events:none;border:0;box-shadow:none;
+  background:linear-gradient(180deg,#fff 0px,#fff 6px,rgba(255,255,255,.73) 23%,rgba(255,255,255,.25) 63%,transparent 100%);
+ }
  .home-view .home-main .vmg-discovery-hero .carousel-container::after{
-  content:"";position:absolute;z-index:5;inset:0 0 auto;
-  height:clamp(49px,14vw,90px);pointer-events:none;
-  background:linear-gradient(180deg,#fff 0%,#fff 2px,rgba(255,255,255,.73) 23%,rgba(255,255,255,.25) 63%,transparent 100%);
+  content:none!important;display:none!important;
  }
  .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide]{
   background:#071524!important;border:0!important;box-shadow:none!important;
@@ -781,5 +795,25 @@
  }
  .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot{
   width:100%!important;max-width:100%!important;margin:0!important;
+ }
+}
+
+/* Subtle text-only elevation for changing slide copy, on every viewport.
+   Do not affect the stationary desktop headline or add a visible text panel. */
+.home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .hero-title{
+ text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 9px rgba(3,12,22,.68),0 0 18px rgba(3,12,22,.28)!important;
+}
+.home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .subline{
+ text-shadow:0 1px 2px rgba(0,0,0,.65),0 2px 7px rgba(3,12,22,.63)!important;
+}
+@media(max-width:991px){
+ .home-view .home-main .home-hero.vmg-discovery-hero,
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner,
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot,
+ .home-view .home-main .vmg-discovery-hero .carousel-container{
+  border:0!important;box-shadow:none!important;outline:0;
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot .vmg-global-search-trigger{
+  box-shadow:0 1px 7px rgba(9,21,37,.09)!important;
  }
 }
