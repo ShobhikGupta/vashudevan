@@ -1,0 +1,56 @@
+/* Viewport scroll position, not a loading or carousel timer. */
+.vmg-page-scroll-progress{
+ position:fixed;inset:0 0 auto;z-index:2200;height:3px;
+ pointer-events:none;overflow:hidden;background:transparent;
+}
+.vmg-page-scroll-progress[hidden]{display:none!important}
+.vmg-page-scroll-progress > span{
+ display:block;width:100%;height:100%;background:#2f80ed;
+ transform:scaleX(0);transform-origin:left center;
+}
+
+/* Slightly deeper shadows only on the rotating desktop slide copy. */
+@media(min-width:992px){
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .hero-title{
+  text-shadow:0 1px 2px rgba(0,0,0,.60),0 3px 10px rgba(3,12,22,.76),0 0 19px rgba(3,12,22,.34)!important;
+ }
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .subline{
+  text-shadow:0 1px 2px rgba(0,0,0,.70),0 2px 8px rgba(3,12,22,.70)!important;
+ }
+}
+
+/* Center the three strokes as a single group within the mobile brand row.
+   Keep the visible right edge aligned with the search's 16px gutter. */
+@media(max-width:991px){
+ .site-header.vmg-econship-header > .header-inner{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+  margin-inline:0!important;padding-inline:0!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row{
+  position:relative!important;width:100%!important;max-width:none!important;
+  box-sizing:border-box!important;margin-inline:0!important;padding-inline:16px 72px!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle{
+  position:absolute!important;inset:0 16px 0 auto!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  max-width:44px!important;box-sizing:border-box!important;
+  margin:auto 0!important;padding:0!important;transform:none!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;justify-content:center!important;gap:6px!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle > span{
+  display:block!important;position:relative!important;inset:auto!important;
+  flex:0 0 2px!important;width:24px!important;height:2px!important;
+  margin:0!important;padding:0!important;align-self:flex-end!important;
+  transform-origin:center!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle.open > span:nth-child(1){
+  transform:translateY(8px) rotate(45deg)!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle.open > span:nth-child(3){
+  transform:translateY(-8px) rotate(-45deg)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .vmg-page-scroll-progress > span{transition:none!important}
+}

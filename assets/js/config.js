@@ -484,3 +484,54 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
+/* Shared VMG reading-position rail for every page using the public header. */
+(function () {
+  'use strict';
+  function initScrollProgress() {
+    if (!document.querySelector('.site-header.vmg-econship-header') ||
+        document.querySelector('.vmg-page-scroll-progress')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/assets/css/vmg-scroll-progress.css?v=20261204a';
+    document.head.appendChild(link);
+    var rail = document.createElement('div');
+    rail.className = 'vmg-page-scroll-progress';
+    rail.setAttribute('aria-hidden', 'true');
+    rail.hidden = true;
+    var fill = document.createElement('span');
+    rail.appendChild(fill);
+    document.body.appendChild(rail);
+    var frame = 0;
+    var previous = -1;
+    function update() {
+      frame = 0;
+      var root = document.scrollingElement || document.documentElement;
+      var max = Math.max(0, root.scrollHeight - root.clientHeight);
+      var progress = max > 0 ? Math.max(0, Math.min(1, root.scrollTop / max)) : 0;
+      if (progress === previous) return;
+      previous = progress;
+      rail.hidden = progress === 0;
+      fill.style.transform = 'scaleX(' + progress + ')';
+    }
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('orientationchange', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
+    window.addEventListener('load', schedule);
+    document.addEventListener('vmg:loader-hidden', schedule);
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(schedule);
+      observer.observe(document.documentElement);
+      observer.observe(document.body);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    update();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollProgress, { once: true });
+  } else initScrollProgress();
+})();
