@@ -818,24 +818,36 @@
  }
 }
 
-/* vmg-hero-action-circle-fill: center-out reveal on all six hero cards.
-   Keep text contrast throughout the reveal, and preserve card dimensions. */
+/* vmg-hero-action-circle-fill: keep the copper/white hierarchy even on
+   the dark hero. A restrained tonal reveal and synchronized arrow motion. */
 .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action{
  position:relative;isolation:isolate;overflow:hidden;z-index:0;
- --vmg-card-reveal:#f1e4d7;
+ --vmg-card-reveal:#f3e7da;
+ --vmg-card-hover-border:#d7b28f;
+ transition:box-shadow .22s ease,transform .22s ease,border-color .38s ease;
 }
 .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action--primary{
- --vmg-card-reveal:#0a1728;
+ --vmg-card-reveal:#995c30;
+ --vmg-card-hover-border:#c28b5b;
 }
 .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before{
- content:"";position:absolute;inset:0;border-radius:inherit;
+ content:"";position:absolute;inset:-1px;
  z-index:-1;pointer-events:none;background:var(--vmg-card-reveal);
  clip-path:circle(0% at 50% 50%);
- transition:clip-path .8s cubic-bezier(.22,.75,.25,1);
+ transition:clip-path .52s cubic-bezier(.25,.7,.25,1);
+}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action .vmg-hero-action-arrow{
+ transition:translate .38s cubic-bezier(.25,.7,.25,1);
 }
 @media(hover:hover) and (pointer:fine){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover{
+  border-color:var(--vmg-card-hover-border);
+ }
  .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover::before{
   clip-path:circle(100% at 50% 50%);
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover .vmg-hero-action-arrow{
+  translate:5px 0;
  }
 }
 .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:focus-visible::before,
@@ -848,7 +860,15 @@
  }
 }
 @media(prefers-reduced-motion:reduce){
- .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before{
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action,
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before,
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action .vmg-hero-action-arrow{
   transition:none;
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover{
+  transform:none;
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover .vmg-hero-action-arrow{
+  translate:0 0;
  }
 }
