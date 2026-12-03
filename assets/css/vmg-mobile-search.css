@@ -691,3 +691,21 @@
 @media(max-width:991px) and (prefers-reduced-motion:reduce){
  .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide]>img{scale:1!important}
 }
+
+/* Mobile: search ends where the photograph begins; shortcuts float over its
+   stationary white fade, independent of the horizontally moving slides. */
+@media(max-width:991px){
+ .home-view .home-main .vmg-discovery-hero{--vmg-mobile-photo-overlap:52px}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{background:linear-gradient(to bottom,#fff 0%,#fff calc(100% - var(--vmg-mobile-photo-overlap)),transparent calc(100% - var(--vmg-mobile-photo-overlap)))!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-bottom:0!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot{margin-bottom:0!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts{padding:10px 0 8px!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-container{margin-top:calc(-1 * var(--vmg-mobile-photo-overlap))!important;border:0!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-container::after{height:clamp(105px,32vw,155px);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 25%,rgba(255,255,255,.78) 45%,rgba(255,255,255,.28) 73%,transparent 100%)}
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(180deg,transparent 20%,rgba(7,21,36,.16) 34%,rgba(7,21,36,.64) 59%,#071524 100%)!important;border:0!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:30%!important;bottom:88px!important;justify-content:center;min-height:0!important}
+ .home-view .home-main .vmg-discovery-hero .hero-utility{bottom:46px!important}
+}
+@media(max-width:359px){
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:27%!important;bottom:76px!important}
+}
