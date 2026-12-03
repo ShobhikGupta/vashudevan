@@ -817,3 +817,38 @@
   box-shadow:0 1px 7px rgba(9,21,37,.09)!important;
  }
 }
+
+/* vmg-hero-action-circle-fill: center-out reveal on all six hero cards.
+   Keep text contrast throughout the reveal, and preserve card dimensions. */
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action{
+ position:relative;isolation:isolate;overflow:hidden;z-index:0;
+ --vmg-card-reveal:#f1e4d7;
+}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action--primary{
+ --vmg-card-reveal:#0a1728;
+}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ z-index:-1;pointer-events:none;background:var(--vmg-card-reveal);
+ clip-path:circle(0% at 50% 50%);
+ transition:clip-path .8s cubic-bezier(.22,.75,.25,1);
+}
+@media(hover:hover) and (pointer:fine){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:hover::before{
+  clip-path:circle(100% at 50% 50%);
+ }
+}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:focus-visible::before,
+.home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action:active::before{
+ clip-path:circle(100% at 50% 50%);
+}
+@media(hover:none){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before{
+  transition-duration:.22s;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-action-zone .vmg-hero-action::before{
+  transition:none;
+ }
+}
