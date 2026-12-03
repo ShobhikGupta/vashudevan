@@ -301,6 +301,21 @@
           if(userPaused)stopAutoPlay(); else startAutoPlay();
         });
       }
+      let zoomFrame=0;
+      const mobileMotion=window.matchMedia('(max-width: 991px) and (prefers-reduced-motion: no-preference)');
+      function updatePhotoZoom(){
+        zoomFrame=0;
+        const r=imageViewport.getBoundingClientRect();
+        const header=document.querySelector('.site-header');
+        const top=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+        const progress=mobileMotion.matches?Math.max(0,Math.min(1,(top-r.top)/Math.max(1,r.height))):0;
+        carousel.style.setProperty('--vmg-mobile-scroll-zoom',(1+0.055*progress).toFixed(4));
+      }
+      function schedulePhotoZoom(){if(!zoomFrame)zoomFrame=requestAnimationFrame(updatePhotoZoom);}
+      window.addEventListener('scroll',schedulePhotoZoom,{passive:true});
+      window.addEventListener('resize',schedulePhotoZoom,{passive:true});
+      mobileMotion.addEventListener('change',schedulePhotoZoom);
+      schedulePhotoZoom();
       window.addEventListener('resize',fitHero);
       window.addEventListener('load',fitHero,{once:true});
       if(document.fonts)document.fonts.ready.then(fitHero);
