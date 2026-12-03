@@ -692,20 +692,24 @@
  .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide]>img{scale:1!important}
 }
 
-/* Mobile: search ends where the photograph begins; shortcuts float over its
-   stationary white fade, independent of the horizontally moving slides. */
+/* Mobile: one shared boundary for search and image, with a compact fixed fade.
+   Shortcut row height and overlap must match, so no blank strip can develop. */
 @media(max-width:991px){
- .home-view .home-main .vmg-discovery-hero{--vmg-mobile-photo-overlap:52px}
+ .home-view .home-main .vmg-discovery-hero{--vmg-mobile-photo-overlap:44px}
  .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed{background:linear-gradient(to bottom,#fff 0%,#fff calc(100% - var(--vmg-mobile-photo-overlap)),transparent calc(100% - var(--vmg-mobile-photo-overlap)))!important}
  .home-view .home-main .vmg-discovery-hero .vmg-hero-fixed-inner{padding-bottom:0!important}
- .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot{margin-bottom:0!important}
- .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts{padding:10px 0 8px!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-search-slot{margin:0!important;position:relative;z-index:2}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts{box-sizing:border-box;height:var(--vmg-mobile-photo-overlap);min-height:var(--vmg-mobile-photo-overlap);align-items:center;padding:5px 0 7px!important;margin:0!important;border:0!important}
  .home-view .home-main .vmg-discovery-hero .carousel-container{margin-top:calc(-1 * var(--vmg-mobile-photo-overlap))!important;border:0!important}
- .home-view .home-main .vmg-discovery-hero .carousel-container::after{height:clamp(105px,32vw,155px);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 25%,rgba(255,255,255,.78) 45%,rgba(255,255,255,.28) 73%,transparent 100%)}
- .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(180deg,transparent 20%,rgba(7,21,36,.16) 34%,rgba(7,21,36,.64) 59%,#071524 100%)!important;border:0!important}
- .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:30%!important;bottom:88px!important;justify-content:center;min-height:0!important}
+ .home-view .home-main .vmg-discovery-hero .carousel-container::after{height:clamp(68px,20vw,86px);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.18) 55%,transparent 100%)}
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay{background:linear-gradient(180deg,transparent 24%,rgba(7,21,36,.18) 38%,rgba(7,21,36,.60) 65%,#071524 100%)!important;border:0!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:30%!important;bottom:88px!important;justify-content:center;align-items:flex-start!important;min-height:0!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container::before{content:"";display:block;width:26px;height:2px;flex:0 0 2px;background:#dda66c;border-radius:1px;margin:0 0 10px}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .hero-title{font-size:clamp(20px,5.5vw,27px)!important;font-weight:800!important;line-height:1.18!important;letter-spacing:-.025em!important;color:#fff!important;text-shadow:0 1px 4px rgba(7,21,36,.55)!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .subline{font-size:clamp(12px,3.25vw,15px)!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0!important;margin:9px 0 0!important;color:#e2e7ed!important;text-shadow:0 1px 3px rgba(7,21,36,.55)!important}
  .home-view .home-main .vmg-discovery-hero .hero-utility{bottom:46px!important}
 }
 @media(max-width:359px){
  .home-view .home-main .vmg-discovery-hero .hero-overlay .home-hero-container{top:27%!important;bottom:76px!important}
+ .home-view .home-main .vmg-discovery-hero .hero-overlay .hero-title{font-size:19px!important}
 }
