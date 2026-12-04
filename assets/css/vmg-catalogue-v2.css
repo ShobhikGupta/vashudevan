@@ -275,3 +275,5 @@ body.vmg-c2-drawer-open{overflow:hidden!important}
  .vmg-c2-edge{padding:10px 3px;width:23px;box-sizing:border-box}
 }
 @media(prefers-reduced-motion:reduce){.vmg-c2-catalogue-drawer,.vmg-c2-catalogue-drawer.is-closing{animation:none!important}.vmg-c2-pill,.vmg-c2-explorer-expand svg{transition:none!important}}
+
+body.vmg-c2-clean-browsing .vmg-bot-greeting{display:none!important}

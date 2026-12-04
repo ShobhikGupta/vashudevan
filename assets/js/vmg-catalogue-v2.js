@@ -24,6 +24,7 @@ function initCatalogue(all){
  let division=fixed?fixed.division:scope==='metals'||scope==='minerals'?scope:'all',view='catalogue',active='',materialId='',collapsed=false;
  const storageKey='vmg-catalogue-state:'+location.pathname;
  try{if(!fixed&&localStorage.getItem('vmg-catalogue-view')==='grid')view='grid';const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(saved){if(['all','metals','minerals'].includes(saved.division)&&scope==='all')division=saved.division;active=saved.active||'';materialId=saved.materialId||'';}}catch(e){}
+ if(fixed)view='catalogue';
  const search=document.getElementById('product-search'),section=root.closest('.vmg-products-directory'),status=document.getElementById('search-results-count');
  const sticky=el('div','vmg-c2-sticky-controls'),toolbar=el('div','vmg-c2-toolbar'),tabs=el('div','vmg-c2-tabs'),views=el('div','vmg-c2-views'),pills=el('div','vmg-c2-category-pills');
  pills.setAttribute('aria-label','Material categories');
@@ -63,7 +64,7 @@ function initCatalogue(all){
   const done=()=>{clearTimeout(closeTimer);closing=false;drawer.classList.remove('is-closing');drawer.close();document.body.classList.remove('vmg-c2-drawer-open');if(restore&&returnFocus?.isConnected)returnFocus.focus({preventScroll:true});if(after)after();schedule();};
   if(reduced())done();else{drawer.classList.add('is-closing');closeTimer=setTimeout(done,240);}
  }
- function openDrawer(e){if(drawer.open||!mobile.matches||view!=='catalogue'||root.hidden)return;returnFocus=e?.currentTarget||edge;buildNav(drawerBody,true);document.body.classList.add('vmg-c2-drawer-open');drawer.showModal();close.focus({preventScroll:true});schedule();}
+ function openDrawer(e){if(drawer.open||!mobile.matches||view!=='catalogue'||root.hidden||!drawer.showModal)return;returnFocus=e?.currentTarget||edge;buildNav(drawerBody,true);document.body.classList.add('vmg-c2-drawer-open');drawer.showModal();close.focus({preventScroll:true});schedule();}
  edge.onclick=e=>{if(mobile.matches)openDrawer(e);else{collapsed=false;applyCollapsed();}};
  close.onclick=()=>closeDrawer();drawer.addEventListener('cancel',e=>{e.preventDefault();closeDrawer();});drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer();});
  let touch=null;head.addEventListener('touchstart',e=>{touch=e.touches[0].clientX;},{passive:true});head.addEventListener('touchend',e=>{if(touch!==null&&touch-e.changedTouches[0].clientX>65)closeDrawer();touch=null;},{passive:true});
