@@ -60,8 +60,8 @@
     script.setAttribute(marker, 'true');
     document.head.appendChild(script);
   }
-  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261204a','data-vmg-header-desk-css');
-  loadScript('/assets/js/vmg-header-desk.js?v=20261204a','data-vmg-header-desk-js');
+  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261204b','data-vmg-header-desk-css');
+  loadScript('/assets/js/vmg-header-desk.js?v=20261204b','data-vmg-header-desk-js');
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204j', 'data-vmg-catalogue-v2-css');
   loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204k', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
