@@ -61,7 +61,7 @@
     document.head.appendChild(script);
   }
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204j', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204j', 'data-vmg-catalogue-v2-js');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204k', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
@@ -621,7 +621,7 @@
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204j';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;

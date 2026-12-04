@@ -310,7 +310,8 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:
 /* Unify the mobile header and navigation glyphs, eliminating older span rules. */
 @media(max-width:991px){
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li.has-submenu>a::after{content:none!important;display:none!important}
- html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li>a>.vmg-c2-icon{
+ html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li>a.vmg-c2-nav-link>.vmg-c2-icon,
+ html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li.has-submenu>a>.vmg-about-chevron{
   display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important;margin:0!important;stroke-width:1.7!important;color:#9daec0!important;transform:rotate(-90deg)!important;
  }
  html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a>.vmg-c2-icon,
@@ -323,7 +324,7 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:
  html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item>a.vmg-mobile-desk>span{flex:0 0 auto!important;margin:0!important;white-space:nowrap!important}
  html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item :is(a,button)>svg{width:16px!important;height:16px!important;flex:0 0 16px!important;margin:0!important;color:#dca978!important;stroke-width:1.7!important}
  html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle{
-  display:grid!important;place-items:center!important;position:relative!important;padding:0!important;width:42px!important;height:42px!important;flex:0 0 42px!important;
+  display:grid!important;place-items:center!important;position:absolute!important;left:auto!important;right:16px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important;padding:0!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex:0 0 44px!important;
  }
  html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle>span{
   position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;align-self:auto!important;width:24px!important;height:2px!important;margin:0!important;border-radius:2px!important;transform-origin:center!important;
@@ -338,3 +339,22 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:
  .home-view .home-main .vmg-discovery-hero .vmg-hero-main-title .vmg-hero-title-bottom.vmg-tagline-wrap{white-space:normal!important;text-wrap:balance!important}
 }
 @media(max-width:991px) and (prefers-reduced-motion:reduce){html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle>span{transition:none!important}}
+
+/* Mobile header: reserve the right-hand touch target without moving the logo. */
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row{
+  position:relative!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding-inline:16px 72px!important;margin-inline:0!important;
+ }
+ html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle{
+  right:max(16px,env(safe-area-inset-right,0px))!important;left:auto!important;top:50%!important;bottom:auto!important;position:absolute!important;transform:translateY(-50%)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%!important;
+ }
+ html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle.open{background:#f2f3f4!important}
+ html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item>a.vmg-mobile-desk>.vmg-c2-icon{
+  transform:none!important;rotate:none!important;translate:none!important;color:#dca978!important;opacity:1!important;width:16px!important;height:16px!important;flex:0 0 16px!important;
+ }
+ /* Keep the five quick links visible together at ordinary phone widths. */
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts{gap:4px!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts a{font-size:10px!important;gap:3px!important;padding:3px 5px 3px 4px!important;white-space:nowrap}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts img{width:15px!important;height:15px!important}
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts a:last-child{padding-inline:6px!important}
+}
