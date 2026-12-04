@@ -617,3 +617,28 @@
     document.addEventListener('DOMContentLoaded', initRolls, { once: true });
   } else initRolls();
 })();
+
+/* Inset mobile navigation uses the existing menu markup and controller. */
+(function(){
+ 'use strict';
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204a';document.head.appendChild(style);
+ function init(){
+  var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
+  if(!nav||!toggle||!brand)return;
+  var mq=window.matchMedia('(max-width:991px)');
+  function geometry(){if(mq.matches){var r=brand.getBoundingClientRect();if(r.bottom>0)nav.style.setProperty('--vmg-menu-top',Math.ceil(r.bottom)+'px');}}
+  function sync(){geometry();if(mq.matches&&nav.classList.contains('open')){nav.querySelector(':scope > ul')?.scrollTo({top:0,behavior:'instant'});}}
+  new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',geometry,{passive:true});window.visualViewport?.addEventListener('resize',geometry,{passive:true});
+  if('ResizeObserver'in window)new ResizeObserver(geometry).observe(brand);
+  geometry();
+  document.addEventListener('keydown',function(e){
+   if(e.key!=='Tab'||!mq.matches||!nav.classList.contains('open'))return;
+   var f=[toggle].concat(Array.from(nav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')).filter(function(n){return n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&!n.closest('[hidden]')&&(!n.closest('.submenu')||n.closest('.has-submenu.open'));}));
+   var first=f[0],last=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
