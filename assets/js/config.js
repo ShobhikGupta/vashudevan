@@ -621,7 +621,7 @@
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204f';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204g';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -631,25 +631,57 @@
   var footer=document.createElement('div');footer.className='vmg-fullscreen-menu-footer';footer.hidden=true;nav.appendChild(footer);
   var mq=window.matchMedia('(max-width:991px)'),wasOpen=false;
   Array.from(list.children).forEach(function(n,i){n.style.setProperty('--vmg-menu-order',String(i));});
+  // Measure from the actual header and layout viewport, never the hidden/clipped menu.
+  // Lock these values for both directions of the reveal.
+  var unlockAt=0,settleTimer=0,geometryFrame=0;
+  function measure(){
+   if(!mq.matches)return;
+   var r=brand.getBoundingClientRect(),t=toggle.getBoundingClientRect();
+   var w=document.documentElement.clientWidth||window.innerWidth,h=window.innerHeight;
+   if(r.bottom<=0||t.width<=0||w<=0||h<=0)return;
+   var top=Math.ceil(r.bottom),x=t.left+t.width/2,y=t.top+t.height/2-top;
+   // Use the farthest of the four viewport corners, with a small safety margin.
+   var radius=Math.ceil(Math.hypot(Math.max(Math.abs(x),Math.abs(w-x)),Math.max(Math.abs(y),Math.abs(h-top-y)))+24);
+   nav.style.setProperty('--vmg-menu-top',top+'px');
+   nav.style.setProperty('--vmg-menu-origin-x',x+'px');
+   nav.style.setProperty('--vmg-menu-origin-y',y+'px');
+   nav.style.setProperty('--vmg-menu-radius',radius+'px');
+  }
+  function scheduleGeometry(){
+   if(!mq.matches||performance.now()<unlockAt||geometryFrame)return;
+   geometryFrame=requestAnimationFrame(function(){
+    geometryFrame=0;
+    if(performance.now()>=unlockAt)measure();
+   });
+  }
   function geometry(){
    if(mq.matches){
-    var r=brand.getBoundingClientRect();if(r.bottom>0)nav.style.setProperty('--vmg-menu-top',Math.ceil(r.bottom)+'px');
-    var t=toggle.getBoundingClientRect(),n=nav.getBoundingClientRect(),x=t.left+t.width/2-n.left,y=t.top+t.height/2-n.top;
-    nav.style.setProperty('--vmg-menu-origin-x',x+'px');nav.style.setProperty('--vmg-menu-origin-y',y+'px');
-    nav.style.setProperty('--vmg-menu-radius',Math.ceil(Math.hypot(Math.max(x,n.width-x),Math.max(Math.abs(y),Math.abs(n.height-y)))+8)+'px');
     if(brochure.parentElement!==footer)footer.appendChild(brochure);
     nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
     footer.hidden=false;
+    scheduleGeometry();
    }else{
     if(brochure.parentElement!==originalParent)originalParent.insertBefore(brochure,originalNext);footer.hidden=true;
    }
   }
+  // Capture the tap before the existing controller changes header/menu classes.
+  toggle.addEventListener('click',function(){
+   if(mq.matches&&performance.now()>=unlockAt&&!nav.classList.contains('open'))measure();
+   if(mq.matches)unlockAt=performance.now()+460;
+  },true);
   function sync(){
-   geometry();var open=mq.matches&&nav.classList.contains('open');
-   nav.inert=mq.matches&&!open;
-   if(open&&!wasOpen)list.scrollTop=0;
+   var open=mq.matches&&nav.classList.contains('open');
+   if(open!==wasOpen){
+    unlockAt=performance.now()+460;
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(function(){scheduleGeometry();},480);
+    if(open)list.scrollTop=0;
+   }
+   geometry();nav.inert=mq.matches&&!open;
    wasOpen=open;
   }
+  measure();
+  style.addEventListener('load',scheduleGeometry,{once:true});
   new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
   // Defend against older cached utility code recreating the moved brochure.
   new MutationObserver(function(){

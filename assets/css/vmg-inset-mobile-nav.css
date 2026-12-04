@@ -206,3 +206,27 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links{display:gr
 html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 0!important;font:500 19px/1.4 Manrope,Arial,sans-serif!important;color:#f5f7fa!important;text-decoration:none!important;background:transparent!important;box-shadow:none!important}
 }
 @media(max-width:991px) and (prefers-reduced-motion:reduce){html body .site-header.vmg-econship-header #site-nav.site-nav,html body .site-header.vmg-econship-header #site-nav.site-nav.open,html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul{transition:none!important}.vmg-mobile-drill,.vmg-mobile-drill.is-leaving{animation:none!important}}
+
+/* Keep the reveal on one stable clip-path transition; avoid competing child animations. */
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header #site-nav.site-nav{
+  z-index:50001!important;
+  will-change:clip-path;
+  clip-path:circle(0px at var(--vmg-menu-origin-x,calc(100% - 32px)) var(--vmg-menu-origin-y,0px))!important;
+  transition:clip-path 360ms cubic-bezier(.32,.16,.32,1),visibility 0s linear 360ms!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open{
+  clip-path:circle(var(--vmg-menu-radius,150vmax) at var(--vmg-menu-origin-x,calc(100% - 32px)) var(--vmg-menu-origin-y,0px))!important;
+  transition:clip-path 360ms cubic-bezier(.32,.16,.32,1),visibility 0s!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul>li,
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open .vmg-fullscreen-menu-footer{
+  animation:none!important;
+ }
+}
+@media(max-width:991px) and (prefers-reduced-motion:reduce){
+ html body .site-header.vmg-econship-header #site-nav.site-nav,
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open{
+  transition:none!important;will-change:auto;
+ }
+}
