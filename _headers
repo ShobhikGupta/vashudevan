@@ -66,3 +66,9 @@
 
 /disclaimer/
   Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-header-desk.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-desk.css
+  Cache-Control: no-cache, must-revalidate

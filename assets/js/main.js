@@ -2471,7 +2471,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function navigationBusy(){
     var nav=document.getElementById('site-nav');
-    return !!(document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-reveal-hold') || document.body.classList.contains('vmg-c2-sheet-open') || (nav && nav.classList.contains('open')) || document.querySelector('.vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')));
+    return !!(document.body && (document.body.classList.contains('vmg-desk-open') || document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-reveal-hold') || document.body.classList.contains('vmg-c2-sheet-open') || (nav && nav.classList.contains('open')) || document.querySelector('.vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')));
   }
   function createPopup() {
     if(navigationBusy()){
