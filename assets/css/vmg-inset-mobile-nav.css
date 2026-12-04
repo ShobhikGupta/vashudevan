@@ -172,3 +172,37 @@
   background:#f2f3f4!important;border-radius:50%!important;box-shadow:none!important;
  }
 }
+
+.vmg-mobile-drill[hidden]{display:none!important}
+@media(min-width:992px){.vmg-mobile-drill{display:none!important}}
+@media(max-width:991px){
+html body .site-header.vmg-econship-header #site-nav.site-nav{
+ clip-path:circle(0px at var(--vmg-menu-origin-x, calc(100% - 32px)) var(--vmg-menu-origin-y,0px))!important;
+ opacity:1!important;
+ transition:clip-path .42s cubic-bezier(.4,0,.2,1),visibility 0s linear .42s!important;
+}
+html body .site-header.vmg-econship-header #site-nav.site-nav.open{
+ clip-path:circle(var(--vmg-menu-radius,150vmax) at var(--vmg-menu-origin-x, calc(100% - 32px)) var(--vmg-menu-origin-y,0px))!important;
+ transition:clip-path .46s cubic-bezier(.22,.8,.25,1),visibility 0s!important;
+}
+html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item .vmg-feedback-trigger{
+ position:relative!important;isolation:isolate;overflow:hidden;justify-content:center!important;gap:9px!important;min-height:48px!important;border:1px solid #526174!important;border-radius:999px!important;background:transparent!important;color:#f5f7fa!important;font-size:14px!important;box-sizing:border-box!important
+}
+html body .site-header.vmg-econship-header #site-nav .vmg-feedback-trigger svg{color:#dca978!important}
+html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item .vmg-feedback-trigger::before{content:"";position:absolute;inset:0;z-index:-1;background:#b8794320;clip-path:circle(0 at center);transition:clip-path .38s ease}
+html body .site-header.vmg-econship-header #site-nav .vmg-mobile-feedback-item .vmg-feedback-trigger:active::before{clip-path:circle(100% at center)}
+html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li>a.vmg-c2-nav-link>.vmg-c2-icon{transform:rotate(-90deg)!important}
+html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li.has-submenu>a::after{transform:rotate(-45deg)!important;margin-bottom:0!important}
+html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul{transition:translate .30s cubic-bezier(.22,1,.36,1),opacity .24s ease!important}
+html body .site-header.vmg-econship-header #site-nav.site-nav.vmg-drill-active>ul{translate:-100% 0!important;opacity:0!important;pointer-events:none!important}
+html body .site-header.vmg-econship-header #site-nav .vmg-mobile-drill{grid-column:1/-1;grid-row:1;position:relative;z-index:2;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px var(--menu-right) 18px var(--menu-left);box-sizing:border-box;width:100%;background:#0a1728;animation:vmgDrillIn .30s cubic-bezier(.22,1,.36,1) both}
+html body .site-header.vmg-econship-header #site-nav .vmg-mobile-drill.is-leaving{pointer-events:none;animation:vmgDrillOut .28s ease both}
+@keyframes vmgDrillIn{from{translate:100% 0;opacity:.5}to{translate:0 0;opacity:1}}
+@keyframes vmgDrillOut{from{translate:0 0;opacity:1}to{translate:100% 0;opacity:0}}
+html body .site-header.vmg-econship-header #site-nav .vmg-drill-back{display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:#b7c5d4;font:600 14px Manrope,Arial,sans-serif;padding:6px 0;min-height:44px;cursor:pointer}
+.vmg-drill-back-icon{transform:rotate(180deg);color:#dca978}
+html body .site-header.vmg-econship-header #site-nav .vmg-drill-title{font:600 30px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#dca978;margin:22px 0 18px;text-align:left}
+html body .site-header.vmg-econship-header #site-nav .vmg-drill-links{display:grid;gap:0;border-top:1px solid #ffffff20;padding-top:8px}
+html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 0!important;font:500 19px/1.4 Manrope,Arial,sans-serif!important;color:#f5f7fa!important;text-decoration:none!important;background:transparent!important;box-shadow:none!important}
+}
+@media(max-width:991px) and (prefers-reduced-motion:reduce){html body .site-header.vmg-econship-header #site-nav.site-nav,html body .site-header.vmg-econship-header #site-nav.site-nav.open,html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul{transition:none!important}.vmg-mobile-drill,.vmg-mobile-drill.is-leaving{animation:none!important}}

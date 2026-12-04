@@ -60,8 +60,8 @@
     script.setAttribute(marker, 'true');
     document.head.appendChild(script);
   }
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204c', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204c', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204e', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204e', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
@@ -621,7 +621,7 @@
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204d';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204f';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -634,6 +634,9 @@
   function geometry(){
    if(mq.matches){
     var r=brand.getBoundingClientRect();if(r.bottom>0)nav.style.setProperty('--vmg-menu-top',Math.ceil(r.bottom)+'px');
+    var t=toggle.getBoundingClientRect(),n=nav.getBoundingClientRect(),x=t.left+t.width/2-n.left,y=t.top+t.height/2-n.top;
+    nav.style.setProperty('--vmg-menu-origin-x',x+'px');nav.style.setProperty('--vmg-menu-origin-y',y+'px');
+    nav.style.setProperty('--vmg-menu-radius',Math.ceil(Math.hypot(Math.max(x,n.width-x),Math.max(Math.abs(y),Math.abs(n.height-y)))+8)+'px');
     if(brochure.parentElement!==footer)footer.appendChild(brochure);
     nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
     footer.hidden=false;
@@ -658,7 +661,7 @@
   if(mq.addEventListener)mq.addEventListener('change',sync);sync();
   document.addEventListener('keydown',function(e){
    if(e.key!=='Tab'||!mq.matches||!nav.classList.contains('open'))return;
-   var f=[toggle].concat(Array.from(nav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')).filter(function(n){return n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&!n.closest('[hidden]')&&(!n.closest('.submenu')||n.closest('.has-submenu.open'));}));
+   var f=[toggle].concat(Array.from(nav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')).filter(function(n){return n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&!n.closest('[hidden],[inert]')&&(!n.closest('.submenu')||n.closest('.has-submenu.open'));}));
    var first=f[0],last=f[f.length-1];
    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
