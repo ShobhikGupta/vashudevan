@@ -618,20 +618,37 @@
   } else initRolls();
 })();
 
-/* Inset mobile navigation uses the existing menu markup and controller. */
+/* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204b';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204c';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
-  var mq=window.matchMedia('(max-width:991px)');
-  function geometry(){if(mq.matches){var r=brand.getBoundingClientRect();if(r.bottom>0)nav.style.setProperty('--vmg-menu-top',Math.ceil(r.bottom)+'px');}}
-  function sync(){geometry();if(mq.matches&&nav.classList.contains('open')){nav.querySelector(':scope > ul')?.scrollTo({top:0,behavior:'instant'});}}
+  var list=nav.querySelector(':scope > ul'),brochure=nav.querySelector('.vmg-mobile-brochure-cta');
+  if(!list||!brochure)return;
+  var originalParent=brochure.parentElement,originalNext=brochure.nextSibling;
+  var footer=document.createElement('div');footer.className='vmg-fullscreen-menu-footer';footer.hidden=true;nav.appendChild(footer);
+  var mq=window.matchMedia('(max-width:991px)'),wasOpen=false;
+  Array.from(list.children).forEach(function(n,i){n.style.setProperty('--vmg-menu-order',String(i));});
+  function geometry(){
+   if(mq.matches){
+    var r=brand.getBoundingClientRect();if(r.bottom>0)nav.style.setProperty('--vmg-menu-top',Math.ceil(r.bottom)+'px');
+    if(brochure.parentElement!==footer)footer.appendChild(brochure);footer.hidden=false;
+   }else{
+    if(brochure.parentElement!==originalParent)originalParent.insertBefore(brochure,originalNext);footer.hidden=true;
+   }
+  }
+  function sync(){
+   geometry();var open=mq.matches&&nav.classList.contains('open');
+   nav.inert=mq.matches&&!open;
+   if(open&&!wasOpen)list.scrollTop=0;
+   wasOpen=open;
+  }
   new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',geometry,{passive:true});window.visualViewport?.addEventListener('resize',geometry,{passive:true});
+  window.addEventListener('resize',sync,{passive:true});window.visualViewport?.addEventListener('resize',geometry,{passive:true});
   if('ResizeObserver'in window)new ResizeObserver(geometry).observe(brand);
-  geometry();
+  if(mq.addEventListener)mq.addEventListener('change',sync);sync();
   document.addEventListener('keydown',function(e){
    if(e.key!=='Tab'||!mq.matches||!nav.classList.contains('open'))return;
    var f=[toggle].concat(Array.from(nav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')).filter(function(n){return n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&!n.closest('[hidden]')&&(!n.closest('.submenu')||n.closest('.has-submenu.open'));}));
