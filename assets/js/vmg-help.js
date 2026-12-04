@@ -134,7 +134,8 @@
     ].join('');
     row.setAttribute('aria-label', 'FAQ and legal links');
 
-    var brochureCta = item.querySelector('.vmg-mobile-brochure-cta');
+    var nav = item.closest('#site-nav');
+    var brochureCta = (nav || item).querySelector('.vmg-mobile-brochure-cta');
     if (!brochureCta) {
       brochureCta = document.createElement('a');
       brochureCta.className = 'vmg-mobile-brochure-cta';

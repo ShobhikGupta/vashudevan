@@ -10,10 +10,10 @@
   position:fixed!important;inset:var(--vmg-menu-top,var(--vmg-mobile-header-height,64px)) 0 0!important;
   width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
   margin:0!important;padding:0!important;display:grid!important;
-  grid-template-rows:minmax(0,1fr) auto;gap:0!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;grid-auto-flow:row!important;gap:0!important;justify-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;align-content:stretch!important;
   overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:linear-gradient(155deg,rgba(10,23,40,.985) 0%,rgba(15,30,48,.97) 62%,rgba(24,39,54,.97) 100%)!important;
-  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+  background:#0a1728!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   opacity:0!important;visibility:hidden!important;pointer-events:none!important;
   clip-path:inset(0 0 100% 0);transform:none!important;
   transition:clip-path .35s cubic-bezier(.22,1,.36,1),opacity .22s ease,visibility 0s linear .35s!important;
@@ -28,13 +28,13 @@
  }
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul{
   position:relative!important;inset:auto!important;width:100%!important;
-  max-width:680px!important;height:100%!important;min-height:0!important;max-height:none!important;
-  margin:0 auto!important;padding:20px var(--menu-right) 8px var(--menu-left)!important;
+  grid-column:1!important;grid-row:1!important;justify-self:stretch!important;max-width:none!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:20px var(--menu-right) 8px var(--menu-left)!important;
   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
   align-items:stretch!important;gap:0!important;list-style:none!important;
   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffffff25 transparent;
-  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important;
  }
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li{
@@ -44,10 +44,10 @@
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li::before,
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li::after{content:none!important;display:none!important}
  html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li>a{
-  min-height:clamp(43px,6.4dvh,57px)!important;display:flex!important;align-items:center!important;
+  min-height:clamp(44px,6.1dvh,54px)!important;display:flex!important;align-items:center!important;
   justify-content:space-between!important;width:100%!important;box-sizing:border-box!important;
-  padding:0!important;line-height:1.2!important;font-size:clamp(21px,5.8vw,26px)!important;
-  letter-spacing:-.035em!important;font-weight:550!important;text-align:left!important;
+  padding:0!important;line-height:1.2!important;font-size:clamp(21px,5.6vw,25px)!important;
+  letter-spacing:-.025em!important;font-weight:550!important;text-align:left!important;
   border:0!important;border-radius:0!important;transform:none!important;
   box-shadow:none!important;background:transparent!important;color:#f5f7fa!important;
  }
@@ -107,7 +107,7 @@
   min-height:30px!important;display:flex!important;align-items:center!important;color:#aebdcc!important;font-size:11px!important;
  }
  html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer{
-  width:100%!important;max-width:680px!important;box-sizing:border-box!important;margin:0 auto!important;
+  grid-column:1!important;grid-row:2!important;justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;
   padding:10px var(--menu-right) calc(16px + env(safe-area-inset-bottom,0px)) var(--menu-left)!important;
   background:transparent!important;z-index:1;position:relative;
  }
@@ -115,9 +115,9 @@
   display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;width:100%!important;max-width:none!important;min-height:46px!important;
   box-sizing:border-box!important;padding:0 44px!important;margin:0!important;
-  border:1px solid #ce9b6a!important;border-radius:999px!important;
-  background:#a36939!important;color:#fff!important;box-shadow:none!important;
-  font-size:13px!important;font-weight:650!important;letter-spacing:.015em!important;text-decoration:none!important;
+  border:0!important;border-radius:999px!important;
+  background:#9e6438!important;color:#fff!important;box-shadow:none!important;
+  font-size:14px!important;font-weight:650!important;letter-spacing:.01em!important;text-decoration:none!important;
  }
  html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer .vmg-mobile-brochure-arrow{
   position:absolute!important;right:17px!important;top:50%!important;transform:translateY(-50%)!important;color:#fff!important;
@@ -133,4 +133,42 @@
  @media(max-height:710px){html body .site-header.vmg-econship-header #site-nav.site-nav>ul{padding-top:12px!important}html body .site-header.vmg-econship-header #site-nav.site-nav>ul>li>a{min-height:43px!important;font-size:21px!important}}
  @media(max-width:359px){html body .site-header.vmg-econship-header #site-nav.site-nav{--menu-pad:18px}}
  @media(prefers-reduced-motion:reduce){html body .site-header.vmg-econship-header #site-nav.site-nav{transition:none!important}html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul>li,html body .site-header.vmg-econship-header #site-nav.site-nav.open .vmg-fullscreen-menu-footer{animation:none!important}}
+}
+
+/* Explicitly defeat inherited desktop grid tracks and old overlay paints.
+   Keep one continuous surface, even when the sticky header has search state. */
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  background:#0a1728!important;background-image:none!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav.open>ul{
+  grid-column:1/-1!important;grid-row:1!important;width:100%!important;
+  min-width:0!important;max-width:none!important;margin:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav>ul .vmg-mobile-brochure-cta{
+  display:none!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer{
+  grid-column:1/-1!important;grid-row:2!important;background:transparent!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer>a.vmg-mobile-brochure-cta{
+  min-height:48px!important;transition:background-color .18s ease!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer>a.vmg-mobile-brochure-cta:active{
+  background:#86512e!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-mobile-socials-item{
+  border-top:1px solid rgba(255,255,255,.12)!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-mobile-bottom-links-row{
+  justify-content:flex-start!important;gap:clamp(10px,4vw,22px)!important;flex-wrap:wrap!important;
+ }
+ html body .site-header.vmg-econship-header .vmg-nav-brand-row>button.nav-toggle.open{
+  background:#f2f3f4!important;border-radius:50%!important;box-shadow:none!important;
+ }
 }
