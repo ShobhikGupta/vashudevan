@@ -45,8 +45,8 @@
     {name:'Copper Scrap Grades',keywords:'copper berry candy birch cliff barley',href:'/resources/guides/copper-scrap-grades/'},
     {name:'Ferrous vs Non-Ferrous Scrap',keywords:'ferrous nonferrous basics steel copper brass',href:'/resources/guides/ferrous-vs-non-ferrous-scrap/'}
   ];
-  var popularIds=['bare-bright-wire-barley','1-copper-berry-candy','6063-extrusions-toto','used-beverage-cans-taldon-ubc','ec-wire-talon','yellow-brass-honey','hms-1-2','304-solids-sabot','316-solids','zorba'];
-  var popularLabels=['Bare Bright','Copper Berry','6063 Extrusions','UBC','EC Wire','Yellow Brass','HMS 1 & 2','304 Solids','316 Solids','ZORBA'];
+  var popularIds=['foundry-grade-sand','china-clay-kutch','bare-bright-wire-barley','1-copper-berry-candy','6063-extrusions-toto','used-beverage-cans-taldon-ubc','ec-wire-talon','yellow-brass-honey','hms-1-2','304-solids-sabot','316-solids','zorba'];
+  var popularLabels=['Foundry Sand','China Clay','Bare Bright','Copper Berry','6063 Extrusions','UBC','EC Wire','Yellow Brass','HMS 1 & 2','304 Solids','316 Solids','ZORBA'];
   function popularRow(products){var row=el('div','vmg-popular-row');row.setAttribute('aria-label','Popular Products');popularIds.forEach(function(id,i){products.forEach(function(p){var sub=p.subproducts.find(function(x){return x.slug===id;});if(!sub)return;var a=el('a','vmg-popular-item');a.href=urlFor(p,sub);a.title=sub.name;var img=el('img');img.src=sub.image;img.alt='';img.loading='lazy';a.append(img,el('span',null,popularLabels[i]));row.appendChild(a);});});return row;}
   function homeTabs(){var cats=document.getElementById('vmg-home-categories-tab'),pop=document.getElementById('vmg-home-popular-tab'),cp=document.getElementById('vmg-home-category-panel'),pp=document.getElementById('vmg-home-popular-panel');if(!cats||!pop||!cp||!pp)return;function select(isPop){cats.setAttribute('aria-selected',String(!isPop));pop.setAttribute('aria-selected',String(isPop));cats.tabIndex=isPop?-1:0;pop.tabIndex=isPop?0:-1;cp.hidden=isPop;pp.hidden=!isPop;try{sessionStorage.setItem('vmg-home-product-tab',isPop?'popular':'categories');}catch(_){}if(isPop&&!pp.hasChildNodes()){pp.textContent='Loading materials…';catalogue().then(function(data){pp.replaceChildren(popularRow(data));}).catch(function(){pp.replaceChildren();var retry=el('button',null,'Retry popular products');retry.type='button';retry.onclick=function(){pp.replaceChildren();select(true);};pp.appendChild(retry);});}}cats.onclick=function(){select(false);};pop.onclick=function(){select(true);};[cats,pop].forEach(function(b){b.addEventListener('keydown',function(e){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();var next=e.key==='Home'?false:e.key==='End'?true:b===cats;select(next);(next?pop:cats).focus();});});try{select(sessionStorage.getItem('vmg-home-product-tab')==='popular');}catch(_){select(false);}}
   function highlight(node,value,query){var q=String(query||'').trim(),v=String(value||'');if(!q){node.textContent=v;return;}var lower=v.toLowerCase(),needle=q.toLowerCase(),start=0,index;while((index=lower.indexOf(needle,start))!==-1){node.appendChild(document.createTextNode(v.slice(start,index)));node.appendChild(el('mark','vmg-search-match',v.slice(index,index+q.length)));start=index+q.length;}node.appendChild(document.createTextNode(v.slice(start)));}
@@ -58,7 +58,7 @@
     'copper-bearing':'/products/copper-bearing/',
     ferrous:'/products/ferrous/',lead:'/products/lead/',
     'shredder-scrap':'/products/shredder-scrap/',
-    'stainless-steel':'/products/stainless-steel/',zinc:'/products/zinc/'
+    'stainless-steel':'/products/stainless-steel/',zinc:'/products/zinc/','silica-sand':'/products/minerals/silica-sand/','china-clay':'/products/minerals/china-clay/','quartz':'/products/minerals/quartz/','ball-clay':'/products/minerals/ball-clay/','m-sand':'/products/minerals/m-sand/'
   };
   function label(p){return p.slug==='aluminum'?'Aluminium':p.name.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
   function el(tag,className,textValue){
@@ -68,7 +68,7 @@
     return node;
   }
   function urlFor(p,sub){
-    var url=urls[p.slug]||'/products/';
+    var url=p.url||urls[p.slug]||'/products/';
     return sub?url+'#'+encodeURIComponent(sub.slug):url;
   }
   function makeLink(item,kind){
@@ -114,7 +114,7 @@
     var currentSlot=null;
     function place(){var mobile=window.innerWidth<992,threshold=mobile?64:((nav&&nav.getBoundingClientRect().height)||55);if(hero)heroSlot=hero.querySelector('.vmg-hero-fixed .vmg-hero-search-slot')||hero.querySelector('.carousel-slide.active .vmg-hero-search-slot')||heroSlot;var heroVisible=heroSlot&&heroSlot.getBoundingClientRect().bottom>threshold;var target=heroVisible?heroSlot:(mobile?dock:(navList?desktopSlot:dock));if(target!==currentSlot){target.appendChild(button);if(opened&&!mobile){var focused=document.activeElement===input;target.appendChild(field);if(focused)input.focus({preventScroll:true});}currentSlot=target;}header.classList.toggle('vmg-search-docked',target===dock);header.classList.toggle('vmg-search-in-nav',target===desktopSlot);document.body.classList.toggle('vmg-search-mobile-offset',mobile&&!hero);if(opened&& !mobile)positionDialog();}
     var placeFrame=0;function schedulePlace(){if(!placeFrame)placeFrame=requestAnimationFrame(function(){placeFrame=0;place();});}place();window.addEventListener('scroll',schedulePlace,{passive:true});window.addEventListener('resize',schedulePlace,{passive:true});if(hero)new MutationObserver(schedulePlace).observe(hero,{subtree:true,attributes:true,attributeFilter:['class']});
-    var examples=["6063 Extrusions (TOTO)","6061 Truck Wheels (TROMA)","Used Beverage Cans (TALDON) (UBC)","Bare Bright Wire (BARLEY)","#1 Copper (BERRY/CANDY)","HMS 1 & 2","304 Solids (SABOT)","Yellow Brass (HONEY)","Cast Aluminum (TENSE)","ZORBA","316 Solids","EC Wire (TALON)","#2 Copper (BIRCH/CLIFF)","304 Turnings (ULTRA)","Aluminum Extrusions (TATA)","Red Brass (EBONY)","ZURIK","PNS","Mixed Motors (ELMO)","Drained Lead Acid Batteries (RAINS)","AC Compressors"];
+    var examples=["6063 Extrusions (TOTO)","6061 Truck Wheels (TROMA)","Used Beverage Cans (TALDON) (UBC)","Bare Bright Wire (BARLEY)","#1 Copper (BERRY/CANDY)","HMS 1 & 2","304 Solids (SABOT)","Yellow Brass (HONEY)","Cast Aluminum (TENSE)","ZORBA","316 Solids","EC Wire (TALON)","#2 Copper (BIRCH/CLIFF)","304 Turnings (ULTRA)","Aluminum Extrusions (TATA)","Red Brass (EBONY)","ZURIK","PNS","Mixed Motors (ELMO)","Drained Lead Acid Batteries (RAINS)","AC Compressors","Foundry Grade Sand","Glass Grade Sand","China Clay (Kaolin)","Quartz Sand","M-Sand","Washed Silica Sand"];
     var example=button.querySelector('.vmg-global-search-example'),exampleIndex=0;
     function makePrompt(root){
       var prefix=el('span','vmg-search-prefix','Search for ');

@@ -2,7 +2,7 @@
   var VMG_MATERIAL_URLS = {
     aluminum: '/products/aluminium/', 'auto-scrap': '/products/auto-scrap/', brass: '/products/brass/', copper: '/products/copper/',
     'copper-bearing': '/products/copper-bearing/', ferrous: '/products/ferrous/', lead: '/products/lead/',
-    'shredder-scrap': '/products/shredder-scrap/', 'stainless-steel': '/products/stainless-steel/', zinc: '/products/zinc/'
+    'shredder-scrap': '/products/shredder-scrap/', 'stainless-steel': '/products/stainless-steel/', zinc: '/products/zinc/','silica-sand':'/products/minerals/silica-sand/','china-clay':'/products/minerals/china-clay/','quartz':'/products/minerals/quartz/','ball-clay':'/products/minerals/ball-clay/','m-sand':'/products/minerals/m-sand/'
   };
   function vmgMaterialUrl(slug) { return VMG_MATERIAL_URLS[slug] || '/products/'; }
   function loadCatalog() {
