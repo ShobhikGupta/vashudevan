@@ -21,3 +21,48 @@
 
 /*.html
   Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/js/main.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-catalogue-v2.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-popup-premium.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-feedback.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-catalogue-v2.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-inset-mobile-nav.css
+  Cache-Control: no-cache, must-revalidate
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/about/*
+  Cache-Control: no-cache, must-revalidate
+
+/products/*
+  Cache-Control: no-cache, must-revalidate
+
+/market/
+  Cache-Control: no-cache, must-revalidate
+
+/resources/*
+  Cache-Control: no-cache, must-revalidate
+
+/contact-us/
+  Cache-Control: no-cache, must-revalidate
+
+/faq/
+  Cache-Control: no-cache, must-revalidate
+
+/privacy-policy/
+  Cache-Control: no-cache, must-revalidate
+
+/disclaimer/
+  Cache-Control: no-cache, must-revalidate
