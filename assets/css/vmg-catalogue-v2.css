@@ -369,3 +369,22 @@ body.vmg-c2-explorer #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-toolbar
   body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view{width:30px}
  }
 }
+
+/* Product-directory-only smart mobile header. Move the existing fixed shell
+   by exactly Tier 1's height; leave search dock and body offset intact.
+   Catalogue sticky offsets follow the live visible header rectangle. */
+@media(max-width:991px){
+ html body.vmg-c2-explorer.vmg-c2-compact-header:not(.menu-open):not(.vmg-reveal-hold) .site-header.vmg-econship-header.vmg-search-docked:not(.vmg-footer-in-view):not(.vmg-menu-open):not(.vmg-reveal-hold){
+  transform:translate3d(0,calc(-1 * var(--vmg-c2-brand-height,64px)),0)!important;
+  transition:transform 280ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease!important;
+ }
+ html body.vmg-c2-explorer .site-header.vmg-econship-header.vmg-search-docked:not(.vmg-footer-in-view):not(.vmg-menu-open):not(.vmg-reveal-hold){
+  transition:transform 280ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease!important;
+ }
+ html body.vmg-c2-explorer.vmg-c2-compact-header .site-header.vmg-econship-header .vmg-nav-brand-row{
+  pointer-events:none!important;
+ }
+}
+@media(max-width:991px) and (prefers-reduced-motion:reduce){
+ html body.vmg-c2-explorer .site-header.vmg-econship-header.vmg-search-docked{transition:none!important}
+}
