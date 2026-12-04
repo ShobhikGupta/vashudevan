@@ -58,7 +58,11 @@
         var toggle = document.querySelector('.nav-toggle');
         if (nav && nav.classList.contains('open') && toggle) {
           toggle.click();
-          window.setTimeout(function () { openDrawer(button); }, 170);
+          var done=false, observer;
+          function finish(){if(done)return;done=true;if(observer)observer.disconnect();openDrawer(button);}
+          observer=new MutationObserver(function(){if(nav.dataset.vmgReveal==='closed')finish();});
+          observer.observe(nav,{attributes:true,attributeFilter:['data-vmg-reveal']});
+          window.setTimeout(finish,500);
           return;
         }
       }
