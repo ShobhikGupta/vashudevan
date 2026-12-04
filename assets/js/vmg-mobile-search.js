@@ -4,7 +4,7 @@
   'use strict';
   if(window.__vmgMobileSearchInitialized)return;
   window.__vmgMobileSearchInitialized=true;
-  var ROOT='/assets/data/products.json';
+  var ROOT='/assets/data/products.json?v=20261204-catalogue2';
   var cache=null;
   var loadPromise=null;
   function normalize(value){
@@ -50,7 +50,7 @@
   function popularRow(products){var row=el('div','vmg-popular-row');row.setAttribute('aria-label','Popular Products');popularIds.forEach(function(id,i){products.forEach(function(p){var sub=p.subproducts.find(function(x){return x.slug===id;});if(!sub)return;var a=el('a','vmg-popular-item');a.href=urlFor(p,sub);a.title=sub.name;var img=el('img');img.src=sub.image;img.alt='';img.loading='lazy';a.append(img,el('span',null,popularLabels[i]));row.appendChild(a);});});return row;}
   function homeTabs(){var cats=document.getElementById('vmg-home-categories-tab'),pop=document.getElementById('vmg-home-popular-tab'),cp=document.getElementById('vmg-home-category-panel'),pp=document.getElementById('vmg-home-popular-panel');if(!cats||!pop||!cp||!pp)return;function select(isPop){cats.setAttribute('aria-selected',String(!isPop));pop.setAttribute('aria-selected',String(isPop));cats.tabIndex=isPop?-1:0;pop.tabIndex=isPop?0:-1;cp.hidden=isPop;pp.hidden=!isPop;try{sessionStorage.setItem('vmg-home-product-tab',isPop?'popular':'categories');}catch(_){}if(isPop&&!pp.hasChildNodes()){pp.textContent='Loading materials…';catalogue().then(function(data){pp.replaceChildren(popularRow(data));}).catch(function(){pp.replaceChildren();var retry=el('button',null,'Retry popular products');retry.type='button';retry.onclick=function(){pp.replaceChildren();select(true);};pp.appendChild(retry);});}}cats.onclick=function(){select(false);};pop.onclick=function(){select(true);};[cats,pop].forEach(function(b){b.addEventListener('keydown',function(e){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();var next=e.key==='Home'?false:e.key==='End'?true:b===cats;select(next);(next?pop:cats).focus();});});try{select(sessionStorage.getItem('vmg-home-product-tab')==='popular');}catch(_){select(false);}}
   function highlight(node,value,query){var q=String(query||'').trim(),v=String(value||'');if(!q){node.textContent=v;return;}var lower=v.toLowerCase(),needle=q.toLowerCase(),start=0,index;while((index=lower.indexOf(needle,start))!==-1){node.appendChild(document.createTextNode(v.slice(start,index)));node.appendChild(el('mark','vmg-search-match',v.slice(index,index+q.length)));start=index+q.length;}node.appendChild(document.createTextNode(v.slice(start)));}
-  var quick=['UBC','6063','HMS 1 & 2','Copper Berry','304 Solids','316 Solids','ZORBA','ZURIK'];
+  var quick=['Silica Sand','China Clay','UBC','6063','HMS 1 & 2','Copper Berry','304 Solids','316 Solids','ZORBA','ZURIK'];
   var urls={
     aluminum:'/products/aluminium/',
     'auto-scrap':'/products/auto-scrap/',

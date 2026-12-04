@@ -102,14 +102,14 @@
           <div class="product-search vmg-directory-search-status">
             <input type="hidden" id="vmg-division-search-status" value="">
             <div class="search-results-info">
-              <span id="search-results-count" role="status" aria-live="polite" aria-atomic="true">Showing all products</span> <button type="button" id="vmg-directory-reset" hidden>Clear search ×</button>
+              <span id="search-results-count" role="status" aria-live="polite" aria-atomic="true">Browse materials</span> <button type="button" id="vmg-directory-reset" hidden>Clear search ×</button>
               <div id="vmg-search-error" class="vmg-search-error" hidden><span>Unable to load the material catalogue.</span><button type="button" id="vmg-search-retry">Retry</button></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section vmg-products-directory">
+      <section class="section vmg-products-directory"><div class="container" id="vmg-catalogue-v2" hidden></div>
         <div class="container vmg-results-controls" id="vmg-results-controls" hidden>
           <div class="vmg-results-title-row">
             <h2 id="vmg-results-title">Search Results</h2>
@@ -130,13 +130,13 @@
           <div id="vmg-matching-category-list" class="vmg-matching-category-list"></div>
           <p id="vmg-empty-categories" class="vmg-tab-empty" hidden>No matching categories. Try the Products tab to explore material matches.</p>
         </div>
-        <div class="container cards grid-3 products-grid equal-card-grid" id="main-products-grid" role="tabpanel" aria-labelledby="vmg-products-tab" tabindex="0"><article id="ball-clay" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/ball-clay.svg" alt="Ball Clay — representative illustration"></figure><h2>Ball Clay</h2><p>Technical specification on request</p><a href="/contact-us/?type=quotation&amp;material=Ball%20Clay#contact-form">Get Quote →</a></article></div>
+        <div class="container cards grid-3 products-grid equal-card-grid" id="main-products-grid" role="tabpanel" aria-labelledby="vmg-products-tab" tabindex="0"><article id="ball-clay" class="card product"><figure class="product-figure"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2010-04-07_Purbeck_Ball_Clay_Mine.jpg?width=640" alt="Ball Clay — representative reference photograph"></figure><h2>Ball Clay</h2><p>Technical specification on request</p><a href="/contact-us/?type=quotation&amp;material=Ball%20Clay#contact-form">Get Quote →</a></article></div>
         <div class="container vmg-search-more-wrap" id="vmg-search-more-wrap" hidden>
           <button type="button" id="vmg-search-more" class="vmg-search-more" aria-controls="main-products-grid">Show More Materials</button>
           <span id="vmg-search-visible-count" role="status" aria-live="polite"></span>
         </div>
       </section>
-    </main>
+    <p class="container" style="font-size:12px;color:#59697a">Mineral images are representative references. <a href="/assets/data/mineral-image-credits.html">Photo credits and licences</a>.</p></main>
 
     <!-- Back to top button -->
     <button class="back-to-top" id="back-to-top" aria-label="Back to top">
@@ -174,6 +174,6 @@
     <script src="/assets/js/main.js?v=20261130-unified-v1"></script>
     
     
-    <script src="/assets/js/vmg-mobile-search.js?v=20261130-unified-v1" defer></script>
+    <script src="/assets/js/vmg-mobile-search.js?v=20261204-catalogue2" defer></script>
 </body>
   </html>

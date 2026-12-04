@@ -111,7 +111,7 @@
     extra.className = 'vmg-chatbot-extras';
     const location = window.location.pathname || '/';
     const shortcuts = [
-      {href: '/products/', label: 'Explore Metal Products'},
+      {href: '/products/', label: 'Explore Products'},
       {href: '/resources/#recyclable-metal-guides', label: 'Knowledge Guides & Resources'},
       {href: '/market/', label: 'Market References'}
     ];
@@ -165,7 +165,7 @@
     // but never over the Help menu or an inactive browser tab.
     const greetingCopy = pathname => {
       const section = name => pathname === '/' + name || pathname.startsWith('/' + name + '/');
-      if (section('products')) return {context: 'products', text: 'Need a metal quotation?', suggest: ['Send Buying Requirement']};
+      if (section('products')) return {context: 'products', text: 'Need a material quotation?', suggest: ['Send Buying Requirement']};
       if (section('resources')) return {context: 'resources', text: 'Have a trade-related question?', suggest: ['WhatsApp VMG', 'Email Us']};
       if (section('market')) return {context: 'market', text: 'Want to discuss metal prices?', suggest: ['WhatsApp VMG', 'Email Us']};
       if (section('contact-us') || section('contact')) return {context: 'contact', text: 'Prefer a callback?', suggest: ['Call Back Request', 'Email Us']};

@@ -102,14 +102,14 @@
           <div class="product-search vmg-directory-search-status">
             <input type="hidden" id="vmg-division-search-status" value="">
             <div class="search-results-info">
-              <span id="search-results-count" role="status" aria-live="polite" aria-atomic="true">Showing all products</span> <button type="button" id="vmg-directory-reset" hidden>Clear search ×</button>
+              <span id="search-results-count" role="status" aria-live="polite" aria-atomic="true">Browse materials</span> <button type="button" id="vmg-directory-reset" hidden>Clear search ×</button>
               <div id="vmg-search-error" class="vmg-search-error" hidden><span>Unable to load the material catalogue.</span><button type="button" id="vmg-search-retry">Retry</button></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section vmg-products-directory">
+      <section class="section vmg-products-directory"><div class="container" id="vmg-catalogue-v2" hidden></div>
         <div class="container vmg-results-controls" id="vmg-results-controls" hidden>
           <div class="vmg-results-title-row">
             <h2 id="vmg-results-title">Search Results</h2>
@@ -130,13 +130,13 @@
           <div id="vmg-matching-category-list" class="vmg-matching-category-list"></div>
           <p id="vmg-empty-categories" class="vmg-tab-empty" hidden>No matching categories. Try the Products tab to explore material matches.</p>
         </div>
-        <div class="container cards grid-3 products-grid equal-card-grid" id="main-products-grid" role="tabpanel" aria-labelledby="vmg-products-tab" tabindex="0"><article id="foundry-grade-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/foundry-grade-sand.svg" alt="Foundry Grade Sand — representative illustration"></figure><h2>Foundry Grade Sand</h2><p>35–80 mesh</p><a href="/contact-us/?type=quotation&amp;material=Foundry%20Grade%20Sand#contact-form">Get Quote →</a></article><article id="construction-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/construction-sand.svg" alt="Construction Sand — representative illustration"></figure><h2>Construction Sand</h2><p>Construction grade; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Construction%20Sand#contact-form">Get Quote →</a></article><article id="glass-grade-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/glass-grade-sand.svg" alt="Glass Grade Sand — representative illustration"></figure><h2>Glass Grade Sand</h2><p>Technical specification on request</p><a href="/contact-us/?type=quotation&amp;material=Glass%20Grade%20Sand#contact-form">Get Quote →</a></article><article id="wet-silica-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/wet-silica-sand.svg" alt="Wet Silica Sand — representative illustration"></figure><h2>Wet Silica Sand</h2><p>Moisture specification on request</p><a href="/contact-us/?type=quotation&amp;material=Wet%20Silica%20Sand#contact-form">Get Quote →</a></article><article id="dry-silica-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/dry-silica-sand.svg" alt="Dry Silica Sand — representative illustration"></figure><h2>Dry Silica Sand</h2><p>Dry supply; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Dry%20Silica%20Sand#contact-form">Get Quote →</a></article><article id="washed-silica-sand" class="card product"><figure class="product-figure"><img src="/assets/img/products/minerals/washed-silica-sand.svg" alt="Washed Silica Sand — representative illustration"></figure><h2>Washed Silica Sand</h2><p>Washed supply; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Washed%20Silica%20Sand#contact-form">Get Quote →</a></article></div>
+        <div class="container cards grid-3 products-grid equal-card-grid" id="main-products-grid" role="tabpanel" aria-labelledby="vmg-products-tab" tabindex="0"><article id="foundry-grade-sand" class="card product"><figure class="product-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg" alt="Foundry Grade Sand — representative reference photograph"></figure><h2>Foundry Grade Sand</h2><p>35–80 mesh</p><a href="/contact-us/?type=quotation&amp;material=Foundry%20Grade%20Sand#contact-form">Get Quote →</a></article><article id="construction-sand" class="card product"><figure class="product-figure"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fine_aggregate.jpg?width=640" alt="Construction Sand — representative reference photograph"></figure><h2>Construction Sand</h2><p>Construction grade; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Construction%20Sand#contact-form">Get Quote →</a></article><article id="glass-grade-sand" class="card product"><figure class="product-figure"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Silica_Sand.jpg?width=640" alt="Glass Grade Sand — representative reference photograph"></figure><h2>Glass Grade Sand</h2><p>Technical specification on request</p><a href="/contact-us/?type=quotation&amp;material=Glass%20Grade%20Sand#contact-form">Get Quote →</a></article><article id="wet-silica-sand" class="card product"><figure class="product-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg" alt="Wet Silica Sand — representative reference photograph"></figure><h2>Wet Silica Sand</h2><p>Moisture specification on request</p><a href="/contact-us/?type=quotation&amp;material=Wet%20Silica%20Sand#contact-form">Get Quote →</a></article><article id="dry-silica-sand" class="card product"><figure class="product-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg" alt="Dry Silica Sand — representative reference photograph"></figure><h2>Dry Silica Sand</h2><p>Dry supply; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Dry%20Silica%20Sand#contact-form">Get Quote →</a></article><article id="washed-silica-sand" class="card product"><figure class="product-figure"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Silica_Sand.jpg?width=640" alt="Washed Silica Sand — representative reference photograph"></figure><h2>Washed Silica Sand</h2><p>Washed supply; specification on request</p><a href="/contact-us/?type=quotation&amp;material=Washed%20Silica%20Sand#contact-form">Get Quote →</a></article></div>
         <div class="container vmg-search-more-wrap" id="vmg-search-more-wrap" hidden>
           <button type="button" id="vmg-search-more" class="vmg-search-more" aria-controls="main-products-grid">Show More Materials</button>
           <span id="vmg-search-visible-count" role="status" aria-live="polite"></span>
         </div>
       </section>
-    </main>
+    <p class="container" style="font-size:12px;color:#59697a">Mineral images are representative references. <a href="/assets/data/mineral-image-credits.html">Photo credits and licences</a>.</p></main>
 
     <!-- Back to top button -->
     <button class="back-to-top" id="back-to-top" aria-label="Back to top">
@@ -174,6 +174,6 @@
     <script src="/assets/js/main.js?v=20261130-unified-v1"></script>
     
     
-    <script src="/assets/js/vmg-mobile-search.js?v=20261130-unified-v1" defer></script>
+    <script src="/assets/js/vmg-mobile-search.js?v=20261204-catalogue2" defer></script>
 </body>
   </html>
