@@ -320,3 +320,52 @@ body.vmg-c2-clean-browsing .vmg-bot-greeting{display:none!important}
 }
 @media(max-width:359px){#vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-tabs{gap:4px}#vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-tab{font-size:11px}#vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-view{width:30px}}
 @media(prefers-reduced-motion:reduce){.vmg-c2-pill{transition:none}}
+
+/* Shared directory controls: same geometry in Catalogue and Grid. */
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-toolbar{
+ flex-wrap:nowrap;align-items:center;gap:16px;margin:0 0 12px;padding:0 0 10px;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tabs{
+ flex:0 1 auto;width:auto;min-width:0;gap:clamp(16px,3vw,36px);flex-wrap:nowrap;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tab{
+ font-size:14px;padding:12px 8px;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-views{
+ flex:0 0 auto;margin:0 0 0 auto;gap:2px;padding:3px;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view{
+ font-size:13px;gap:6px;padding:7px 10px;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view[aria-pressed=true]{
+ background:#0a1728;color:#fff;border-color:#0a1728;
+}
+body.vmg-c2-explorer #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-toolbar{margin-bottom:0}
+@media(max-width:991px){
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-toolbar{
+  gap:9px;min-height:50px;box-sizing:border-box;padding:0 0 8px;
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tabs{
+  flex:1;justify-content:space-between;gap:clamp(5px,2vw,12px);
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tab{
+  font-size:clamp(11px,3.2vw,14px);padding:12px 2px;flex:1;text-align:center;white-space:nowrap;
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-views{
+  margin:0;gap:1px;padding:2px;
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view{
+  font-size:0!important;gap:0;width:36px;height:38px;padding:0;justify-content:center;
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view svg{flex:0 0 auto}
+ .vmg-c2-edge{
+  top:auto;bottom:var(--c2-edge-bottom,calc(var(--vmg-float-base,11px) + env(safe-area-inset-bottom,0px)));
+  transform:none;height:var(--c2-edge-height,106px);width:23px;
+  justify-content:center;gap:9px;padding:8px 3px;box-sizing:border-box;
+ }
+ @media(max-width:359px){
+  body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tabs{gap:4px}
+  body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-tab{font-size:11px}
+  body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-view{width:30px}
+ }
+}

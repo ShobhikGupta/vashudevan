@@ -48,6 +48,17 @@ function initCatalogue(all){
   if(view==='catalogue'&&!fixed&&!root.hidden&&!drawer.open)trackScroll(top+controls+16);
   const busy=document.body.classList.contains('menu-open')||document.body.classList.contains('vmg-reveal-hold')||document.body.classList.contains('vmg-c2-sheet-open')||document.body.classList.contains('vmg-desk-open')||document.body.classList.contains('vmg-help-open')||!!document.querySelector('.opening-popup-overlay');
   edge.hidden=!!fixed||root.hidden||view!=='catalogue'||drawer.open||busy||(!mobile.matches&&!collapsed)||(mobile.matches&&marker.getBoundingClientRect().top>top)||root.getBoundingClientRect().bottom<innerHeight*.55;
+  if(mobile.matches&&!edge.hidden){
+   const bot=document.querySelector('#vmg-help .vmg-help-trigger'),back=document.getElementById('back-to-top');
+   const b=bot?.getBoundingClientRect(),t=back?.getBoundingClientRect();
+   if(b&&b.height>0&&b.bottom<=innerHeight+2&&b.bottom>0){
+    const bottom=Math.max(0,innerHeight-b.bottom);
+    const stackHeight=back?.classList.contains('visible')&&t&&t.height>0&&t.top<b.top?b.bottom-t.top:Math.max(104,b.height*2+10);
+    edge.style.setProperty('--c2-edge-bottom',Math.round(bottom)+'px');
+    edge.style.setProperty('--c2-edge-height',Math.round(Math.max(104,Math.min(140,stackHeight)))+'px');
+   }
+  }
+
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(geometry);}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
@@ -92,7 +103,8 @@ function initCatalogue(all){
   if(!groupNodes.length)return;
   if(jumpLock){const r=jumpLock.target.getBoundingClientRect();if(performance.now()<jumpLock.until&&Math.abs(r.top-line)>35)return;jumpLock=null;}
   let current=groupNodes[0];
-  for(const group of groupNodes){if(group.getBoundingClientRect().top<=line+20)current=group;else break;}
+  const categoryLine=line+Math.min(100,Math.max(20,(innerHeight-line)*.24));
+  for(const group of groupNodes){if(group.getBoundingClientRect().top<=categoryLine)current=group;else break;}
   if(current.dataset.category!==active)setActive(current.dataset.category);
   const cards=current.querySelectorAll('.vmg-c2-material');let card=cards[0];
   for(const n of cards){const r=n.getBoundingClientRect();if(r.top<=line+20){if(!card||r.top>card.getBoundingClientRect().top+2)card=n;}else break;}
