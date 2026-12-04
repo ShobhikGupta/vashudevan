@@ -2469,7 +2469,16 @@ document.addEventListener('DOMContentLoaded', function() {
 <option value="zimbabwe">Zimbabwe</option>`;
   }
 
+  function navigationBusy(){
+    var nav=document.getElementById('site-nav');
+    return !!(document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-reveal-hold') || document.body.classList.contains('vmg-c2-sheet-open') || (nav && nav.classList.contains('open')) || document.querySelector('.vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')));
+  }
   function createPopup() {
+    if(navigationBusy()){
+      if(initialPopupTimer!==null)window.clearTimeout(initialPopupTimer);
+      initialPopupTimer=window.setTimeout(function(){initialPopupTimer=null;createPopup();},5000);
+      return;
+    }
     if (!shouldShowPopup()) return;
 
     var overlay = document.createElement('div');

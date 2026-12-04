@@ -60,8 +60,8 @@
     script.setAttribute(marker, 'true');
     document.head.appendChild(script);
   }
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204g', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204g', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204j', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204j', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
@@ -621,7 +621,7 @@
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204i';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204j';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -723,6 +723,27 @@
    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* Fit the full mobile tagline without squeezing the primary headline. */
+(function(){
+ function init(){
+  var title=document.querySelector('.home-view .vmg-hero-main-title'),line=title&&title.querySelector('.vmg-hero-title-bottom');if(!line)return;
+  var mq=matchMedia('(max-width:991px)'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),frame=0;
+  function fit(){frame=0;if(!mq.matches){line.style.removeProperty('--vmg-fit-tagline');line.classList.remove('vmg-tagline-wrap');return;}
+   var width=title.clientWidth;if(!width||!ctx)return;
+   var st=getComputedStyle(line),label=line.textContent.trim(),max=Math.min(24,width*.052),size=max;
+   // Measure the actual font, including the intended letter spacing.
+   while(size>10.5){ctx.font='800 '+size+'px '+st.fontFamily;if(ctx.measureText(label).width-label.length*size*.035<=width-3)break;size-=.25;}
+   line.style.setProperty('--vmg-fit-tagline',Math.max(11,size)+'px');
+   ctx.font='800 '+Math.max(11,size)+'px '+st.fontFamily;
+   line.classList.toggle('vmg-tagline-wrap',ctx.measureText(label).width-label.length*Math.max(11,size)*.035>width-2);
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+  if('ResizeObserver'in window)new ResizeObserver(schedule).observe(title);
+  window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

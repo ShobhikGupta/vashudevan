@@ -290,7 +290,16 @@
     });
   }
 
+  function navigationBusy(){
+    var nav=document.getElementById('site-nav');
+    return !!(document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-reveal-hold') || document.body.classList.contains('vmg-c2-sheet-open') || (nav && nav.classList.contains('open')) || document.querySelector('.vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')));
+  }
   function openPopup() {
+    if(navigationBusy()){
+      clearTimer('initial');
+      initialTimer=window.setTimeout(function(){initialTimer=null;openPopup();},5000);
+      return;
+    }
     if (!isEligiblePage() || submittedThisPageLoad || active || homeIntroOwnsTiming()) return;
     if (document.querySelector('.opening-popup-overlay')) return;
 
