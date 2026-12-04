@@ -61,7 +61,7 @@
     document.head.appendChild(script);
   }
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261204e', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204e', 'data-vmg-catalogue-v2-js');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261204f', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
@@ -621,7 +621,7 @@
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204g';document.head.appendChild(style);
+ var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204h';document.head.appendChild(style);
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -631,57 +631,82 @@
   var footer=document.createElement('div');footer.className='vmg-fullscreen-menu-footer';footer.hidden=true;nav.appendChild(footer);
   var mq=window.matchMedia('(max-width:991px)'),wasOpen=false;
   Array.from(list.children).forEach(function(n,i){n.style.setProperty('--vmg-menu-order',String(i));});
-  // Measure from the actual header and layout viewport, never the hidden/clipped menu.
-  // Lock these values for both directions of the reveal.
-  var unlockAt=0,settleTimer=0,geometryFrame=0;
-  function measure(){
+  // One visual lifecycle, independent of the legacy logical .open class.
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var phase='closed',fallback=0,frame=0;
+  function state(next){phase=next;nav.dataset.vmgReveal=next;}
+  function hold(on){
+   header.classList.toggle('vmg-reveal-hold',on);
+   document.body.classList.toggle('vmg-reveal-hold',on);
+  }
+  function measure(lock){
    if(!mq.matches)return;
    var r=brand.getBoundingClientRect(),t=toggle.getBoundingClientRect();
-   var w=document.documentElement.clientWidth||window.innerWidth,h=window.innerHeight;
+   var w=document.documentElement.clientWidth||innerWidth,h=innerHeight;
    if(r.bottom<=0||t.width<=0||w<=0||h<=0)return;
    var top=Math.ceil(r.bottom),x=t.left+t.width/2,y=t.top+t.height/2-top;
-   // Use the farthest of the four viewport corners, with a small safety margin.
-   var radius=Math.ceil(Math.hypot(Math.max(Math.abs(x),Math.abs(w-x)),Math.max(Math.abs(y),Math.abs(h-top-y)))+24);
+   var height=Math.max(0,h-top);
+   var radius=Math.ceil(Math.hypot(Math.max(Math.abs(x),Math.abs(w-x)),Math.max(Math.abs(y),Math.abs(height-y)))+32);
    nav.style.setProperty('--vmg-menu-top',top+'px');
    nav.style.setProperty('--vmg-menu-origin-x',x+'px');
    nav.style.setProperty('--vmg-menu-origin-y',y+'px');
    nav.style.setProperty('--vmg-menu-radius',radius+'px');
-  }
-  function scheduleGeometry(){
-   if(!mq.matches||performance.now()<unlockAt||geometryFrame)return;
-   geometryFrame=requestAnimationFrame(function(){
-    geometryFrame=0;
-    if(performance.now()>=unlockAt)measure();
-   });
+   if(lock)nav.style.setProperty('--vmg-menu-locked-height',height+'px');
+   else nav.style.removeProperty('--vmg-menu-locked-height');
   }
   function geometry(){
-   if(mq.matches){
-    if(brochure.parentElement!==footer)footer.appendChild(brochure);
-    nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
-    footer.hidden=false;
-    scheduleGeometry();
-   }else{
-    if(brochure.parentElement!==originalParent)originalParent.insertBefore(brochure,originalNext);footer.hidden=true;
+   if(!mq.matches){
+    if(brochure.parentElement!==originalParent)originalParent.insertBefore(brochure,originalNext);
+    footer.hidden=true;return;
    }
+   if(brochure.parentElement!==footer)footer.appendChild(brochure);
+   nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
+   footer.hidden=false;
+   if(phase==='opening'||phase==='closing'||frame)return;
+   frame=requestAnimationFrame(function(){frame=0;if(phase==='open'||phase==='closed')measure(false);});
   }
-  // Capture the tap before the existing controller changes header/menu classes.
+  function finish(){
+   clearTimeout(fallback);
+   var open=mq.matches&&nav.classList.contains('open');
+   state(open?'open':'closed');
+   nav.style.removeProperty('--vmg-menu-locked-height');
+   if(!open)hold(false);
+   if(mq.matches)measure(false);
+  }
+  function begin(open){
+   var previous=phase;
+   clearTimeout(fallback);
+   if(!mq.matches){finish();return;}
+   hold(true);
+   if(previous==='open'||previous==='closed'){
+    measure(true);
+    // Flush the settled start value once before changing the target.
+    void getComputedStyle(nav).clipPath;
+   }
+   if(open&&previous==='closed')list.scrollTop=0;
+   state(open?'opening':'closing');
+   if(reduced.matches){finish();return;}
+   fallback=setTimeout(finish,440);
+  }
+  nav.addEventListener('transitionend',function(e){
+   if(e.target===nav&&e.propertyName==='clip-path'&&(phase==='opening'||phase==='closing'))finish();
+  });
+  // Hold the header before the legacy click handler changes scroll/header state.
   toggle.addEventListener('click',function(){
-   if(mq.matches&&performance.now()>=unlockAt&&!nav.classList.contains('open'))measure();
-   if(mq.matches)unlockAt=performance.now()+460;
+   if(mq.matches&&!nav.classList.contains('open'))hold(true);
   },true);
   function sync(){
    var open=mq.matches&&nav.classList.contains('open');
-   if(open!==wasOpen){
-    unlockAt=performance.now()+460;
-    clearTimeout(settleTimer);
-    settleTimer=setTimeout(function(){scheduleGeometry();},480);
-    if(open)list.scrollTop=0;
+   nav.inert=mq.matches&&!open;
+   if(!mq.matches){
+    clearTimeout(fallback);state('closed');hold(false);
+    nav.style.removeProperty('--vmg-menu-locked-height');wasOpen=false;geometry();return;
    }
-   geometry();nav.inert=mq.matches&&!open;
-   wasOpen=open;
+   if(open!==wasOpen){wasOpen=open;begin(open);}
+   geometry();
   }
-  measure();
-  style.addEventListener('load',scheduleGeometry,{once:true});
+  state('closed');measure(false);
+  style.addEventListener('load',function(){geometry();},{once:true});
   new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
   // Defend against older cached utility code recreating the moved brochure.
   new MutationObserver(function(){

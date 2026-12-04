@@ -48,8 +48,8 @@
 
     toggle.addEventListener('click', function () {
       const isOpen = nav.classList.toggle('open');
-      toggle.classList.toggle('open');
-      document.body.classList.toggle('menu-open');
+      toggle.classList.toggle('open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
