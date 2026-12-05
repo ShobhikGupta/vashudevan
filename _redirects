@@ -61,3 +61,15 @@ https://www.vashudevan.com/* https://vashudevan.com/:splat 301!
 /products/metals/ /products/?division=metals 301
 /products/minerals /products/?division=minerals 301
 /products/minerals/ /products/?division=minerals 301
+
+# Retired public test and backup routes
+/contact-backup.html /contact-us/ 302
+/search-demo.html /products/ 302
+/test-aluminum.html /products/ 302
+/test-country-sync.html /products/ 302
+/test-critical-fix.html /products/ 302
+/test-immediate-fix.html /products/ 302
+/test-phone-input.html /products/ 302
+/test-popup-phone-fix.html /products/ 302
+/test-search.html /products/ 302
+/test-separate-dial-code.html /products/ 302

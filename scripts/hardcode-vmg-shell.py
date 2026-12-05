@@ -11,12 +11,9 @@ STYLE_BLOCK = '''
     <link rel="stylesheet" href="/assets/css/vmg-feedback.css" data-vmg-feedback-style="true">
     <link rel="stylesheet" href="/assets/css/vmg-footer.css" data-vmg-footer-style="true">
     <link rel="stylesheet" href="/assets/css/vmg-responsive-polish.css?v=20260821g" data-vmg-responsive-polish="true">
-    <link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix.css?v=20260822c" data-vmg-header-sticky-fix="true">'''
+    <link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix.css?v=20260822b" data-vmg-header-sticky-fix="true">'''
 
-pages = sorted(ROOT.glob('*.html'))
-market = ROOT / 'market' / 'index.html'
-if market.exists():
-    pages.append(market)
+pages = sorted(p for p in ROOT.rglob('index.html') if not any(part.startswith('.') for part in p.relative_to(ROOT).parts) and p.relative_to(ROOT).as_posix() not in {'products/metals/index.html', 'products/minerals/index.html'})
 
 changed = []
 for path in pages:
@@ -28,7 +25,7 @@ for path in pages:
     else:
         text = re.sub(
             r'<link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix\.css(?:\?v=[^"]+)?" data-vmg-header-sticky-fix="true">',
-            '<link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix.css?v=20260822c" data-vmg-header-sticky-fix="true">',
+            '<link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix.css?v=20260822b" data-vmg-header-sticky-fix="true">',
             text,
             count=1,
         )
@@ -44,7 +41,7 @@ for path in pages:
     text = text.replace('Preview Company Profile', 'Preview VMG Brochure')
     text = text.replace('Download Company Profile', 'Download VMG Brochure')
     text = text.replace('View Company Profile', 'View VMG Brochure')
-    text = re.sub(r'(?:/)?assets/js/config\.js(?:\?v=[^"\']+)?', '/assets/js/config.js?v=20260822c', text)
+    text = re.sub(r'(?:/)?assets/js/config\.js(?:\?v=[^"\']+)?', '/assets/js/config.js?v=20261205-unified', text)
 
     if text != original:
         path.write_text(text)
