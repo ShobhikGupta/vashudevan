@@ -55,3 +55,9 @@ https://www.vashudevan.com/* https://vashudevan.com/:splat 301!
 /materials/stainless-steel/ /products/stainless-steel/ 301!
 /materials/zinc /products/zinc/ 301!
 /materials/zinc/ /products/zinc/ 301!
+
+# Unified catalogue division aliases
+/products/metals /products/?division=metals 301
+/products/metals/ /products/?division=metals 301
+/products/minerals /products/?division=minerals 301
+/products/minerals/ /products/?division=minerals 301
