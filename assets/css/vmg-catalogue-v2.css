@@ -440,15 +440,26 @@ body.vmg-c2-explorer .site-header.vmg-search-docked .vmg-global-search-dock{padd
  @media(max-width:359px){.vmg-c2-mega .vmg-c2-sheet-group-grid{gap:10px 6px}.vmg-c2-mega .vmg-c2-sheet-grade-list{padding-inline:3px!important}.vmg-c2-mega a.vmg-c2-sheet-group-title{padding-inline:4px!important;font-size:10px!important}.vmg-c2-mega .vmg-c2-sheet-grade-list a{font-size:11px!important}}
 }
 
-/* Independent category stacking; retain source order and natural item heights. */
+/* Mobile product directory: full-width category headings with two columns of materials.
+   Native grid retains reading order; no measurement or masonry positioning. */
 @media(max-width:991px){
- body>.vmg-c2-mega .vmg-c2-mega-rail{padding-top:0!important;}
- body>.vmg-c2-mega .vmg-c2-mega-rail .vmg-c2-mega-tab:first-of-type{margin-top:0!important;}
- .vmg-c2-mega .vmg-c2-sheet-group-grid{column-gap:12px;row-gap:12px;align-items:start}
- .vmg-c2-mega .vmg-c2-sheet-group-grid.vmg-c2-packed{grid-auto-rows:1px;row-gap:0;align-items:start}
- .vmg-c2-mega .vmg-c2-sheet-group-grid.vmg-c2-packed>.vmg-c2-sheet-group{align-self:start;min-height:0}
- .vmg-c2-mega .vmg-c2-sheet-grade-list a{overflow-wrap:normal;word-break:normal;overflow-wrap:break-word}
+ html.vmg-c2-sheet-open,body.vmg-c2-sheet-open{overflow:hidden!important;overscroll-behavior:none}
+ body.vmg-c2-sheet-open>.vmg-c2-mega{inset:var(--c2-mobile-sheet-top,0px) 0 0!important;height:auto!important;max-height:none!important}
+ body.vmg-c2-sheet-open>.vmg-c2-shade{touch-action:none;overscroll-behavior:none}
+ body>.vmg-c2-mega .vmg-c2-mega-rail{padding-top:0!important;overscroll-behavior:contain}
+ body>.vmg-c2-mega .vmg-c2-mega-rail .vmg-c2-mega-tab:first-of-type{margin-top:0!important}
+ body>.vmg-c2-mega .vmg-c2-mega-main{overscroll-behavior:contain}
+ .vmg-c2-mega .vmg-c2-sheet-group-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:18px;align-items:start}
+ .vmg-c2-mega .vmg-c2-sheet-group{min-width:0}
+ .vmg-c2-mega a.vmg-c2-sheet-group-title{min-height:38px;padding:7px 9px!important;font-size:13px!important}
+ .vmg-c2-mega .vmg-c2-sheet-grade-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:3px 2px!important;align-items:stretch}
+ .vmg-c2-mega .vmg-c2-sheet-grade-list li{min-width:0}
+ .vmg-c2-mega .vmg-c2-sheet-grade-list a{height:100%;overflow-wrap:break-word;word-break:normal}
  .vmg-c2-mega .vmg-c2-mega-overview .vmg-c2-recommended{color:#526174}
  .vmg-c2-mega .vmg-c2-sheet-group-title:focus-visible,.vmg-c2-mega .vmg-c2-sheet-grade-list a:focus-visible{outline-offset:1px}
- @media(max-width:359px){.vmg-c2-mega .vmg-c2-sheet-group-grid{column-gap:8px}.vmg-c2-mega .vmg-c2-sheet-group-grid.vmg-c2-packed{row-gap:0}}
+ @media(max-width:359px){
+  .vmg-c2-mega .vmg-c2-sheet-group-grid{gap:12px}
+  .vmg-c2-mega .vmg-c2-sheet-grade-list{gap:0 5px}
+  .vmg-c2-mega a.vmg-c2-sheet-group-title{font-size:12px!important;padding-inline:7px!important}
+ }
 }
