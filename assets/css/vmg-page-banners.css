@@ -1,8 +1,8 @@
-/* VMG shared high-resolution page banners. */
+/* VMG original reference artwork: full panorama on wide screens, two focal crops on compact screens. */
 body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{
  box-sizing:border-box;min-height:200px!important;height:auto!important;padding:16px 12px!important;display:flex!important;align-items:center;justify-content:center;text-align:center;
  background-color:#edf0f3!important;
- background-image:linear-gradient(90deg,rgba(255,255,255,var(--vmg-banner-left-opacity,.10)),rgba(255,255,255,.91) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.91) 70%,rgba(255,255,255,.10)),var(--vmg-banner-image)!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.91) 30%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.91) 70%,rgba(255,255,255,.14)),var(--vmg-banner-image)!important;
  background-size:100% 100%,cover!important;background-position:center,var(--vmg-banner-position,center 55%)!important;background-repeat:no-repeat!important;border-bottom:1px solid #e6e9ed;
 }
 body .page-hero.vmg-image-banner>.container{width:100%;max-width:1150px;margin:auto!important;text-align:center;padding:0 8px;box-sizing:border-box;}
@@ -17,7 +17,7 @@ body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-h
 @media(max-width:767px){
  body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{
  min-height:140px!important;padding:10px 6px!important;
- background-image:linear-gradient(90deg,rgba(255,255,255,var(--vmg-banner-mobile-left-opacity,.49)),rgba(255,255,255,.87) 24%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.87) 76%,rgba(255,255,255,.49)),var(--vmg-banner-image)!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,.49),rgba(255,255,255,.87) 24%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.87) 76%,rgba(255,255,255,.49)),var(--vmg-banner-image)!important;
  background-position:center,var(--vmg-mobile-banner-position,center center)!important;
  }
  body .page .page-hero.vmg-image-banner h1,body.vmg-c2-explorer .page-hero.vmg-image-banner h1{font-size:clamp(22px,6.5vw,30px)!important;margin:0 auto 5px!important;line-height:1.08!important;}
@@ -29,21 +29,45 @@ body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-h
  .vmg-market-notice-wrap{padding:14px 12px;}
 }
 
-/* Balanced photo coverage, without changing Products or the banner geometry. */
-.vmg-image-banner.vmg-banner-contact{--vmg-banner-left-opacity:.16;--vmg-banner-mobile-left-opacity:.49;}
-.vmg-image-banner.vmg-banner-market{--vmg-banner-left-photo:url('/assets/img/products/copper/copper-bare-bright-wire.jpg');--vmg-banner-left-focus:center 48%;}
-.vmg-image-banner.vmg-banner-company{--vmg-banner-left-photo:url('/assets/img/home%20page%20image%203.jpg');--vmg-banner-left-focus:center 60%;}
-.vmg-image-banner.vmg-banner-impact{--vmg-banner-left-photo:url('/assets/img/Preserving%20Natural%20Resources%20IMAGE.png');--vmg-banner-left-focus:center 52%;}
-body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact){position:relative;isolation:isolate;overflow:hidden;}
-body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)::before{
- content:"";position:absolute;inset:0 auto 0 0;width:55%;height:100%;pointer-events:none;z-index:0;
- background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.36) 25%,rgba(255,255,255,.90) 61%,rgba(255,255,255,.98) 90%,#fff 100%),var(--vmg-banner-left-photo);
- background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,var(--vmg-banner-left-focus,center);
- -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%);
+/* A single shared responsive system using each original panorama on both sides.
+   Independent focal points retain the left and right subjects without squeezing
+   or stretching the image. The centered text remains real HTML. */
+body .page .page-hero.vmg-image-banner.vmg-reference-banner,
+body.vmg-c2-explorer .page-hero.vmg-image-banner.vmg-reference-banner{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-position:center,center!important;
 }
-body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)>.container{position:relative;z-index:1;}
+body .page .page-hero.vmg-image-banner.vmg-reference-banner>.container,
+body.vmg-c2-explorer .page-hero.vmg-image-banner.vmg-reference-banner>.container{
+ position:relative;z-index:2;
+}
+@media(max-width:1350px){
+ body .page .page-hero.vmg-image-banner.vmg-reference-banner,
+ body.vmg-c2-explorer .page-hero.vmg-image-banner.vmg-reference-banner{
+  background-image:none!important;background-color:#fff!important;
+ }
+ .page-hero.vmg-image-banner.vmg-reference-banner::before,
+ .page-hero.vmg-image-banner.vmg-reference-banner::after{
+  content:""!important;display:block!important;position:absolute!important;top:0!important;bottom:0!important;width:50.1%!important;height:100%!important;margin:0!important;
+  pointer-events:none;z-index:0!important;opacity:1!important;transform:none!important;
+  background-repeat:no-repeat!important;background-size:100% 100%,cover!important;
+ }
+ .page-hero.vmg-image-banner.vmg-reference-banner::before{
+  left:0!important;right:auto!important;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.58) 35%,rgba(255,255,255,.91) 62%,rgba(255,255,255,.97) 84%,#fff),var(--vmg-banner-image)!important;
+  background-position:center,var(--vmg-banner-left-focus,12%) center!important;
+ }
+ .page-hero.vmg-image-banner.vmg-reference-banner::after{
+  right:0!important;left:auto!important;
+  background-image:linear-gradient(270deg,rgba(255,255,255,.14),rgba(255,255,255,.58) 35%,rgba(255,255,255,.91) 62%,rgba(255,255,255,.97) 84%,#fff),var(--vmg-banner-image)!important;
+  background-position:center,var(--vmg-banner-right-focus,88%) center!important;
+ }
+}
 @media(max-width:767px){
- body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)::before{
- background-image:linear-gradient(90deg,rgba(255,255,255,.49) 0%,rgba(255,255,255,.76) 36%,rgba(255,255,255,.91) 73%,rgba(255,255,255,.96) 100%),var(--vmg-banner-left-photo);
+ .page-hero.vmg-image-banner.vmg-reference-banner::before{
+  background-image:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.64) 24%,rgba(255,255,255,.87) 58%,rgba(255,255,255,.95) 85%,#fff),var(--vmg-banner-image)!important;
+ }
+ .page-hero.vmg-image-banner.vmg-reference-banner::after{
+  background-image:linear-gradient(270deg,rgba(255,255,255,.42),rgba(255,255,255,.64) 24%,rgba(255,255,255,.87) 58%,rgba(255,255,255,.95) 85%,#fff),var(--vmg-banner-image)!important;
  }
 }
