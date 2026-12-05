@@ -29,8 +29,21 @@ body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-h
  .vmg-market-notice-wrap{padding:14px 12px;}
 }
 
-/* Page-specific white lift on the dark left edge. Products retains the original overlay. */
-.vmg-image-banner.vmg-banner-contact{--vmg-banner-left-opacity:.55;--vmg-banner-mobile-left-opacity:.745;}
-.vmg-image-banner.vmg-banner-company{--vmg-banner-left-opacity:.46;--vmg-banner-mobile-left-opacity:.694;}
-.vmg-image-banner.vmg-banner-market{--vmg-banner-left-opacity:.55;--vmg-banner-mobile-left-opacity:.745;}
-.vmg-image-banner.vmg-banner-impact{--vmg-banner-left-opacity:.37;--vmg-banner-mobile-left-opacity:.643;}
+/* Balanced photo coverage, without changing Products or the banner geometry. */
+.vmg-image-banner.vmg-banner-contact{--vmg-banner-left-opacity:.16;--vmg-banner-mobile-left-opacity:.49;}
+.vmg-image-banner.vmg-banner-market{--vmg-banner-left-photo:url('/assets/img/products/copper/copper-bare-bright-wire.jpg');--vmg-banner-left-focus:center 48%;}
+.vmg-image-banner.vmg-banner-company{--vmg-banner-left-photo:url('/assets/img/home%20page%20image%203.jpg');--vmg-banner-left-focus:center 60%;}
+.vmg-image-banner.vmg-banner-impact{--vmg-banner-left-photo:url('/assets/img/Preserving%20Natural%20Resources%20IMAGE.png');--vmg-banner-left-focus:center 52%;}
+body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact){position:relative;isolation:isolate;overflow:hidden;}
+body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)::before{
+ content:"";position:absolute;inset:0 auto 0 0;width:55%;height:100%;pointer-events:none;z-index:0;
+ background-image:linear-gradient(90deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.36) 25%,rgba(255,255,255,.90) 61%,rgba(255,255,255,.98) 90%,#fff 100%),var(--vmg-banner-left-photo);
+ background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,var(--vmg-banner-left-focus,center);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 86%,transparent 100%);
+}
+body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)>.container{position:relative;z-index:1;}
+@media(max-width:767px){
+ body .page .page-hero.vmg-image-banner:is(.vmg-banner-market,.vmg-banner-company,.vmg-banner-impact)::before{
+ background-image:linear-gradient(90deg,rgba(255,255,255,.49) 0%,rgba(255,255,255,.76) 36%,rgba(255,255,255,.91) 73%,rgba(255,255,255,.96) 100%),var(--vmg-banner-left-photo);
+ }
+}
