@@ -48,8 +48,8 @@
 
     toggle.addEventListener('click', function () {
       const isOpen = nav.classList.toggle('open');
-      toggle.classList.toggle('open');
-      document.body.classList.toggle('menu-open');
+      toggle.classList.toggle('open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
@@ -189,49 +189,7 @@
     initSmoothScrolling();
   }
 
-  // Back to top button functionality
-  function initBackToTop() {
-    const backToTopButton = document.getElementById('back-to-top');
-    if (!backToTopButton) return;
-
-    // Show/hide button based on scroll position
-    function toggleBackToTop() {
-      // Get footer position for more accurate threshold
-      const footer = document.querySelector('.site-footer');
-      const footerTop = footer ? footer.offsetTop : 800;
-      const threshold = footerTop - window.innerHeight + 200; // 200px before footer comes into view
-      
-      if (window.scrollY > threshold) {
-        backToTopButton.classList.add('visible');
-        document.body.classList.add('scroll-top-visible');
-      } else {
-        backToTopButton.classList.remove('visible');
-        // Remove class immediately when scrolling up past footer
-        document.body.classList.remove('scroll-top-visible');
-      }
-    }
-
-    // Scroll to top when clicked
-    backToTopButton.addEventListener('click', function() {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
-      });
-    });
-
-    // Listen for scroll events
-    window.addEventListener('scroll', toggleBackToTop, { passive: true });
-    
-    // Initial check
-    toggleBackToTop();
-  }
-
-  // Initialize back to top when DOM is loaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBackToTop);
-  } else {
-    initBackToTop();
-  }
+  // Back to top visibility/click behaviour is owned globally by vmg-help.js.
 
   // Hero Carousel functionality
   function initHeroCarousel() {
@@ -252,11 +210,118 @@
     const totalSlidesSpan = carousel.querySelector('.total-slides');
 
     let currentSlide = 0;
+    let heroTransitionTimer = null;
+    let queuedHeroSlide = null;
+    const discoveryHero = carousel.classList.contains('vmg-discovery-hero');
     const totalSlides = slides.length;
     let autoPlayTimer = null;
     let isHovering = false;
     let dragState = null;
-    const slideDuration = 6800;
+    const slideDuration = discoveryHero ? 4000 : 6800;
+    const imageViewport = carousel.querySelector('.carousel-container');
+    const finePointer = window.matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+    let clockStart = 0, clockElapsed = 0, userPaused = false, cursor = null, ring = null, cursorFrame = 0, pauseBtn = null;
+    function updateRing() {
+      if (!ring) return;
+      const elapsed = autoPlayTimer ? performance.now() - clockStart : clockElapsed;
+      ring.style.strokeDashoffset = String(100 * (1 - Math.min(1, elapsed / slideDuration)));
+    }
+    function hideCursor() {
+      if (!cursor) return;
+      cursor.classList.remove('is-visible');
+      carousel.classList.remove('vmg-cursor-active');
+      cancelAnimationFrame(cursorFrame); cursorFrame = 0;
+    }
+    function cursorTick() {
+      updateRing();
+      if (cursor && cursor.classList.contains('is-visible')) cursorFrame = requestAnimationFrame(cursorTick);
+      else cursorFrame = 0;
+    }
+    function interactiveTarget(target) {
+      return !!target.closest('a,button,input,select,textarea,[contenteditable],.vmg-hero-search-slot,.vmg-hero-shortcuts,.hero-utility,.vmg-hero-action-zone');
+    }
+    function fitHero() {
+      if (!discoveryHero || !imageViewport) return;
+      const top = Math.max(0, carousel.getBoundingClientRect().top + window.scrollY);
+      const fixed = carousel.querySelector('.vmg-hero-fixed');
+      const inner = carousel.querySelector('.vmg-hero-fixed-inner');
+      const actions = carousel.querySelector('.vmg-hero-action-zone');
+      if (!fixed || !inner || !actions) return;
+      const actionHeight = Math.max(64, actions.offsetHeight);
+      const available = window.innerHeight - top - actionHeight - 8;
+      if (window.innerWidth >= 992) {
+        const minHeight = Math.max(320, inner.offsetHeight + 94);
+        carousel.style.setProperty('--vmg-fit-hero-height', Math.max(minHeight, available) + 'px');
+        const headline=inner.querySelector('.vmg-hero-main-title');
+        if(headline){
+          const titleRect=headline.getBoundingClientRect(),imageRect=imageViewport.getBoundingClientRect();
+          carousel.style.setProperty('--vmg-headline-top',(titleRect.top-imageRect.top)+'px');
+          carousel.style.setProperty('--vmg-headline-height',titleRect.height+'px');
+        }
+      } else {
+        const remaining = available - fixed.offsetHeight;
+        carousel.style.setProperty('--vmg-fit-mobile-height', Math.max(270, remaining) + 'px');
+      }
+    }
+    if (discoveryHero && imageViewport) {
+      cursor = document.createElement('span');
+      cursor.className = 'vmg-hero-cursor';
+      cursor.setAttribute('aria-hidden','true');
+      cursor.innerHTML = '<svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" class="vmg-cursor-track"/><circle cx="30" cy="30" r="28" pathLength="100" class="vmg-cursor-ring" transform="rotate(-90 30 30)"/><path class="vmg-cursor-chevron" d="M27 23l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      imageViewport.appendChild(cursor);
+      ring = cursor.querySelector('.vmg-cursor-ring');
+      carousel.addEventListener('pointermove', e => {
+        const r = imageViewport.getBoundingClientRect();
+        if (!finePointer.matches || e.pointerType !== 'mouse' || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom || interactiveTarget(e.target) || document.body.classList.contains('vmg-global-search-open')) { hideCursor(); return; }
+        const x = e.clientX-r.left, y = e.clientY-r.top;
+        cursor.style.left = Math.min(r.width-31,Math.max(31,x))+'px';
+        cursor.style.top = Math.min(r.height-31,Math.max(31,y))+'px';
+        cursor.dataset.direction = x < r.width/2 ? 'previous' : 'next';
+        cursor.classList.add('is-visible'); carousel.classList.add('vmg-cursor-active');
+        if (!cursorFrame) cursorFrame=requestAnimationFrame(cursorTick);
+      });
+      carousel.addEventListener('pointerleave', hideCursor);
+      finePointer.addEventListener('change',hideCursor);
+      carousel.addEventListener('click', e => {
+        if (!finePointer.matches || !cursor.classList.contains('is-visible') || interactiveTarget(e.target) || document.body.classList.contains('vmg-global-search-open')) return;
+        const r=imageViewport.getBoundingClientRect();
+        if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right) return;
+        if(e.clientX-r.left<r.width/2) prevSlide(); else nextSlide();
+        restartAutoPlay();
+      });
+      const progress = carousel.querySelector('.hero-progress');
+      if (progress) {
+        pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='vmg-hero-pause';
+        pauseBtn.setAttribute('aria-label','Pause slideshow'); pauseBtn.setAttribute('aria-pressed','false'); pauseBtn.textContent='Ⅱ';
+        progress.appendChild(pauseBtn);
+        pauseBtn.addEventListener('click',()=>{
+          userPaused=!userPaused; pauseBtn.setAttribute('aria-pressed',String(userPaused));
+          pauseBtn.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
+          pauseBtn.textContent=userPaused?'▶':'Ⅱ';
+          if(userPaused)stopAutoPlay(); else startAutoPlay();
+        });
+      }
+      let zoomFrame=0;
+      const mobileMotion=window.matchMedia('(max-width: 991px) and (prefers-reduced-motion: no-preference)');
+      function updatePhotoZoom(){
+        zoomFrame=0;
+        const r=imageViewport.getBoundingClientRect();
+        const header=document.querySelector('.site-header');
+        const top=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+        const progress=mobileMotion.matches?Math.max(0,Math.min(1,(top-r.top)/Math.max(1,r.height))):0;
+        carousel.style.setProperty('--vmg-mobile-scroll-zoom',(1+0.055*progress).toFixed(4));
+      }
+      function schedulePhotoZoom(){if(!zoomFrame)zoomFrame=requestAnimationFrame(updatePhotoZoom);}
+      window.addEventListener('scroll',schedulePhotoZoom,{passive:true});
+      window.addEventListener('resize',schedulePhotoZoom,{passive:true});
+      mobileMotion.addEventListener('change',schedulePhotoZoom);
+      schedulePhotoZoom();
+      window.addEventListener('resize',fitHero);
+      window.addEventListener('load',fitHero,{once:true});
+      if(document.fonts)document.fonts.ready.then(fitHero);
+      if(window.ResizeObserver){const ro=new ResizeObserver(fitHero);const inner=carousel.querySelector('.vmg-hero-fixed-inner');if(inner)ro.observe(inner);}
+      requestAnimationFrame(fitHero);
+    }
 
     if (!totalSlides) return;
 
@@ -299,9 +364,16 @@
     }
 
     // Function to show specific slide
-    function showSlide(index) {
+    function showSlide(index, direction) {
       index = getLoopedIndex(index);
-
+      if (discoveryHero && heroTransitionTimer !== null) { queuedHeroSlide = {index, direction}; return; }
+      const previousIndex = currentSlide;
+      const motionDirection = direction || (index < previousIndex ? -1 : 1);
+      carousel.dataset.motionDirection = motionDirection < 0 ? 'backward' : 'forward';
+      const animate = discoveryHero && previousIndex !== index && !prefersReducedMotion.matches;
+      clearTimeout(heroTransitionTimer);
+      heroTransitionTimer = null;
+      slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
       slides.forEach(slide => {
         slide.classList.remove('active');
         resetSlideStyle(slide);
@@ -326,22 +398,58 @@
       }
 
       currentSlide = index;
+      carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
+        const pairIndex = Number(pair.dataset.actionSlide) - 1;
+        const active = pairIndex === index;
+        const exiting = animate && pairIndex === previousIndex;
+        pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
+        pair.hidden = !(active || exiting);
+        pair.inert = !active;
+        pair.setAttribute('aria-hidden', String(!active));
+        if (exiting) pair.classList.add('vmg-pair-exit');
+        if (active && animate) pair.classList.add('vmg-pair-enter');
+      });
+      slides.forEach((slide, i) => {
+        if (carousel.classList.contains('vmg-discovery-hero')) {
+          slide.setAttribute('aria-hidden', String(i !== index));
+          slide.inert = i !== index;
+        }
+      });
+      if (animate) {
+        slides[previousIndex].classList.add('vmg-slide-exit');
+        slides[index].classList.add('vmg-slide-enter');
+        heroTransitionTimer = window.setTimeout(() => {
+          slides.forEach(slide => slide.classList.remove('vmg-slide-enter','vmg-slide-exit'));
+          carousel.querySelectorAll('.vmg-hero-action-pair').forEach(pair => {
+            pair.hidden = Number(pair.dataset.actionSlide) !== currentSlide + 1;
+            pair.classList.remove('vmg-pair-enter', 'vmg-pair-exit');
+          });
+          carousel.style.removeProperty('--vmg-swipe-exit-start');carousel.style.removeProperty('--vmg-swipe-enter-start');
+          heroTransitionTimer = null;
+          const queued = queuedHeroSlide;
+          queuedHeroSlide = null;
+          if (queued !== null && queued.index !== currentSlide) { showSlide(queued.index, queued.direction); restartAutoPlay(); }
+        }, 780);
+      }
     }
 
     // Function to go to next slide
     function nextSlide() {
-      showSlide(currentSlide + 1);
+      showSlide(currentSlide + 1, 1);
     }
 
     // Function to go to previous slide
     function prevSlide() {
-      showSlide(currentSlide - 1);
+      showSlide(currentSlide - 1, -1);
     }
 
     // Function to start auto-play
     function startAutoPlay() {
       stopAutoPlay();
-      if (prefersReducedMotion.matches || document.hidden || isHovering) return;
+      if (userPaused || prefersReducedMotion.matches || document.hidden || dragState || (!discoveryHero && isHovering) || (carousel.contains(document.activeElement) && !document.activeElement.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) || document.body.classList.contains('vmg-global-search-open')) return;
+      clockStart=performance.now();clockElapsed=0;
+      if(discoveryHero && indicators[currentSlide]){const i=indicators[currentSlide];i.style.animation='none';void i.offsetWidth;i.style.animation=`progressBar ${slideDuration}ms linear forwards`;i.style.animationPlayState='running';}
+      updateRing();
 
       autoPlayTimer = window.setTimeout(() => {
         nextSlide();
@@ -352,8 +460,11 @@
     // Function to stop auto-play
     function stopAutoPlay() {
       if (autoPlayTimer) {
+        clockElapsed=Math.min(slideDuration,performance.now()-clockStart);
         window.clearTimeout(autoPlayTimer);
         autoPlayTimer = null;
+        if(discoveryHero && indicators[currentSlide])indicators[currentSlide].style.animationPlayState='paused';
+        updateRing();
       }
     }
 
@@ -387,6 +498,7 @@
 
     // Keyboard navigation
     carousel.addEventListener('keydown', (e) => {
+      if (interactiveTarget(e.target) && !e.target.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) return;
       if (e.key === 'ArrowLeft') {
         prevSlide();
         restartAutoPlay();
@@ -399,12 +511,18 @@
     // Pause auto-play on hover
     carousel.addEventListener('mouseenter', () => {
       isHovering = true;
-      stopAutoPlay();
+      if (!discoveryHero) stopAutoPlay();
     });
     carousel.addEventListener('mouseleave', () => {
       isHovering = false;
-      startAutoPlay();
+      if (!discoveryHero) startAutoPlay();
     });
+
+    carousel.addEventListener('focusin', (e) => { if (!discoveryHero || !e.target.closest('.carousel-nav,.carousel-indicators,.vmg-hero-pause')) stopAutoPlay(); });
+    carousel.addEventListener('focusout', () => { window.setTimeout(startAutoPlay, 0); });
+    if (carousel.classList.contains('vmg-discovery-hero')) {
+      new MutationObserver(() => { if (document.body.classList.contains('vmg-global-search-open')) {hideCursor();stopAutoPlay();} else if(!autoPlayTimer)startAutoPlay(); }).observe(document.body, {attributes:true,attributeFilter:['class']});
+    }
 
     // Only pause auto-play when page is not visible (tab switch), not when scrolling
     document.addEventListener('visibilitychange', () => {
@@ -453,6 +571,7 @@
 
       prepareDragSlide(active);
       prepareDragSlide(target);
+      if(discoveryHero){const x=Math.max(-width,Math.min(width,dx));active.style.zIndex='3';active.style.opacity='1';active.style.transform=`translateX(${x}px)`;target.style.zIndex='2';target.style.opacity='1';target.style.transform=`translateX(${x+direction*width}px)`;return;}
 
       active.style.zIndex = '3';
       active.style.opacity = String(1 - Math.min(progress * 0.24, 0.24));
@@ -465,6 +584,20 @@
 
     function finishDrag(shouldCommit, direction) {
       if (!dragState) return;
+      if (discoveryHero) {
+        const width=dragState.width||carousel.clientWidth||1;
+        const x=Math.max(-width,Math.min(width,dragState.currentX-dragState.startX));
+        const oldIndex=currentSlide,targetIndex=dragState.targetIndex;
+        const active=slides[oldIndex],target=slides[targetIndex];
+        dragState=null;
+        if(shouldCommit && target && targetIndex===getLoopedIndex(oldIndex+direction)){
+          carousel.style.setProperty('--vmg-swipe-exit-start',x+'px');
+          carousel.style.setProperty('--vmg-swipe-enter-start',(x+direction*width)+'px');
+          showSlide(targetIndex,direction);
+          if(prefersReducedMotion.matches){carousel.style.removeProperty('--vmg-swipe-exit-start');carousel.style.removeProperty('--vmg-swipe-enter-start');}
+        }else{showSlide(oldIndex);}
+        startAutoPlay();return;
+      }
       const width = dragState.width || carousel.clientWidth || 1;
       const active = slides[currentSlide];
       const targetIndex = getLoopedIndex(currentSlide + direction);
@@ -507,6 +640,7 @@
     carousel.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a, button, input, select, textarea')) return;
+      if (discoveryHero && (e.pointerType === 'mouse' || heroTransitionTimer !== null || !e.target.closest('.carousel-container'))) return;
 
       stopAutoPlay();
       dragState = {
@@ -533,9 +667,7 @@
         e.preventDefault();
       }
 
-      if (dragState.hasMoved) {
-        updateDragFrame(dx);
-      }
+      if (dragState.hasMoved) updateDragFrame(dx);
     });
 
     function handlePointerEnd(e) {
@@ -571,7 +703,7 @@
     
     // Start auto-play with a small delay to ensure everything is ready
     window.setTimeout(() => {
-      if (!isHovering) {
+      if (discoveryHero || !isHovering) {
         startAutoPlay();
       }
     }, 120);
@@ -771,7 +903,7 @@
 
   // Global function to highlight search terms with smart color detection
   function highlightSearchTerm(text, searchTerm, highlightType = false) {
-    if (!searchTerm || searchTerm.trim() === '') {
+    if (!searchTerm || searchTerm.trim().length < 2) {
       return text;
     }
     
@@ -826,297 +958,248 @@
 
   // Product search functionality
   function initProductSearch() {
-    const searchInput = document.getElementById('product-search');
-    const clearButton = document.getElementById('clear-search');
-    const resultsCount = document.getElementById('search-results-count');
-    const productsGrid = document.querySelector('.products-grid');
-    
-    if (!searchInput || !productsGrid) {
-      return;
-    }
-
-    // Load products data for enhanced search
-    let productsData = null;
-    fetch('assets/data/products.json')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Failed to load products data: ' + response.status);
-        }
-        return response.json();
-      })
-      .then(data => {
-        productsData = data.products;
-        console.log('Products data loaded successfully:', productsData.length, 'products');
-      })
-      .catch(error => {
-        console.error('Could not load products data for search:', error);
-      });
-
-    // Advanced deep-linking search function that shows individual subproduct cards
-    function searchProducts(term) {
-      const searchTerm = term.toLowerCase().trim();
-      const productCards = productsGrid.querySelectorAll('.card.product');
-      let visibleCount = 0;
-
-      console.log('Searching for:', searchTerm);
-      console.log('Products data available:', !!productsData);
-
-      // Add loading state
-      if (searchTerm !== '') {
-        productsGrid.classList.add('search-loading');
-      }
-
-      // Remove existing no-results message and subproduct results
-      const existingNoResults = productsGrid.querySelector('.no-results');
-      if (existingNoResults) {
-        existingNoResults.remove();
-      }
-      
-      // Remove existing subproduct search results
-      const existingSubproductResults = productsGrid.querySelectorAll('.subproduct-search-result');
-      existingSubproductResults.forEach(result => result.remove());
-
-      if (searchTerm === '') {
-        // Show all main products and clear any highlighting
-        productCards.forEach(card => {
-          card.classList.remove('hidden', 'highlighted');
-          
-          // Clear any HTML highlighting from figcaptions
-          const figcaption = card.querySelector('figcaption');
-          if (figcaption) {
-            // Store original text if not already stored
-            if (!figcaption.dataset.originalText) {
-              figcaption.dataset.originalText = figcaption.textContent;
-            }
-            // Restore original text content
-            figcaption.textContent = figcaption.dataset.originalText;
-          }
-          
-          // Parent product badges are not highlighted, so no need to clear them
-          
-          visibleCount++;
-        });
-        if (resultsCount) resultsCount.textContent = 'Showing all products';
-      } else {
-        // Hide all main products first
-        productCards.forEach(card => {
-          card.classList.add('hidden');
-          card.classList.remove('highlighted');
-        });
-
-        // Find and display matching subproducts as individual cards
-        if (productsData) {
-          console.log('Searching through', productsData.length, 'products for term:', searchTerm);
-          productsData.forEach(product => {
-            if (product.subproducts) {
-              console.log('Checking product:', product.name, 'with', product.subproducts.length, 'subproducts');
-              product.subproducts.forEach(subproduct => {
-                const subproductName = subproduct.name.toLowerCase();
-                const subproductSlug = subproduct.slug.toLowerCase();
-                
-                if (subproductName.includes(searchTerm) || subproductSlug.includes(searchTerm)) {
-                  console.log('Found matching subproduct:', subproduct.name);
-                  // Create subproduct result card with deep-linking and highlighting
-                  const subproductCard = createDeepLinkSubproductCard(product, subproduct, searchTerm);
-                  productsGrid.appendChild(subproductCard);
-                  visibleCount++;
-                }
-              });
-            }
-          });
-        } else {
-          console.log('Products data not loaded yet, retrying...');
-          // Retry loading data if not available
-          fetch('assets/data/products.json')
-            .then(response => response.json())
-            .then(data => {
-              productsData = data.products;
-              console.log('Products data loaded on retry:', productsData.length, 'products');
-              // Re-run search with loaded data
-              searchProducts(searchTerm);
-            })
-            .catch(error => {
-              console.error('Failed to load products data on retry:', error);
-            });
-        }
-
-        // Also show main products that match directly
-        productCards.forEach(card => {
-          const cardText = card.textContent.toLowerCase();
-          if (cardText.includes(searchTerm)) {
-            card.classList.remove('hidden');
-            card.classList.add('highlighted');
-            
-            // Highlight matching characters in main product names
-            highlightMainProductName(card, searchTerm);
-            visibleCount++;
-          }
-        });
-
-        // Update results count
-        if (visibleCount === 0) {
-          showNoResults();
-          if (resultsCount) resultsCount.textContent = 'No products or subproducts found';
-        } else {
-          if (resultsCount) resultsCount.textContent = `Found ${visibleCount} result${visibleCount === 1 ? '' : 's'}`;
-        }
-      }
-
-      // Show/hide clear button
-      if (clearButton) {
-        if (searchTerm === '') {
-          clearButton.classList.remove('visible');
-        } else {
-          clearButton.classList.add('visible');
-        }
-      }
-
-      // Remove loading state
-      productsGrid.classList.remove('search-loading');
-    }
-
-    // Create deep-linking subproduct card
+    const input=document.getElementById('product-search');
+    const clear=document.getElementById('clear-search');
+    const count=document.getElementById('search-results-count');
+    const grid=document.getElementById('main-products-grid');
+    const toggle=document.getElementById('vmg-browse-toggle');
+    const menu=document.getElementById('vmg-category-browse');
+    const categorySection=document.getElementById('vmg-matching-category-section');
+    const categoryList=document.getElementById('vmg-matching-category-list');
+    const resultsControls=document.getElementById('vmg-results-controls');
+    const resultsTitle=document.getElementById('vmg-results-title');
+    const resultsSummary=document.getElementById('vmg-results-summary');
+    const productsTab=document.getElementById('vmg-products-tab');
+    const categoriesTab=document.getElementById('vmg-categories-tab');
+    const productsTabCount=document.getElementById('vmg-products-tab-count');
+    const categoriesTabCount=document.getElementById('vmg-categories-tab-count');
+    const emptyState=document.getElementById('vmg-no-results');
+    const emptyHeading=document.getElementById('vmg-empty-heading');
+    const emptyCategories=document.getElementById('vmg-empty-categories');
+    const browseEmpty=document.getElementById('vmg-empty-browse');
+    const errorBox=document.getElementById('vmg-search-error');
+    const retry=document.getElementById('vmg-search-retry');
+    const moreWrap=document.getElementById('vmg-search-more-wrap');
+    const moreButton=document.getElementById('vmg-search-more');
+    const visibleCount=document.getElementById('vmg-search-visible-count');
+    const PAGE_SIZE=20;
+    let visibleLimit=PAGE_SIZE;
+    if(!input||!grid)return;
+    const urls={aluminum:'/products/aluminium/','auto-scrap':'/products/auto-scrap/',brass:'/products/brass/',copper:'/products/copper/','copper-bearing':'/products/copper-bearing/',ferrous:'/products/ferrous/',lead:'/products/lead/','shredder-scrap':'/products/shredder-scrap/','stainless-steel':'/products/stainless-steel/',zinc:'/products/zinc/','silica-sand':'/products/minerals/silica-sand/','china-clay':'/products/minerals/china-clay/','quartz':'/products/minerals/quartz/','ball-clay':'/products/minerals/ball-clay/','m-sand':'/products/minerals/m-sand/'};
+    const materialPageUrl=slug=>urls[slug]||'/products/';
+    const normalize=value=>window.VMGSearchCore?window.VMGSearchCore.normalize(value):String(value||'').toLowerCase().replace(/aluminium/g,'aluminum').replace(/[^a-z0-9]+/g,' ').trim();
+    const score=(name,slug,term)=>{
+      if(window.VMGSearchCore)return Math.min(window.VMGSearchCore.rank(name,term),window.VMGSearchCore.rank(slug,term));
+      const candidates=[normalize(name),normalize(slug)];
+      if(candidates.some(x=>x===term))return 0;
+      if(candidates.some(x=>x.startsWith(term)))return 1;
+      if(candidates.some(x=>x.includes(term)))return 2;
+      return Infinity;
+    };
+    let data=null,pending=false,failed=false,activeTab='products';
+    const originalBrowse=menu?menu.querySelector('.vmg-browse-options')?.innerHTML||'':'';
+    const parentCards=()=>Array.from(grid.querySelectorAll('.vmg-atlas-parent'));
+    const setStatus=value=>{if(count)count.textContent=value;const reset=document.getElementById('vmg-directory-reset');if(reset)reset.hidden=!input.value.trim();};
+    const closeMenu=()=>{if(menu)menu.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false');};
+    const showError=show=>{if(errorBox)errorBox.hidden=!show;};
+    const setTab=(which,focus)=>{
+      activeTab=which;
+      const isProducts=which==='products';
+      if(productsTab){productsTab.setAttribute('aria-selected',String(isProducts));productsTab.tabIndex=isProducts?0:-1;}
+      if(categoriesTab){categoriesTab.setAttribute('aria-selected',String(!isProducts));categoriesTab.tabIndex=isProducts?-1:0;}
+      const searching=!!input.value.trim(),ready=!!data&&!failed;
+      grid.hidden=searching&&ready&&!isProducts;
+      if(categorySection)categorySection.hidden=!searching||!ready||isProducts;
+      if(moreWrap)moreWrap.hidden=!searching||!ready||!isProducts||grid.querySelectorAll('.subproduct-search-result').length<=0||grid.querySelectorAll('.subproduct-search-result').length<20;
+      if(focus)(isProducts?productsTab:categoriesTab)?.focus();
+    };
+    const makeCategoryRow=product=>{
+      const link=document.createElement('a');link.className='vmg-matching-category-card';link.href=materialPageUrl(product.slug);
+      const img=document.createElement('img');img.src=product.icon||'';img.alt='';img.loading='lazy';img.decoding='async';
+      const copy=document.createElement('span');copy.className='vmg-matching-category-copy';
+      const eyebrow=document.createElement('small');eyebrow.textContent='Matching Category';
+      const title=document.createElement('strong');window.VMGSearchCore.highlight(title,product.slug==='aluminum'?'Aluminium':product.name,input.value.trim());
+      const quantity=document.createElement('span');quantity.textContent='View all '+(product.subproducts||[]).length+' materials';
+      const arrow=document.createElement('span');arrow.className='vmg-category-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+      copy.append(eyebrow,title,quantity);link.append(img,copy,arrow);return link;
+    };
     function createDeepLinkSubproductCard(parentProduct, subproduct, searchTerm) {
-      const card = document.createElement('div');
-      card.className = 'card product subproduct-search-result highlighted';
-      
-      // Create deep link to parent product page with subproduct anchor
-      const deepLink = `product.html?slug=${parentProduct.slug}#${subproduct.slug}`;
-      
-      // Highlight matching characters in subproduct name with smart color detection
-      // We'll apply the highlighting after the card is created and added to DOM
-      const highlightedSubproductName = subproduct.name;
-      // Don't highlight parent name in badge - it's just for reference
-      const highlightedParentName = parentProduct.name;
-      
-      card.innerHTML = `
-        <a href="${deepLink}" class="subproduct-deep-link">
-          <figure class="product-figure">
-            <img src="${subproduct.image}" alt="${subproduct.name}" loading="lazy" decoding="async">
-            <figcaption>${highlightedSubproductName}</figcaption>
-          </figure>
-          <div class="search-result-indicator">
-            <span class="search-icon">🔍</span>
-            <span class="search-text">Click to view</span>
-          </div>
-        </a>
-        <div class="product-info">
-          <div class="parent-product-badge">${highlightedParentName}</div>
-        </div>
-      `;
-      
-      // Store ID as data attribute for reference but don't display it
+      const card = document.createElement('article');
+      card.className = 'card product subproduct-search-result';
       card.setAttribute('data-subproduct-id', subproduct.slug);
-      
-      // Apply smart highlighting after the card is created
-      const figcaption = card.querySelector('.product-figure figcaption');
-      if (figcaption) {
-        const highlightedText = smartHighlightSearchTerm(subproduct.name, searchTerm, figcaption);
-        figcaption.innerHTML = highlightedText;
-      }
-      
-      // Parent product badges should not be highlighted - they serve categorization purposes
-      
-      // Add click handler for deep-linking with scroll behavior
-      const link = card.querySelector('.subproduct-deep-link');
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        navigateToSubproduct(parentProduct.slug, subproduct.slug);
+
+      // The complete card is a single, keyboard-accessible link. No decorative
+      // favourite buttons or non-functional 'selected' toggle are rendered.
+      const link = document.createElement('a');
+      link.className = 'subproduct-deep-link';
+      link.href = window.VMGSearchCore.materialURL(parentProduct,subproduct);
+      link.setAttribute('aria-label', 'View ' + subproduct.name + ' in ' + parentProduct.name);
+
+      const categoryName = parentProduct.slug === 'aluminum' ? 'Aluminium' : parentProduct.name;
+      const visual = document.createElement('div');
+      visual.className = 'vmg-atlas-result-visual';
+      const image = document.createElement('img');
+      image.className = 'vmg-atlas-result-image';
+      image.src = subproduct.image || parentProduct.icon || '';
+      image.alt = subproduct.name;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      const badge = document.createElement('span');
+      badge.className = 'vmg-atlas-result-badge';
+      badge.textContent = categoryName;
+      visual.append(image, badge);
+
+      const details = document.createElement('div');
+      details.className = 'vmg-atlas-result-copy';
+      const name = document.createElement('span');
+      name.className = 'vmg-atlas-result-name';
+      window.VMGSearchCore.highlight(name,subproduct.name,searchTerm);
+      const action = document.createElement('span');
+      action.className = 'vmg-atlas-result-action';
+      // The complete card is already a link with an accessible material name.
+      // Keep just a small arrow to avoid a redundant full-width 'View Material' row.
+      action.setAttribute('aria-hidden', 'true');
+      const arrow = document.createElement('span');
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      action.appendChild(arrow);
+      details.append(name, action);
+      link.append(visual, details);
+      card.appendChild(link);
+
+      // Existing destination and deep-link tracking remain unchanged.
+      link.addEventListener('click', function () {
+        try { sessionStorage.setItem('highlightSubproduct', subproduct.slug); } catch (_) {}
       });
-      
       return card;
     }
 
 
-    // Function to highlight main product names
-    function highlightMainProductName(card, searchTerm) {
-      const figcaption = card.querySelector('figcaption');
-      if (figcaption) {
-        // Store original text if not already stored
-        if (!figcaption.dataset.originalText) {
-          figcaption.dataset.originalText = figcaption.textContent;
-        }
-        const originalText = figcaption.dataset.originalText;
-        // Use smart highlighting with color detection
-        const highlightedText = smartHighlightSearchTerm(originalText, searchTerm, figcaption);
-        figcaption.innerHTML = highlightedText;
+
+    const rankItems=(items,term,name,slug)=>items.map((item,i)=>({item,i,rank:score(name(item),slug(item),term)})).filter(x=>x.rank<Infinity).sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+    const render=()=>{
+      const raw=input.value.trim(),term=normalize(raw);
+      if(clear)clear.classList.toggle('visible',!!raw);
+      grid.querySelectorAll('.subproduct-search-result,.no-results').forEach(node=>node.remove());
+      if(categoryList)categoryList.replaceChildren();
+      parentCards().forEach(card=>card.classList.toggle('hidden',!!raw));
+      if(!raw){
+        if(moreWrap)moreWrap.hidden=true;
+        activeTab='products';
+        if(resultsControls)resultsControls.hidden=true;
+        if(categorySection)categorySection.hidden=true;
+        if(emptyState)emptyState.hidden=true;
+        grid.hidden=false;setTab('products');
+        showError(false);setStatus('Showing all products');return;
       }
-    }
+      if(resultsTitle)resultsTitle.textContent='Search Results for “'+raw+'”';
+      if(!data||failed){
+        if(resultsControls)resultsControls.hidden=true;
+        if(categorySection)categorySection.hidden=true;
+        if(emptyState)emptyState.hidden=true;
+        grid.hidden=false;
+        showError(failed);
+        setStatus(failed?'Search unavailable. Browse categories or retry.':'Loading material catalogue…');
+        return;
+      }
+      showError(false);
+      const categories=rankItems(data,term,p=>p.name,p=>p.slug);
+      const entries=[];data.forEach(p=>(p.subproducts||[]).forEach(sub=>entries.push({p,sub})));
+      const materials=entries.map((item,i)=>({item,i,rank:window.VMGSearchCore.materialRank(item.p,item.sub,raw)})).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+      const total=categories.length+materials.length;
+      if(resultsSummary)resultsSummary.textContent=materials.length+' material'+(materials.length===1?'':'s')+' · '+categories.length+' categor'+(categories.length===1?'y':'ies');
+      if(productsTabCount)productsTabCount.textContent='('+materials.length+')';
+      if(categoriesTabCount)categoriesTabCount.textContent='('+categories.length+')';
+      if(resultsControls)resultsControls.hidden=total===0;
+      if(emptyState)emptyState.hidden=total!==0;
+      if(emptyState&&total===0){const core=window.VMGSearchCore;const reset=value=>{input.value=value;visibleLimit=PAGE_SIZE;activeTab='products';input.dispatchEvent(new Event('input',{bubbles:true}));const url=new URL(location.href);if(value)url.searchParams.set('q',value);else url.searchParams.delete('q');history.replaceState(history.state,'',url);if(!value)document.dispatchEvent(new Event('vmg:directory-query-reset'));};emptyState.replaceChildren(core.recovery({browse:()=>location.assign('/products/?view=catalogue'),clear:()=>reset(''),ask:()=>core.ask(raw),suggestion:core.suggest(data,raw),onSuggestion:reset}));}
+      if(emptyCategories)emptyCategories.hidden=categories.length!==0;
+      categories.forEach(p=>categoryList?.appendChild(makeCategoryRow(p)));
+      materials.slice(0,visibleLimit).forEach(({p,sub})=>grid.appendChild(createDeepLinkSubproductCard(p,sub,raw)));
+      if(moreWrap)moreWrap.hidden=materials.length<=PAGE_SIZE||activeTab!=='products';
+      if(moreButton){
+        const hasMore=visibleLimit<materials.length;
+        moreButton.hidden=!hasMore;
+        moreButton.textContent='Show More Materials';
+      }
+      if(visibleCount)visibleCount.textContent=materials.length>PAGE_SIZE
+        ?'Showing '+Math.min(visibleLimit,materials.length)+' of '+materials.length+' materials':'';
 
-    // Navigate to subproduct with deep-linking and highlighting
-    function navigateToSubproduct(parentSlug, subproductSlug) {
-      console.log('Navigating to subproduct:', parentSlug, subproductSlug);
-      
-      // Store the subproduct to highlight when the page loads
-      sessionStorage.setItem('highlightSubproduct', subproductSlug);
-      console.log('Stored subproduct in session storage:', subproductSlug);
-      
-      // Navigate to the parent product page
-      const targetUrl = `product.html?slug=${parentSlug}#${subproductSlug}`;
-      console.log('Navigating to URL:', targetUrl);
-      window.location.href = targetUrl;
-    }
-
-
-    // Show no results message
-    function showNoResults() {
-      const noResultsDiv = document.createElement('div');
-      noResultsDiv.className = 'no-results';
-      noResultsDiv.innerHTML = `
-        <h3>No products or subproducts found</h3>
-        <p>Try searching with different keywords like "copper", "aluminum", "steel", or specific subproduct names like "316"</p>
-      `;
-      productsGrid.appendChild(noResultsDiv);
-    }
-
-    // Event listeners
-    searchInput.addEventListener('input', function() {
-      searchProducts(this.value);
+      setStatus(materials.length+' material'+(materials.length===1?'':'s')+' · '+categories.length+' categor'+(categories.length===1?'y':'ies'));
+      setTab(activeTab);
+      if(!total)grid.hidden=true;
+    };
+    const fetchCatalogue=()=>{
+      if(pending)return;
+      pending=true;failed=false;showError(false);
+      if(input.value.trim())setStatus('Loading material catalogue…');
+      (window.VMGSearchCore?window.VMGSearchCore.loadProducts():
+        fetch('/assets/data/products.json',{cache:'no-cache'})
+          .then(response=>{if(!response.ok)throw Error('Catalogue request '+response.status);return response.json();})
+          .then(value=>value.products))
+        .then(products=>{if(!Array.isArray(products)||!products.length)throw Error('Invalid catalogue');data=products;failed=false;})
+        .catch(error=>{failed=true;console.error('VMG catalogue search:',error);})
+        .finally(()=>{pending=false;render();});
+    };
+    function chooseTab(which,focus){closeMenu();setTab(which,focus);}
+    [productsTab,categoriesTab].forEach((button,index)=>{
+      if(!button)return;
+      const target=index===0?'products':'categories';
+      button.addEventListener('click',()=>chooseTab(target,false));
+      button.addEventListener('keydown',event=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const next=event.key==='Home'?'products':event.key==='End'?'categories':event.key==='ArrowRight'?'categories':'products';
+        chooseTab(next,true);
+      });
     });
-
-    if (clearButton) {
-      clearButton.addEventListener('click', function() {
-        searchInput.value = '';
-        searchProducts('');
-        searchInput.focus();
+    if(toggle&&menu){
+      toggle.addEventListener('click',()=>{
+        const opening=menu.hidden;
+        menu.hidden=!opening;
+        toggle.setAttribute('aria-expanded',String(opening));
+        if(opening){
+          const box=menu.querySelector('.vmg-browse-options');
+          if(box){const tpl=document.createElement('template');tpl.innerHTML=originalBrowse;box.replaceChildren(tpl.content.cloneNode(true));}
+          menu.classList.remove('vmg-suggestion-mode');
+          const title=menu.querySelector('.vmg-browse-header strong');
+          const n=menu.querySelector('.vmg-browse-header span');
+          if(title)title.textContent='Browse material categories';
+          if(n)n.textContent='10 categories';
+        }
+      });
+      document.addEventListener('pointerdown',event=>{
+        if(!menu.hidden&&!menu.contains(event.target)&&!toggle.contains(event.target))closeMenu();
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&!menu.hidden){event.preventDefault();closeMenu();toggle.focus();}
       });
     }
-
-    // Keyboard shortcuts
-    searchInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        this.value = '';
-        searchProducts('');
-      }
+    input.addEventListener('focus',closeMenu);
+    input.addEventListener('input',()=>{closeMenu();activeTab='products';visibleLimit=PAGE_SIZE;render();});
+    input.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&(!menu||menu.hidden)&&input.value){input.value='';render();}
     });
-
-    // Store original text for all product cards on initialization
-    function storeOriginalText() {
-      const productCards = productsGrid.querySelectorAll('.card.product');
-      productCards.forEach(card => {
-        const figcaption = card.querySelector('figcaption');
-        if (figcaption && !figcaption.dataset.originalText) {
-          figcaption.dataset.originalText = figcaption.textContent;
-        }
-      });
-    }
-
-    // Initialize
-    storeOriginalText();
-    // Clear any previous search value from browser autocomplete
-    searchInput.value = '';
-    searchProducts('');
+    if(clear)clear.addEventListener('click',()=>{input.value='';closeMenu();visibleLimit=PAGE_SIZE;render();input.focus();});
+    if(moreButton)moreButton.addEventListener('click',()=>{
+      visibleLimit+=PAGE_SIZE;
+      render();
+    });
+    if(retry)retry.addEventListener('click',fetchCatalogue);
+    if(browseEmpty)browseEmpty.addEventListener('click',()=>{closeMenu();if(toggle)toggle.click();else document.dispatchEvent(new Event('vmg:directory-browse'));});
+    document.getElementById('vmg-directory-reset')?.addEventListener('click',()=>{input.value='';activeTab='products';visibleLimit=PAGE_SIZE;render();document.dispatchEvent(new Event('vmg:directory-query-reset'));});
+    document.addEventListener('vmg:products-rendered',render);
+    // Support direct search links from the mobile header overlay.
+    try{
+      const q=new URLSearchParams(window.location.search).get('q');
+      if(q&&!input.value)input.value=q.slice(0,120);
+    }catch(_){}
+    render();fetchCatalogue();
   }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProductSearch);
+  else initProductSearch();
 
-  // Initialize product search when DOM is loaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProductSearch);
-  } else {
-    initProductSearch();
-
-  }
-
-  // Subproduct search functionality
+    // Subproduct search functionality
   function initSubproductSearch() {
     const searchInput = document.getElementById('subproduct-search-input');
     const clearButton = document.getElementById('clear-subproduct-search');
@@ -1415,7 +1498,7 @@
   };
 
   // Contact form validation and submit via configured endpoint
-  // DISABLED: Contact form now uses inline Google Apps Script handler in contact.html
+  // DISABLED: Contact form now uses inline Google Apps Script handler in /contact-us/
   // to avoid duplicate submissions. This handler is kept for reference only.
   const form = document.getElementById('contact-form');
   if (false && form) {
@@ -1773,13 +1856,12 @@
     safe(disableProductTooltips);
     safe(addClickHandlers);
     // Image animations disabled per request
-    safe(window.initWhatsAppFloat);
+    // WhatsApp is owned by the unified VMG floating-action stack (vmg-help.js).
     safe(window.initOpeningPopup);
     // Initialize intl-tel-input for main contact form (default: India)
     safe(function(){
       var phoneInput = document.getElementById('contact');
       if (!phoneInput) {
-        console.error('Phone input element not found');
         return;
       }
       
@@ -1791,7 +1873,8 @@
             link.id='__iti_css__'; 
             link.rel='stylesheet'; 
             link.href=href; 
-            document.head.appendChild(link); 
+            var premium=document.querySelector('link[href*="vmg-premium-system.css"]');
+            if (premium) document.head.insertBefore(link,premium); else document.head.appendChild(link);
             console.log('intl-tel-input CSS loaded');
           } 
         } catch(e) {
@@ -1959,48 +2042,8 @@
   }
 })();
 
-// Floating WhatsApp chat button
-(function(){
-  function initWhatsAppFloat() {
-    try {
-      var existing = document.getElementById('whatsapp-float');
-      if (existing) return;
-
-      var link = document.createElement('a');
-      link.id = 'whatsapp-float';
-      link.className = 'whatsapp-float';
-      link.href = 'https://wa.me/919879208178?text=Hello%2C%20I%20visited%20your%20website%20and%20want%20to%20know%20more.';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', 'Chat with us on WhatsApp');
-
-      // Use the provided PNG asset (with cache-busting)
-      var logoSrc = 'assets/img/whatsapp-logo.png?v=' + Date.now();
-      link.innerHTML = '\n        <img src="' + logoSrc + '" alt="WhatsApp" decoding="async" />\n        <span class="whatsapp-tooltip">Chat with us</span>\n      ';
-
-      // Ensure the image becomes visible despite global lazy opacity rule
-      var img = link.querySelector('img');
-      if (img) {
-        var markLoaded = function(){ img.classList.add('loaded'); };
-        // Add load handler and handle cached case
-        img.addEventListener('load', markLoaded, { once: true });
-        if (img.complete) { markLoaded(); }
-      }
-
-      // Append near end of body
-      (document.body || document.documentElement).appendChild(link);
-
-      // Prevent overlapping critical UI (e.g., back-to-top on right side)
-      // Button is bottom-left; ensure it doesn't block footer actions by raising z-index and keeping distance.
-    } catch (e) {
-      console.error('Failed to initialize WhatsApp button', e);
-    }
-  }
-
-  // Expose for reuse if needed elsewhere
-  window.initWhatsAppFloat = initWhatsAppFloat;
-})();
-
+// Unified floating-action stack (vmg-help.js) exclusively owns #whatsapp-float.
+// Do not create a standalone legacy WhatsApp link on DOMContentLoaded.
 
 // Lightweight country code sync for contact form custom phone input
 document.addEventListener('DOMContentLoaded', function() {
@@ -2171,40 +2214,53 @@ document.addEventListener('DOMContentLoaded', function() {
   } catch(_){ }
 });
 
-// Opening popup form (auto after load, once per user)
+// Opening popup form (Home + Market; document-lifecycle state)
 (function(){
-  var STORAGE_KEY = 'openingPopupCompleted';
   var SHOW_DELAY_MS = 2000;
+  var REOPEN_DELAY_MS = 45000;
+  var submittedThisPageLoad = false;
+  var isPopupOpen = false;
+  var popupReopenTimer = null;
+  var initialPopupTimer = null;
 
-  function isHomePage() {
+  function normalizedPopupPath() {
     try {
       var path = (window.location && window.location.pathname) ? window.location.pathname : '/';
-      if (path === '/' || path === '') return true;
-      // Handle common index paths both on server and local file URLs
-      if (path === '/index.html' || path === 'index.html') return true;
-      if (path.slice(-11) === '/index.html') return true;
+      if (!path) return '/';
+      return path.replace(/\/{2,}/g, '/');
     } catch(e) {}
-    return false;
+    return '/';
   }
 
-  function hasCompleted() {
-    // Single source of truth: localStorage only
-    try {
-      return localStorage.getItem(STORAGE_KEY) === '1';
-    } catch(e) {}
-    return false;
+  function isPopupEligiblePage() {
+    var path = normalizedPopupPath();
+    return path === '/' ||
+      path === '/index.html' ||
+      path === '/market/' ||
+      path === '/market/' ||
+      path === '/market/';
   }
 
   function shouldShowPopup() {
-    // Only show on home page and if user has not already completed the popup
-    if (!isHomePage()) return false;
-    if (hasCompleted()) return false;
-    return true;
+    return isPopupEligiblePage() && !submittedThisPageLoad && !isPopupOpen;
   }
 
-  function markCompleted() {
-    // Persist completion once; localStorage is enough for this static site
-    try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e) {}
+  function clearPopupReopenTimer() {
+    if (popupReopenTimer === null) return;
+    window.clearTimeout(popupReopenTimer);
+    popupReopenTimer = null;
+  }
+
+  function schedulePopupReopen() {
+    clearPopupReopenTimer();
+    if (!isPopupEligiblePage() || submittedThisPageLoad) return;
+
+    popupReopenTimer = window.setTimeout(function(){
+      popupReopenTimer = null;
+      if (!submittedThisPageLoad && !isPopupOpen) {
+        createPopup();
+      }
+    }, REOPEN_DELAY_MS);
   }
 
   function buildCountryOptions() {
@@ -2413,7 +2469,16 @@ document.addEventListener('DOMContentLoaded', function() {
 <option value="zimbabwe">Zimbabwe</option>`;
   }
 
+  function navigationBusy(){
+    var nav=document.getElementById('site-nav');
+    return !!(document.body && (document.body.classList.contains('vmg-desk-open') || document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-reveal-hold') || document.body.classList.contains('vmg-c2-sheet-open') || (nav && nav.classList.contains('open')) || document.querySelector('.vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')));
+  }
   function createPopup() {
+    if(navigationBusy()){
+      if(initialPopupTimer!==null)window.clearTimeout(initialPopupTimer);
+      initialPopupTimer=window.setTimeout(function(){initialPopupTimer=null;createPopup();},5000);
+      return;
+    }
     if (!shouldShowPopup()) return;
 
     var overlay = document.createElement('div');
@@ -2462,6 +2527,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     overlay.appendChild(card);
     document.body.appendChild(overlay);
+    clearPopupReopenTimer();
+    isPopupOpen = true;
 
     // Lock body scroll while popup is open
     var __prevBodyOverflow = document.body.style.overflow;
@@ -2595,7 +2662,8 @@ document.addEventListener('DOMContentLoaded', function() {
         link.id = '__iti_css__';
         link.rel = 'stylesheet'; 
         link.href = href; 
-        document.head.appendChild(link);
+        var premium=document.querySelector('link[href*="vmg-premium-system.css"]');
+        if (premium) document.head.insertBefore(link,premium); else document.head.appendChild(link);
       }
       
       function loadScript(src, cb){
@@ -2794,10 +2862,11 @@ document.addEventListener('DOMContentLoaded', function() {
     })();
 
     function removePopup() {
-      if (!card) return;
+      if (!isPopupOpen) return;
+      isPopupOpen = false;
       card.classList.add('fade-out');
       setTimeout(function(){
-        overlay.remove();
+        if (overlay.isConnected) overlay.remove();
         // Restore body scroll
         document.body.style.overflow = __prevBodyOverflow || '';
       }, 240);
@@ -2857,8 +2926,9 @@ document.addEventListener('DOMContentLoaded', function() {
     updateSubmitState();
 
     function onClose() {
-      // Just close the popup; completion is only recorded on successful submit
+      if (!isPopupOpen) return;
       removePopup();
+      schedulePopupReopen();
     }
 
     // Prevent overlay clicks from dismissing the popup or interacting with the page
@@ -2880,16 +2950,17 @@ document.addEventListener('DOMContentLoaded', function() {
       var values = { country: country, phone: phone, email: email };
       if (!validate(values)) return;
 
+      submittedThisPageLoad = true;
+      clearPopupReopenTimer();
       submitBtn.disabled = true;
 
       // Prepare data and send to Google Apps Script used on the site
       var scriptUrl = (window.AppConfig && window.AppConfig.googleScriptUrl) || '';
       if (!scriptUrl) {
-        // fallback: mark completed so we don't annoy users
+        // Preserve the existing client-side thank-you behavior if no endpoint is configured.
         successEl.style.display = 'block';
         successEl.textContent = "Thank you! Your details have been submitted.";
-        markCompleted();
-        setTimeout(onClose, 1600);
+        setTimeout(removePopup, 1600);
         return;
       }
 
@@ -2997,16 +3068,25 @@ document.addEventListener('DOMContentLoaded', function() {
         // User feedback
         successEl.style.display = 'block';
         successEl.textContent = "Thank you! Your details have been submitted.";
-        markCompleted();
-        setTimeout(onClose, 1400);
+        setTimeout(removePopup, 1400);
       } finally {
         setTimeout(function(){ submitBtn.disabled = false; }, 1600);
       }
     });
   }
 
-  window.initOpeningPopup = function initOpeningPopup(){
-    if (!shouldShowPopup()) return;
-    setTimeout(createPopup, SHOW_DELAY_MS);
+  window.initLegacyOpeningPopup = function initLegacyOpeningPopup(){
+    if (!isPopupEligiblePage() || submittedThisPageLoad) return;
+
+    if (initialPopupTimer !== null) {
+      window.clearTimeout(initialPopupTimer);
+    }
+
+    initialPopupTimer = window.setTimeout(function(){
+      initialPopupTimer = null;
+      if (!submittedThisPageLoad) {
+        createPopup();
+      }
+    }, SHOW_DELAY_MS);
   };
 })();

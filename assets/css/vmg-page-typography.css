@@ -1,0 +1,15 @@
+/* Shared VMG content-page hierarchy. Manrope max weight: 800. */
+html body:not(.home-view) main.vmg-type-system h1,
+html body:not(.home-view) main.vmg-type-system :is(.page-hero,.seo-hero,.legal-hero,.faq-hero,.res-hero) h1 {
+ font-weight:800!important;font-size:clamp(36px,4.3vw,56px)!important;line-height:1.08!important;letter-spacing:-.036em!important;
+}
+html body:not(.home-view) main.vmg-type-system h2:not(.vmg-footer-section-title){font-weight:700!important;}
+html body:not(.home-view) main.vmg-type-system h3{font-weight:600!important;}
+html body:not(.home-view) main.vmg-type-system :is(#vmg-get-in-touch,#vmg-send-message,#market-overview-heading,#market-chart-heading,.who-we-are h2,.core-values-section h2,#mission-block h2,.brochure-download h2,#our-impact h2,.res-heading,.seo-section-head h2,.find-us h2){font-size:clamp(28px,2.7vw,36px)!important;line-height:1.18!important;letter-spacing:-.025em!important;}
+html body:not(.home-view) main.vmg-type-system :is(.page-hero,.legal-hero,.faq-hero) h1{text-wrap:balance;}
+@media(max-width:767px){
+ html body:not(.home-view) main.vmg-type-system h1,
+ html body:not(.home-view) main.vmg-type-system :is(.page-hero,.seo-hero,.legal-hero,.faq-hero,.res-hero) h1{font-size:clamp(28px,7.5vw,30px)!important;line-height:1.1!important;letter-spacing:-.03em!important;overflow-wrap:break-word;}
+ html body:not(.home-view) main.vmg-type-system .market-page-hero h1{font-size:clamp(22px,6.2vw,28px)!important;}
+ html body:not(.home-view) main.vmg-type-system :is(#vmg-get-in-touch,#vmg-send-message,#market-overview-heading,#market-chart-heading,.who-we-are h2,.core-values-section h2,#mission-block h2,.brochure-download h2,#our-impact h2,.res-heading,.seo-section-head h2,.find-us h2){font-size:clamp(23px,6vw,25px)!important;line-height:1.2!important;}
+}
