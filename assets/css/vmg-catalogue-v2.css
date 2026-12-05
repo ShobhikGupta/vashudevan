@@ -463,3 +463,34 @@ body.vmg-c2-explorer .site-header.vmg-search-docked .vmg-global-search-dock{padd
   .vmg-c2-mega a.vmg-c2-sheet-group-title{font-size:12px!important;padding-inline:7px!important}
  }
 }
+
+/* Shared search focus: one quiet boundary, never nested focus rings.
+   Scope to search controls; retain normal accessibility styles for other inputs. */
+html body .vmg-c2-search-field:is(:focus-within,:focus-visible),
+html body .vmg-mobile-search-field:is(:focus-within,:focus-visible),
+html body .product-search .search-container:focus-within{
+ border-color:#a77b55!important;box-shadow:none!important;outline:0!important;
+}
+html body .vmg-c2-search-field input:is(:focus,:focus-visible),
+html body .vmg-mobile-search-field input:is(:focus,:focus-visible),
+html body .vmg-mobile-search-input:is(:focus,:focus-visible),
+html body .product-search .search-container .search-input:is(:focus,:focus-visible){
+ outline:none!important;outline-offset:0!important;box-shadow:none!important;
+}
+html body .vmg-c2-search-field input:is(:focus,:focus-visible),
+html body .vmg-mobile-search-field input:is(:focus,:focus-visible){
+ border-color:transparent!important;
+}
+html body input.search-input:is(:focus,:focus-visible),
+html body input[type="search"]:not(.vmg-mobile-search-input):is(:focus,:focus-visible){
+ outline:none!important;outline-offset:0!important;box-shadow:none!important;border-color:#a77b55!important;
+}
+html body .vmg-c2-search-field input[type="search"]:is(:focus,:focus-visible){border:0!important}
+html body button.vmg-global-search-trigger:focus-visible{
+ outline:1px solid #a77b55!important;outline-offset:0!important;box-shadow:none!important;
+}
+html body button.vmg-global-search-trigger:focus:not(:focus-visible){outline:none!important}
+@media(max-width:991px){
+ .vmg-c2-sheet-group-title .vmg-c2-sheet-group-label{display:block;flex:1;min-width:0;overflow-wrap:break-word}
+ .vmg-c2-sheet-group-title .vmg-c2-match{display:inline;font:inherit;padding:0;letter-spacing:inherit}
+}

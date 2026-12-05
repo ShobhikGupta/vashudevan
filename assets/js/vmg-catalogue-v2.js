@@ -312,7 +312,7 @@ function initNav(all){
   // Keep all materials in catalogue order, grouped under a full-width category link.
   groups.forEach(({p,items})=>{
    count+=items.length;
-   const group=el('section','vmg-c2-sheet-group');const heading=link(title(p),p.url,'vmg-c2-sheet-group-title');markName(heading,title(p));heading.append(c2Icon('right'));group.append(heading);
+   const group=el('section','vmg-c2-sheet-group');const heading=link('',p.url,'vmg-c2-sheet-group-title');const headingLabel=el('span','vmg-c2-sheet-group-label',title(p));markName(headingLabel,title(p));heading.append(headingLabel,c2Icon('right'));group.append(heading);
    const rows=el('ul','vmg-c2-sheet-grade-list');items.forEach(s=>{const li=el('li'),a=link(s.name,catalogueURL(p,s));markName(a,s.name);li.append(a);rows.append(li);});group.append(rows);
    grid.append(group);
   });main.append(grid);
