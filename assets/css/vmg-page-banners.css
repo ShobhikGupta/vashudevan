@@ -2,7 +2,7 @@
 body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{
  box-sizing:border-box;min-height:200px!important;height:auto!important;padding:16px 12px!important;display:flex!important;align-items:center;justify-content:center;text-align:center;
  background-color:#edf0f3!important;
- background-image:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.91) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.91) 70%,rgba(255,255,255,.10)),var(--vmg-banner-image)!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,var(--vmg-banner-left-opacity,.10)),rgba(255,255,255,.91) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.91) 70%,rgba(255,255,255,.10)),var(--vmg-banner-image)!important;
  background-size:100% 100%,cover!important;background-position:center,var(--vmg-banner-position,center 55%)!important;background-repeat:no-repeat!important;border-bottom:1px solid #e6e9ed;
 }
 body .page-hero.vmg-image-banner>.container{width:100%;max-width:1150px;margin:auto!important;text-align:center;padding:0 8px;box-sizing:border-box;}
@@ -17,7 +17,7 @@ body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-h
 @media(max-width:767px){
  body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{
  min-height:140px!important;padding:10px 6px!important;
- background-image:linear-gradient(90deg,rgba(255,255,255,.49),rgba(255,255,255,.87) 24%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.87) 76%,rgba(255,255,255,.49)),var(--vmg-banner-image)!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,var(--vmg-banner-mobile-left-opacity,.49)),rgba(255,255,255,.87) 24%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.87) 76%,rgba(255,255,255,.49)),var(--vmg-banner-image)!important;
  background-position:center,var(--vmg-mobile-banner-position,center center)!important;
  }
  body .page .page-hero.vmg-image-banner h1,body.vmg-c2-explorer .page-hero.vmg-image-banner h1{font-size:clamp(22px,6.5vw,30px)!important;margin:0 auto 5px!important;line-height:1.08!important;}
@@ -28,3 +28,9 @@ body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-h
  .vmg-image-banner .search-results-info{font-size:12px!important;}
  .vmg-market-notice-wrap{padding:14px 12px;}
 }
+
+/* Page-specific white lift on the dark left edge. Products retains the original overlay. */
+.vmg-image-banner.vmg-banner-contact{--vmg-banner-left-opacity:.55;--vmg-banner-mobile-left-opacity:.745;}
+.vmg-image-banner.vmg-banner-company{--vmg-banner-left-opacity:.46;--vmg-banner-mobile-left-opacity:.694;}
+.vmg-image-banner.vmg-banner-market{--vmg-banner-left-opacity:.55;--vmg-banner-mobile-left-opacity:.745;}
+.vmg-image-banner.vmg-banner-impact{--vmg-banner-left-opacity:.37;--vmg-banner-mobile-left-opacity:.643;}
