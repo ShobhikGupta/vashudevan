@@ -1,0 +1,17 @@
+/* Shared landing-page banners, scoped to approved pages. */
+body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{box-sizing:border-box;min-height:200px!important;height:auto!important;padding:20px 16px!important;display:flex!important;align-items:center;justify-content:center;text-align:center;background-color:#f6f7f8!important;background-image:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.88) 32%,rgba(255,255,255,.88) 68%,rgba(255,255,255,.28)),var(--vmg-banner-image)!important;background-size:100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;border-bottom:1px solid #e6e9ed;}
+body .page-hero.vmg-image-banner>.container{width:100%;max-width:1150px;margin:auto;text-align:center;padding:0 8px;box-sizing:border-box;}
+body .page .page-hero.vmg-image-banner h1,body.vmg-c2-explorer .page-hero.vmg-image-banner h1{font-size:clamp(32px,3.5vw,52px)!important;line-height:1.12!important;margin:0 0 10px!important;color:#0a1728!important;text-align:center;text-transform:uppercase;}
+body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-hero.vmg-image-banner>.container>p{font-size:16px!important;line-height:1.45!important;color:#142437!important;margin:0 auto!important;max-width:900px;text-align:center;}
+.vmg-image-banner .container::after{content:"";display:block;width:52px;height:2px;background:#b87943;margin:13px auto 0;}
+.vmg-image-banner .product-search{margin:7px auto 0!important;}
+.vmg-image-banner .search-results-info{margin:0 auto!important;}
+.vmg-market-notice-wrap{padding:20px 16px 0;}
+.vmg-market-notice-wrap .market-notice{margin:0 auto!important;}
+@media(max-width:767px){
+body .page .page-hero.vmg-image-banner,body.vmg-c2-explorer .page-hero.vmg-image-banner{min-height:140px!important;padding:12px 10px!important;background-image:linear-gradient(90deg,rgba(255,255,255,.77),rgba(255,255,255,.93) 30%,rgba(255,255,255,.93) 70%,rgba(255,255,255,.77)),var(--vmg-banner-image)!important;}
+body .page .page-hero.vmg-image-banner h1,body.vmg-c2-explorer .page-hero.vmg-image-banner h1{font-size:clamp(24px,7vw,30px)!important;margin:0 0 6px!important;}
+body .page .page-hero.vmg-image-banner>.container>p,body.vmg-c2-explorer .page-hero.vmg-image-banner>.container>p{font-size:13px!important;line-height:1.4!important;}
+.vmg-image-banner .container::after{margin-top:8px;width:36px;}
+.vmg-image-banner .product-search{margin-top:5px!important;}
+}

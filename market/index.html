@@ -57,6 +57,7 @@
     <!-- VMG SEO SCHEMA END -->
     <link rel="stylesheet" href="/assets/css/vmg-premium-system.css">
   <link rel="stylesheet" href="/assets/css/vmg-mobile-search.css?v=20261104-v1">
+<link rel="stylesheet" href="/assets/css/vmg-page-banners.css?v=20261205">
 </head>
   <body>
     <header class="site-header vmg-econship-header" data-vmg-static-header="true">
@@ -109,12 +110,13 @@
 </header>
 
     <main class="page market-page">
-      <section class="page-hero market-page-hero">
+      <section class="page-hero market-page-hero vmg-image-banner" style="--vmg-banner-image:url('/assets/img/banners/market-banner.webp')">
         <div class="container market-dashboard">
           <h1>Global Metal Market Prices</h1>
           <p>Indicative / Delayed Market Reference Data</p>
-
-          <aside class="market-notice" aria-label="Market reference notice">
+        </div>
+      </section>
+      <section class="vmg-market-notice-wrap"><div class="container market-dashboard"><aside class="market-notice" aria-label="Market reference notice">
             <span class="market-notice-icon" aria-hidden="true">i</span>
             <div>
               <h2>Market Reference Notice</h2>
@@ -125,9 +127,7 @@
                 <span>Final Physical Rates May Vary</span>
               </div>
             </div>
-          </aside>
-        </div>
-      </section>
+          </aside></div></section>
 
       <section class="section market-dashboard-section" aria-labelledby="market-overview-heading">
         <div class="container market-dashboard">
