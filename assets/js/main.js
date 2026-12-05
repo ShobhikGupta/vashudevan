@@ -1018,7 +1018,7 @@
       const img=document.createElement('img');img.src=product.icon||'';img.alt='';img.loading='lazy';img.decoding='async';
       const copy=document.createElement('span');copy.className='vmg-matching-category-copy';
       const eyebrow=document.createElement('small');eyebrow.textContent='Matching Category';
-      const title=document.createElement('strong');title.textContent=product.slug==='aluminum'?'Aluminium':product.name;
+      const title=document.createElement('strong');window.VMGSearchCore.highlight(title,product.slug==='aluminum'?'Aluminium':product.name,input.value.trim());
       const quantity=document.createElement('span');quantity.textContent='View all '+(product.subproducts||[]).length+' materials';
       const arrow=document.createElement('span');arrow.className='vmg-category-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
       copy.append(eyebrow,title,quantity);link.append(img,copy,arrow);return link;
@@ -1032,7 +1032,7 @@
       // favourite buttons or non-functional 'selected' toggle are rendered.
       const link = document.createElement('a');
       link.className = 'subproduct-deep-link';
-      link.href = materialPageUrl(parentProduct.slug) + '#' + encodeURIComponent(subproduct.slug);
+      link.href = window.VMGSearchCore.materialURL(parentProduct,subproduct);
       link.setAttribute('aria-label', 'View ' + subproduct.name + ' in ' + parentProduct.name);
 
       const categoryName = parentProduct.slug === 'aluminum' ? 'Aluminium' : parentProduct.name;
@@ -1053,7 +1053,7 @@
       details.className = 'vmg-atlas-result-copy';
       const name = document.createElement('span');
       name.className = 'vmg-atlas-result-name';
-      name.textContent = subproduct.name;
+      window.VMGSearchCore.highlight(name,subproduct.name,searchTerm);
       const action = document.createElement('span');
       action.className = 'vmg-atlas-result-action';
       // The complete card is already a link with an accessible material name.
@@ -1105,14 +1105,14 @@
       showError(false);
       const categories=rankItems(data,term,p=>p.name,p=>p.slug);
       const entries=[];data.forEach(p=>(p.subproducts||[]).forEach(sub=>entries.push({p,sub})));
-      const materials=entries.map((item,i)=>{const direct=score(item.sub.name,item.sub.slug,term);const parent=score(item.p.name,item.p.slug,term);const combined=score(item.p.name+' '+item.sub.name,item.sub.slug,term);return {item,i,rank:Math.min(direct,combined+.5,parent+3)};}).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
+      const materials=entries.map((item,i)=>({item,i,rank:window.VMGSearchCore.materialRank(item.p,item.sub,raw)})).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank||a.i-b.i).map(x=>x.item);
       const total=categories.length+materials.length;
       if(resultsSummary)resultsSummary.textContent=materials.length+' material'+(materials.length===1?'':'s')+' · '+categories.length+' categor'+(categories.length===1?'y':'ies');
       if(productsTabCount)productsTabCount.textContent='('+materials.length+')';
       if(categoriesTabCount)categoriesTabCount.textContent='('+categories.length+')';
       if(resultsControls)resultsControls.hidden=total===0;
       if(emptyState)emptyState.hidden=total!==0;
-      if(emptyHeading&&total===0)emptyHeading.textContent='No results found for “'+raw+'”';
+      if(emptyState&&total===0){const core=window.VMGSearchCore;const reset=value=>{input.value=value;visibleLimit=PAGE_SIZE;activeTab='products';input.dispatchEvent(new Event('input',{bubbles:true}));const url=new URL(location.href);if(value)url.searchParams.set('q',value);else url.searchParams.delete('q');history.replaceState(history.state,'',url);if(!value)document.dispatchEvent(new Event('vmg:directory-query-reset'));};emptyState.replaceChildren(core.recovery({browse:()=>location.assign('/products/?view=catalogue'),clear:()=>reset(''),ask:()=>core.ask(raw),suggestion:core.suggest(data,raw),onSuggestion:reset}));}
       if(emptyCategories)emptyCategories.hidden=categories.length!==0;
       categories.forEach(p=>categoryList?.appendChild(makeCategoryRow(p)));
       materials.slice(0,visibleLimit).forEach(({p,sub})=>grid.appendChild(createDeepLinkSubproductCard(p,sub,raw)));

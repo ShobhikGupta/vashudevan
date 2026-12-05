@@ -532,3 +532,26 @@ html body .vmg-track-form .vmg-track-button:focus-visible{
   body>.vmg-c2-mega .vmg-c2-mega-rail button.vmg-c2-mega-tab{gap:2px;padding-inline:4px!important}
  }
 }
+
+/* VMG shared product-search UI, identical motion, marks and recovery actions. */
+.vmg-unified-match{display:inline!important;background:#f1e3d4!important;color:inherit!important;border:0!important;border-radius:2px;padding:0!important;font:inherit!important;letter-spacing:inherit!important;box-shadow:none!important}
+.vmg-search-prefix{flex:none;white-space:pre}
+.vmg-search-name-window{min-width:0;display:block;overflow:hidden}
+.vmg-search-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:transform 240ms ease,opacity 240ms ease}
+.vmg-search-name.vmg-example-leave{transform:translateY(-110%);opacity:0}
+.vmg-search-name.vmg-example-enter{transform:translateY(110%);opacity:0;transition:none}
+.vmg-c2-prompt-wrap{position:relative;display:flex;flex:1;min-width:0;height:100%;align-items:center}
+.vmg-c2-prompt-wrap input{width:100%!important;position:relative;z-index:1}
+.vmg-c2-prompt-wrap .vmg-search-input-prompt{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;color:#647386;font:500 12px/1.4 Manrope,Arial,sans-serif}
+.vmg-c2-prompt-wrap .vmg-search-input-prompt[hidden],.vmg-search-prefix[hidden]{display:none!important}
+.vmg-search-recovery{box-sizing:border-box;text-align:center;max-width:380px;margin:8px auto 14px;padding:16px 12px;color:#0a1728;font:500 13px/1.5 Manrope,Arial,sans-serif}
+.vmg-search-recovery>svg{width:28px;height:28px;color:#718094;margin:0 auto 8px;display:block}
+.vmg-search-recovery>strong{display:block;font-weight:800;font-size:15px;line-height:1.35}
+.vmg-search-recovery>p{margin:6px 0 14px;color:#647386;font-size:12px}
+.vmg-search-recovery .vmg-recovery-actions{display:grid;gap:7px;margin:12px 0}
+html body .vmg-search-recovery button{display:block;width:100%;min-height:40px;box-sizing:border-box;border:1px solid #dfe4e9;border-radius:6px;padding:8px 10px;font:700 12px/1.4 Manrope,Arial,sans-serif;cursor:pointer;white-space:normal;background:#fff;color:#784b28}
+html body .vmg-search-recovery .vmg-recovery-primary{background:#0a1728;border-color:#0a1728;color:#fff}
+html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-recovery .vmg-recovery-bot{border:0;background:transparent;color:#955c2e}
+.vmg-search-recovery .vmg-recovery-help{padding-top:10px;border-top:1px solid #e7ebef;margin:10px 0 0}
+@media(max-width:991px){.vmg-c2-mega .vmg-search-recovery{padding:12px 2px}.vmg-c2-mega .vmg-search-recovery>strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.vmg-search-name{transition:none!important;transform:none!important;opacity:1!important}}

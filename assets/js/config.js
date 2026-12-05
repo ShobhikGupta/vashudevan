@@ -1,3 +1,66 @@
+/* VMG shared search core: synchronous, available before all search consumers. */
+window.VMGSearchCore=(function coreFactory(){
+ const normalize=v=>String(v??'').toLowerCase().replace(/aluminium/g,'aluminum').replace(/non[\s-]?ferrous/g,'nonferrous').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ function rank(value,term){
+  const s=normalize(value),q=normalize(term);if(!s||!q)return Infinity;
+  if(s===q)return 0;if(s.startsWith(q))return 1;if(s.includes(q))return 2;
+  const words=s.split(' '),terms=q.split(' ');
+  return terms.length>1&&terms.every(t=>words.some(w=>w.startsWith(t)))?3:Infinity;
+ }
+ const categoryRank=(p,q)=>Math.min(rank(p.name,q),rank(p.slug,q));
+ function materialRank(p,s,q){
+  const direct=Math.min(rank(s.name,q),rank(s.slug,q));
+  const combined=rank([p.name,p.slug,s.name,s.slug,s.specification].filter(Boolean).join(' '),q);
+  return Math.min(direct,combined+.5,categoryRank(p,q)+3);
+ }
+ const materialURL=(p,s)=>'/products/?division='+encodeURIComponent(p.division)+'&view=catalogue#'+encodeURIComponent('material-'+p.slug+'-'+s.slug);
+ let cache=null,pending=null;
+ function loadProducts(){if(cache)return Promise.resolve(cache);if(pending)return pending;pending=fetch('/assets/data/products.json?v=20261204-catalogue2',{credentials:'same-origin',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(d=>{if(!Array.isArray(d.products)||!d.products.length)throw Error('Invalid catalogue');return cache=d.products;}).catch(e=>{pending=null;throw e});return pending;}
+ const metals=['6063 Extrusions (TOTO)','6061 Truck Wheels (TROMA)','Used Beverage Cans (TALDON) (UBC)','Aluminum Extrusions (TATA)','#1 Copper (BERRY/CANDY)','Bare Bright Wire (BARLEY)','HMS 1 & 2','304 Solids (SABOT)','Yellow Brass (HONEY)','ZORBA'];
+ const minerals=['Foundry Grade Silica Sand','Glass Grade Silica Sand','China Clay (Kaolin)','M-Sand','Quartz Sand','Washed Silica Sand'];
+ const examples={metals,minerals,all:[metals[0],metals[1],minerals[0],metals[4],minerals[1],metals[2],metals[3],minerals[2],...metals.slice(5),...minerals.slice(3)]};
+ function highlight(node,value,term){
+  const v=String(value??''),raw=String(term??'').trim(),q=normalize(raw);node.replaceChildren();if(!q){node.textContent=v;return;}
+  const ranges=[],low=v.toLowerCase(),literal=raw.toLowerCase();let at=0,i;
+  while((i=low.indexOf(literal,at))>=0){ranges.push([i,i+literal.length]);at=i+literal.length;}
+  if(!ranges.length){const tokens=q.split(' ');for(const match of v.matchAll(/[a-z0-9]+/gi)){const w=normalize(match[0]);if(tokens.some(t=>w===t||w.startsWith(t)))ranges.push([match.index,match.index+match[0].length]);}}
+  let pos=0;for(const [a,b] of ranges){node.append(document.createTextNode(v.slice(pos,a)));const mark=document.createElement('mark');mark.className='vmg-unified-match';mark.textContent=v.slice(a,b);node.append(mark);pos=b;}node.append(document.createTextNode(v.slice(pos)));
+ }
+ function oneEdit(a,b){
+  if(a===b||Math.abs(a.length-b.length)>1)return false;
+  if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);return diff.length===1||(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]]);}
+  if(a.length>b.length)[a,b]=[b,a];let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i)===b.slice(i+1);
+ }
+ function suggest(products,term,division='all'){
+  const query=normalize(term),parts=query.split(' ');if(!query||query.length>100)return null;
+  const scope=products.filter(p=>division==='all'||p.division===division),words=new Set();
+  for(const p of scope)for(const s of p.subproducts)for(const w of normalize(p.name+' '+s.name).split(' '))if(/^[a-z]{4,}$/.test(w))words.add(w);
+  const candidates=new Set();
+  for(let i=0;i<parts.length;i++){const t=parts[i];if(!/^[a-z]{4,}$/.test(t))continue;for(const w of words){if(!oneEdit(t,w))continue;const copy=parts.slice();copy[i]=w;const c=copy.join(' ');if(scope.some(p=>p.subproducts.some(s=>Number.isFinite(materialRank(p,s,c)))))candidates.add(c);if(candidates.size>1)return null;}}
+  return candidates.size===1?[...candidates][0]:null;
+ }
+ function make(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+ function prompt(root,state){
+  const prefix=make('span','vmg-search-prefix','Search for '),win=make('span','vmg-search-name-window'),name=make('span','vmg-search-name');win.append(name);root.replaceChildren(prefix,win);
+  let index=0,key='',serial=0,previous='';
+  function sync(){const s=state(),list=examples[s.division]||examples.all;const nextKey=s.division||'all';if(nextKey!==key){key=nextKey;index=0;}const hide=!!s.hide;root.hidden=hide;prefix.hidden=!!s.query;const value=s.query||'“'+list[index%list.length]+'”';if(value!==previous||hide){serial++;name.classList.remove('vmg-example-leave','vmg-example-enter');name.textContent=value;previous=value;}return s;}
+  function tick(){const s=sync();if(s.hide||s.paused||s.query||document.hidden||!root.getClientRects().length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const stamp=++serial;name.classList.add('vmg-example-leave');setTimeout(()=>{const now=state();if(stamp!==serial||now.hide||now.paused||now.query||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){name.classList.remove('vmg-example-leave');return;}const list=examples[now.division]||examples.all;index=(index+1)%list.length;previous='“'+list[index]+'”';name.textContent=previous;name.classList.remove('vmg-example-leave');name.classList.add('vmg-example-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>name.classList.remove('vmg-example-enter')));},240);}
+  sync();setInterval(tick,3000);return{sync};
+ }
+ function ask(query){
+  try{sessionStorage.setItem('vmg-search-enquiry',query);}catch(_){}
+  const bot=document.querySelector('.vmg-help-trigger');if(bot){bot.click();const menu=document.querySelector('.vmg-help-menu');if(menu){menu.querySelectorAll('.vmg-search-bot-context').forEach(n=>n.remove());menu.prepend(make('p','vmg-search-bot-context','Material enquiry: '+query));}}else location.href='/contact-us/?type=general&material='+encodeURIComponent(query)+'#contact-form';
+ }
+ function recovery({browse,clear,ask:askAction,suggestion,onSuggestion}){
+  const box=make('div','vmg-search-recovery');const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.6');icon.setAttribute('aria-hidden','true');const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d','M16.5 16.5 21 21M8 8l5 5m0-5-5 5');const circle=document.createElementNS(icon.namespaceURI,'circle');circle.setAttribute('cx','10.5');circle.setAttribute('cy','10.5');circle.setAttribute('r','7');icon.append(circle,path);
+  box.append(icon,make('strong',null,'No matching materials found'),make('p',null,'Try another material name, grade or scrap code.'));
+  function action(label,cls,fn){const b=make('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
+  if(suggestion&&onSuggestion)box.append(action('Did you mean “'+suggestion+'”?','vmg-recovery-suggestion',()=>onSuggestion(suggestion)));
+  const actions=make('div','vmg-recovery-actions');actions.append(action('View all products →','vmg-recovery-primary',browse),action('Clear search','vmg-recovery-secondary',clear));box.append(actions,make('p','vmg-recovery-help','Can’t find the material you need?'),action('Ask VMG Bot →','vmg-recovery-bot',askAction));return box;
+ }
+ return{normalize,rank,categoryRank,materialRank,materialURL,loadProducts,examples,highlight,suggest,prompt,recovery,ask};
+})();
+
 // VMG static-site client configuration. Header/footer markup is hardcoded in HTML.
 (function () {
   window.AppConfig = window.AppConfig || {};
@@ -62,8 +125,8 @@
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261204b','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261204b','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261205-count-recovery', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261205-count-recovery', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261205-search-core', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261205-search-core', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
