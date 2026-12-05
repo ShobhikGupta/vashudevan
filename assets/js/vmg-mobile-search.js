@@ -69,7 +69,7 @@
   }
   function urlFor(p,sub){
     var url=p.url||urls[p.slug]||'/products/';
-    return sub?url+'#'+encodeURIComponent(sub.slug):url;
+    return sub?'/products/?division='+encodeURIComponent(p.division)+'&view=catalogue#'+encodeURIComponent('material-'+p.slug+'-'+sub.slug):url;
   }
   function makeLink(item,kind){
     var a=el('a','vmg-mobile-search-result');
@@ -351,6 +351,7 @@
         .catch(function(e){error=e;if(opened)render();});
     }
     new MutationObserver(function(){if(opened&&document.querySelector('.opening-popup-overlay'))close(false);}).observe(document.body,{childList:true});
+    dialog.addEventListener('click',function(event){var a=event.target.closest('a[href]');if(!a||!opened||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;var u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search){if(pushed){var state=Object.assign({},history.state);delete state.vmgSearchOverlay;history.replaceState(state,'',location.href);}close(true);}});
     button.addEventListener('click',open);
     closeButton.addEventListener('click',function(){close(false);});
     clearButton.addEventListener('click',function(){input.value='';if(directoryInput)syncDirectory('',window.innerWidth>=992);render();input.focus();});
