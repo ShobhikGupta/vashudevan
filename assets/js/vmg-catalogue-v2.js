@@ -293,7 +293,7 @@ function initNav(all){
   x.panel.style.setProperty('--c2-mobile-sheet-top',Math.round(top)+'px');
  }
  function hide(x,restore=false,immediate=false){if(!x)return;if(x.sheet)dismissScrollHint();if(x.sheet&&!desktop())sheetScroll=main.scrollTop;if(desktop()){closeDesktopPanel(x,immediate);if(!immediate)document.body.classList.remove('vmg-c2-desktop-open');}else{x.panel.hidden=true;x.panel.inert=false;}x.a.setAttribute('aria-expanded','false');x.panel.removeAttribute('aria-modal');x.panel.removeAttribute('role');if(current===x)current=null;shade.hidden=true;document.body.classList.remove('vmg-c2-sheet-open');document.documentElement.classList.remove('vmg-c2-sheet-open');if(!desktop()&&x.sheet){const back=returnToMenu;returnToMenu=false;if(restore&&back){setTimeout(()=>{if(!nav.classList.contains('open'))document.querySelector('.nav-toggle')?.click();x.a.focus();},0);}else if(restore)document.querySelector('.nav-toggle')?.focus();}else if(restore)x.a.focus();}
- function place(x){const r=nav.getBoundingClientRect(),a=x.a.getBoundingClientRect();if(desktop()||x.sheet){if(x.panel.parentElement!==document.body)document.body.append(x.panel);const top=Math.max(0,r.bottom)+'px',left=Math.max(12,Math.min(innerWidth-252,a.left+a.width/2-120))+'px';if(x.panel.style.getPropertyValue('--c2-top')!==top)x.panel.style.setProperty('--c2-top',top);if(x.panel.style.getPropertyValue('--c2-left')!==left)x.panel.style.setProperty('--c2-left',left);}else if(x.panel.parentElement!==x.li)x.li.append(x.panel);}
+ function place(x){const r=nav.getBoundingClientRect(),a=x.a.getBoundingClientRect();if(desktop()||x.sheet){if(x.panel.parentElement!==document.body)document.body.append(x.panel);const top=Math.max(0,r.bottom)+'px',w= x.sheet?240:336,left=Math.max(12,Math.min(innerWidth-w-12,a.left+a.width/2-w/2))+'px';if(x.panel.style.getPropertyValue('--c2-top')!==top)x.panel.style.setProperty('--c2-top',top);if(x.panel.style.getPropertyValue('--c2-left')!==left)x.panel.style.setProperty('--c2-left',left);}else if(x.panel.parentElement!==x.li)x.li.append(x.panel);}
  function show(x){clearTimeout(timer);if(current===x)return;if(current&&current!==x)hide(current,false,desktop());if(desktop())openDesktopPanel(x);place(x);x.panel.hidden=false;x.a.setAttribute('aria-expanded','true');current=x;if(x.sheet){menuPrompt.sync();if(desktop())showScrollHint();}if(!desktop()&&x.sheet){const toggle=document.querySelector('.nav-toggle');returnToMenu=nav.classList.contains('open');if(returnToMenu)toggle?.click();shade.hidden=false;document.body.classList.add('vmg-c2-sheet-open');document.documentElement.classList.add('vmg-c2-sheet-open');positionMobileSheet(x);x.panel.setAttribute('role','dialog');x.panel.setAttribute('aria-modal','true');backSheet.hidden=!returnToMenu;main.scrollTop=sheetScroll;x.panel.querySelector('.vmg-c2-sheet-close')?.focus({preventScroll:true});}}
  function delay(x){clearTimeout(timer);timer=setTimeout(()=>{if(current===x&&!x.li.matches(':hover')&&!x.panel.matches(':hover')&&!x.panel.contains(document.activeElement))hide(x);},desktop()?200:180);}
  function register(key,panel,sheet=false){const a=nav.querySelector('a[data-vmg-nav-path="'+key+'"]');if(!a)return;const li=a.parentElement;li.classList.add('vmg-c2-nav-parent');a.classList.add('vmg-c2-nav-link');if(!a.querySelector('.vmg-c2-icon'))a.append(c2Icon('chevron'));a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');panel.hidden=true;li.append(panel);const x={a,li,panel,sheet};entries.push(x);
@@ -400,7 +400,26 @@ matchMedia('(min-width:992px)').addEventListener?.('change',()=>{
  });
 panel.addEventListener('click',e=>{if(e.target.closest('a[href]')&&current?.sheet)hide(current);});
  draw('all');register('products',panel,true);
- [['market',[['Market Overview','/market/#market-overview-heading'],['Metal & Currency References','/market/#market-data-panel'],['Interactive Chart','/market/#market-chart-heading']]],['resources',[['Resource Hub','/resources/#resource-hub'],['Knowledge Guides','/resources/#recyclable-metal-guides'],['Documentation Support','/resources/#documentation-support'],['Our Process','/resources/#our-process'],['FAQ','/resources/#faq'],['VMG Brochure','/Vashudevan-MetGlobal-Company-Profile.pdf']]]].forEach(([key,items])=>{const m=el('div','vmg-c2-small-menu');m.id='vmg-c2-'+key+'-menu';m.append(c2Arrow(key==='market'?'Market page':'Resources page','/'+key+'/'));items.forEach(([n,u])=>m.append(c2Arrow(n,u)));register(key,m);});
+ const descriptions={'Who We Are':'Our company, capabilities and global network.','Our Impact':'Responsible sourcing and sustainable resource cycles.','Market Overview':'Explore VMG market references and quotation context.','Metal & Currency References':'Reference prices and exchange rates.','Interactive Chart':'Explore historical market movements.','Resource Hub':'Start with our trade and material resources.','Knowledge Guides':'Learn about recyclable metals and material grades.','Documentation Support':'Guidance on trade and shipment documents.','Our Process':'From enquiry to shipment coordination.','FAQ':'Answers to common trade enquiries.','Market page':'Open the full Market page.','Resources page':'Open the full Resources page.','VMG Brochure':'Download our company profile.'};
+ const recommendedNames=new Set(['Market Overview','Resource Hub']);
+ function navCopy(name,mobile=false){
+  const copy=el('span',mobile?'vmg-drill-link-copy':'vmg-c2-nav-copy');
+  const titleRow=el('span','vmg-c2-nav-title-row');
+  titleRow.append(el('strong',null,name));
+  if(recommendedNames.has(name))titleRow.append(el('small','vmg-c2-nav-recommended','Recommended'));
+  copy.append(titleRow);
+  if(descriptions[name])copy.append(el('small','vmg-c2-nav-description',descriptions[name]));
+  return copy;
+ }
+ function decorateNavLink(a,name){
+  a.dataset.vmgMenuName=name;
+  a.classList.add('vmg-c2-descriptive-link');
+  a.replaceChildren(navCopy(name),c2Icon('right'));
+  return a;
+ }
+ const aboutMenu=about?.parentElement.querySelector(':scope > .submenu');
+ if(aboutMenu){aboutMenu.classList.add('vmg-c2-descriptive-submenu');aboutMenu.querySelectorAll('a[href]').forEach(a=>decorateNavLink(a,a.textContent.trim()));}
+ [['market',[['Market Overview','/market/#market-overview-heading'],['Metal & Currency References','/market/#market-data-panel'],['Interactive Chart','/market/#market-chart-heading']]],['resources',[['Resource Hub','/resources/#resource-hub'],['Knowledge Guides','/resources/#recyclable-metal-guides'],['Documentation Support','/resources/#documentation-support'],['Our Process','/resources/#our-process'],['FAQ','/resources/#faq'],['VMG Brochure','/Vashudevan-MetGlobal-Company-Profile.pdf']]]].forEach(([key,items])=>{const m=el('div','vmg-c2-small-menu');m.id='vmg-c2-'+key+'-menu';const pageName=key==='market'?'Market page':'Resources page';m.append(decorateNavLink(link('', '/'+key+'/'),pageName));items.forEach(([n,u])=>m.append(decorateNavLink(link('',u),n)));register(key,m);});
 const list=nav.querySelector(':scope > ul'),drill=el('div','vmg-mobile-drill');
  const productLink=nav.querySelector('[data-vmg-nav-path="products"]');if(productLink){const count=el('small','vmg-nav-material-count',all.reduce((n,p)=>n+p.subproducts.length,0)+' materials');productLink.insertBefore(count,productLink.querySelector('svg'));}
  function addDesk(){const item=nav.querySelector('.vmg-mobile-feedback-item');if(!item||item.querySelector('.vmg-mobile-desk'))return;const desk=link('','/contact-us/#contact-form','vmg-mobile-desk');desk.append(c2Icon('desk'),el('span',null,'VMG Desk'));item.append(desk);}
@@ -422,10 +441,9 @@ const list=nav.querySelector(':scope > ul'),drill=el('div','vmg-mobile-drill');
   const back=button('Main Menu','vmg-drill-back');const arrow=c2Icon('navright');arrow.classList.add('vmg-drill-back-icon');back.prepend(arrow);back.onclick=()=>reset(true);
   drill.append(back,el('h2','vmg-drill-title',a.textContent.trim()));
   const rows=el('div','vmg-drill-links');
-  const descriptions={'Who We Are':'Our company, capabilities and global network.','Our Impact':'Responsible sourcing and sustainable resource cycles.','Market Overview':'Explore VMG market references and quotation context.','Metal & Currency References':'Reference prices and exchange rates.','Interactive Chart':'Explore historical market movements.','Resource Hub':'Start with our trade and material resources.','Knowledge Guides':'Learn about recyclable metals and material grades.','Documentation Support':'Guidance on trade and shipment documents.','Our Process':'From enquiry to shipment coordination.','FAQ':'Answers to common trade enquiries.'};
   submenu.querySelectorAll('a[href]').forEach(old=>{
-   const name=old.textContent.trim();if(['Market page','Resources page','VMG Brochure'].includes(name))return;
-   const next=link('',old.getAttribute('href'));const copy=el('span','vmg-drill-link-copy');copy.append(el('strong',null,name));if(descriptions[name])copy.append(el('small',null,descriptions[name]));next.append(copy,c2Icon('navright'));if(old.target)next.target=old.target;if(old.rel)next.rel=old.rel;next.onclick=()=>{if(nav.classList.contains('open'))document.querySelector('.nav-toggle')?.click();};rows.append(next);
+   const name=old.dataset.vmgMenuName||old.textContent.trim();if(['Market page','Resources page','VMG Brochure'].includes(name))return;
+   const next=link('',old.getAttribute('href'));next.append(navCopy(name,true),c2Icon('navright'));if(old.target)next.target=old.target;if(old.rel)next.rel=old.rel;next.onclick=()=>{if(nav.classList.contains('open'))document.querySelector('.nav-toggle')?.click();};rows.append(next);
   });
   drill.append(rows);drill.hidden=false;list.inert=true;nav.classList.add('vmg-drill-active');drill.scrollTop=0;back.focus({preventScroll:true});
  },true);

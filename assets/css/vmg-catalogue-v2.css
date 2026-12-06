@@ -618,3 +618,32 @@ body>.vmg-track-status-rail{
  @keyframes vmgC2ScrollHintIn{from{opacity:0}to{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){animation:none}}
+
+/* Shared navigation descriptions; existing desktop and mobile menu controllers retained. */
+.vmg-c2-nav-title-row{display:flex;align-items:baseline;gap:6px;min-width:0}
+.vmg-c2-nav-title-row>strong{min-width:0}
+@media(min-width:992px){
+ body>.vmg-c2-small-menu,
+ html body .site-header.vmg-econship-header #site-nav .submenu.vmg-c2-descriptive-submenu{width:336px!important;min-width:0!important;box-sizing:border-box;max-width:calc(100vw - 24px)}
+ body>.vmg-c2-small-menu{max-height:calc(100dvh - var(--c2-top,140px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+ body>.vmg-c2-small-menu>a.vmg-c2-descriptive-link,
+ html body .site-header.vmg-econship-header #site-nav .submenu.vmg-c2-descriptive-submenu a.vmg-c2-descriptive-link{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px;box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px!important;text-decoration:none!important;text-align:left;white-space:normal}
+ .vmg-c2-descriptive-link>.vmg-c2-nav-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+ .vmg-c2-nav-copy .vmg-c2-nav-title-row>strong{font-size:13px;font-weight:650;line-height:1.4;color:#0a1728}
+ .vmg-c2-nav-copy .vmg-c2-nav-description{font-size:11px;font-weight:400;line-height:1.5;color:#526174;white-space:normal}
+ .vmg-c2-nav-copy .vmg-c2-nav-recommended{font-size:10px;font-weight:500;line-height:1.2;color:#995c30;white-space:nowrap;flex:none}
+ .vmg-c2-descriptive-link>.vmg-c2-icon{color:#995c30;flex:0 0 15px;margin-left:auto}
+ body>.vmg-c2-small-menu>a.vmg-c2-descriptive-link:focus-visible,
+ html body .site-header.vmg-econship-header #site-nav .submenu.vmg-c2-descriptive-submenu a.vmg-c2-descriptive-link:focus-visible{outline:2px solid #a36939;outline-offset:-2px}
+}
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header #site-nav .vmg-drill-back{width:100%!important;box-sizing:border-box;justify-content:flex-start;min-height:44px!important;text-align:left;border-radius:6px}
+ html body .site-header.vmg-econship-header #site-nav .vmg-drill-back:active{background:rgba(255,255,255,.07)!important}
+ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a:active{background:rgba(255,255,255,.055)!important}
+ html body .site-header.vmg-econship-header #site-nav .vmg-drill-link-copy .vmg-c2-nav-recommended{font:500 10px/1.2 Manrope,Arial,sans-serif;color:#dca978;white-space:nowrap;flex:none}
+ html body .site-header.vmg-econship-header #site-nav .vmg-drill-link-copy .vmg-c2-nav-title-row{gap:6px}
+ body>.vmg-c2-mega .vmg-c2-sheet-head{display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;column-gap:8px}
+ body>.vmg-c2-mega .vmg-c2-sheet-head>.vmg-c2-sheet-back{grid-column:1;grid-row:1}
+ body>.vmg-c2-mega .vmg-c2-sheet-head>strong{grid-column:2;grid-row:1;text-align:center;justify-self:stretch;line-height:1.2;min-width:0}
+ body>.vmg-c2-mega .vmg-c2-sheet-head>.vmg-c2-sheet-close{grid-column:3;grid-row:1;justify-self:end}
+}
