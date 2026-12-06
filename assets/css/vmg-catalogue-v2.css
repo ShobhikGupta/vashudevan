@@ -555,3 +555,30 @@ html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-re
 .vmg-search-recovery .vmg-recovery-help{padding-top:10px;border-top:1px solid #e7ebef;margin:10px 0 0}
 @media(max-width:991px){.vmg-c2-mega .vmg-search-recovery{padding:12px 2px}.vmg-c2-mega .vmg-search-recovery>strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.vmg-search-name{transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Desktop Products menu: mirror approved mobile category styling only.
+   The existing dropdown geometry, typography, desktop breakpoints and mobile menu are unchanged. */
+@media(min-width:992px){
+ body>.vmg-c2-desktop-shade{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;pointer-events:none;z-index:1199;transition:opacity 200ms ease,visibility 0s linear 200ms}
+ body.vmg-c2-desktop-open>.vmg-c2-desktop-shade,
+ body:has(.site-nav .has-submenu:is(:hover,:focus-within)>.submenu)>.vmg-c2-desktop-shade{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 200ms ease,visibility 0s}
+ body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:vmgC2DesktopOut 200ms ease both;pointer-events:none}
+ @keyframes vmgC2DesktopOut{from{opacity:1}to{opacity:0}}
+ body>.vmg-c2-mega .vmg-c2-mega-main{scrollbar-width:thin;scrollbar-color:#b9b9b9 transparent;overscroll-behavior:contain}
+ body>.vmg-c2-mega .vmg-c2-mega-main::-webkit-scrollbar{width:7px}
+ body>.vmg-c2-mega .vmg-c2-mega-main::-webkit-scrollbar-thumb{background:#b9b9b9;border-radius:8px}
+ body>.vmg-c2-mega .vmg-c2-mega-rail{min-height:0;overscroll-behavior:contain}
+ body>.vmg-c2-mega .vmg-c2-mega-tab[aria-pressed=true]{background:#fffaf5}
+ body>.vmg-c2-mega .vmg-c2-division-count,body>.vmg-c2-mega .vmg-c2-category-count{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:22px;min-height:19px;padding:1px 6px;box-sizing:border-box;border-radius:999px;background:#f4e8da;color:#784b28;font-size:11px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+ body>.vmg-c2-mega .vmg-c2-category-count{background:#fffaf5}
+ body>.vmg-c2-mega .vmg-c2-mega-col{min-width:0}
+ body>.vmg-c2-mega .vmg-c2-mega-col a.vmg-c2-mega-category{display:flex;align-items:center;gap:5px;min-height:34px;box-sizing:border-box;padding:7px 8px;margin:0 0 6px;background:#f5eee5;color:#784b28;border:0;border-radius:5px!important;text-decoration:none}
+ body>.vmg-c2-mega .vmg-c2-mega-category-label{flex:1;min-width:0;overflow-wrap:break-word}
+ body>.vmg-c2-mega .vmg-c2-mega-category .vmg-c2-icon{flex:0 0 12px;width:12px;height:12px}
+ body>.vmg-c2-mega .vmg-c2-mega-material{position:relative;padding:6px 2px 6px 11px;line-height:1.5;overflow-wrap:break-word}
+ body>.vmg-c2-mega .vmg-c2-mega-material::before{content:"";position:absolute;left:1px;top:13px;width:3px;height:3px;border-radius:50%;background:#a8b3bf}
+ body>.vmg-c2-mega .vmg-c2-mega-grid{row-gap:24px}
+ body>.vmg-c2-mega .vmg-c2-mega-category:focus-visible,body>.vmg-c2-mega .vmg-c2-mega-material:focus-visible,body>.vmg-c2-mega .vmg-c2-mega-tab:focus-visible{outline:2px solid #a36939;outline-offset:1px}
+}
+@media(max-width:991px){.vmg-c2-desktop-shade{display:none!important}}
+@media(min-width:992px) and (prefers-reduced-motion:reduce){body>.vmg-c2-desktop-shade{transition:none!important}body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:none!important}}
