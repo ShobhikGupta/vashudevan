@@ -52,6 +52,13 @@
     button.setAttribute('aria-controls', DRAWER_ID);
     button.setAttribute('aria-expanded', 'false');
     button.innerHTML = feedbackIcon + '<span>Give Feedback</span>';
+    bindTrigger(button);
+    return button;
+  }
+
+  function bindTrigger(button) {
+    if (button.dataset.vmgFeedbackBound === 'true') return;
+    button.dataset.vmgFeedbackBound = 'true';
     button.addEventListener('click', function () {
       if (window.innerWidth <= 991) {
         var nav = document.getElementById('site-nav');
@@ -68,7 +75,6 @@
       }
       openDrawer(button);
     });
-    return button;
   }
 
   function createDrawer() {
@@ -148,6 +154,8 @@
       var socialsItem = navList.querySelector('.vmg-mobile-socials-item');
       navList.insertBefore(li, socialsItem || null);
     }
+
+    document.querySelectorAll('.vmg-feedback-trigger').forEach(bindTrigger);
 
     if (socials && navList && observer) {
       observer.disconnect();
