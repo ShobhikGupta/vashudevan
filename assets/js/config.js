@@ -42,8 +42,8 @@ window.VMGSearchCore=(function coreFactory(){
  function make(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
  function prompt(root,state){
   const prefix=make('span','vmg-search-prefix','Search for '),win=make('span','vmg-search-name-window'),name=make('span','vmg-search-name');win.append(name);root.replaceChildren(prefix,win);
-  let index=0,key='',serial=0,previous='';
-  function sync(){const s=state(),list=examples[s.division]||examples.all;const nextKey=s.division||'all';if(nextKey!==key){key=nextKey;index=0;}const hide=!!s.hide;root.hidden=hide;prefix.hidden=!!s.query;const value=s.query||'“'+list[index%list.length]+'”';if(value!==previous||hide){serial++;name.classList.remove('vmg-example-leave','vmg-example-enter');name.textContent=value;previous=value;}return s;}
+  let index=0,key='',serial=0,previous='',wasHidden=null;
+  function sync(){const s=state(),list=examples[s.division]||examples.all;const nextKey=s.division||'all';if(nextKey!==key){key=nextKey;index=0;}const hide=!!s.hide,query=!!s.query;if(root.hidden!==hide)root.hidden=hide;if(prefix.hidden!==query)prefix.hidden=query;const value=s.query||'“'+list[index%list.length]+'”';if(value!==previous||hide!==wasHidden){serial++;name.classList.remove('vmg-example-leave','vmg-example-enter');if(name.textContent!==value)name.textContent=value;previous=value;}wasHidden=hide;return s;}
   function tick(){const s=sync();if(s.hide||s.paused||s.query||document.hidden||!root.getClientRects().length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const stamp=++serial;name.classList.add('vmg-example-leave');setTimeout(()=>{const now=state();if(stamp!==serial||now.hide||now.paused||now.query||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){name.classList.remove('vmg-example-leave');return;}const list=examples[now.division]||examples.all;index=(index+1)%list.length;previous='“'+list[index]+'”';name.textContent=previous;name.classList.remove('vmg-example-leave');name.classList.add('vmg-example-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>name.classList.remove('vmg-example-enter')));},240);}
   sync();setInterval(tick,3000);return{sync};
  }
@@ -130,7 +130,7 @@ window.VMGSearchCore=(function coreFactory(){
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261206-mega-scroll', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261206-mega-scroll', 'data-vmg-catalogue-v2-js');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261206-perf1', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
@@ -474,15 +474,16 @@ window.VMGSearchCore=(function coreFactory(){
 
     function syncDesktopTier2(desktop) {
       if (!desktop) {
-        header.classList.remove('vmg-tier2-pinned');
-        spacer.style.height = '0px';
-        header.style.removeProperty('--vmg-tier2-height');
+        if (header.classList.contains('vmg-tier2-pinned')) header.classList.remove('vmg-tier2-pinned');
+        if (spacer.style.height !== '0px') spacer.style.height = '0px';
+        if (header.style.getPropertyValue('--vmg-tier2-height')) header.style.removeProperty('--vmg-tier2-height');
         return false;
       }
       var pin = sentinel.getBoundingClientRect().top <= 0;
       var height = Math.max(1, Math.round(nav.getBoundingClientRect().height));
-      header.style.setProperty('--vmg-tier2-height', height + 'px');
-      spacer.style.height = pin ? height + 'px' : '0px';
+      var heightValue = height + 'px', spacerHeight = pin ? heightValue : '0px';
+      if (header.style.getPropertyValue('--vmg-tier2-height') !== heightValue) header.style.setProperty('--vmg-tier2-height', heightValue);
+      if (spacer.style.height !== spacerHeight) spacer.style.height = spacerHeight;
       header.classList.toggle('vmg-tier2-pinned', pin);
       return pin;
     }
@@ -711,7 +712,7 @@ window.VMGSearchCore=(function coreFactory(){
   // One visual lifecycle, independent of the legacy logical .open class.
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   var phase='closed',fallback=0,frame=0;
-  function state(next){phase=next;nav.dataset.vmgReveal=next;}
+  function state(next){phase=next;if(nav.dataset.vmgReveal!==next)nav.dataset.vmgReveal=next;}
   function hold(on){
    header.classList.toggle('vmg-reveal-hold',on);
    document.body.classList.toggle('vmg-reveal-hold',on);
@@ -792,7 +793,7 @@ window.VMGSearchCore=(function coreFactory(){
    geometry();
   }
   // Install the logical-state observer regardless of stylesheet load timing.
-  new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){if(mq.matches||nav.classList.contains('open'))sync();}).observe(nav,{attributes:true,attributeFilter:['class']});
   state('closed');measure(false);
   if(style)style.addEventListener('load',geometry,{once:true});
   // Defend against older cached utility code recreating the moved brochure.
