@@ -779,8 +779,12 @@ window.VMGSearchCore=(function coreFactory(){
    nav.inert=mq.matches&&!open;
    if(!mq.matches){
     clearTimeout(fallback);state('closed');hold(false);
-    nav.classList.remove('open');toggle.classList.remove('open');
-    document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');
+    // MutationObserver watches nav.class: removing an absent token can still
+    // write the attribute and recursively schedule sync in desktop browsers.
+    if(nav.classList.contains('open'))nav.classList.remove('open');
+    if(toggle.classList.contains('open'))toggle.classList.remove('open');
+    if(document.body.classList.contains('menu-open'))document.body.classList.remove('menu-open');
+    if(toggle.getAttribute('aria-expanded')!=='false')toggle.setAttribute('aria-expanded','false');
     nav.style.removeProperty('--vmg-menu-locked-height');wasOpen=false;geometry();return;
    }
    if(open!==wasOpen){wasOpen=open;begin(open);}
