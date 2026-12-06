@@ -3,14 +3,15 @@
  'use strict';
  function init(){
   const brand=document.querySelector('.site-header.vmg-econship-header .vmg-nav-brand-row'),social=brand?.querySelector('.vmg-nav-socials'),nav=document.getElementById('site-nav'),toggle=brand?.querySelector('.nav-toggle');
-  if(!brand||!social||!nav||!toggle||document.getElementById('vmg-header-desk')||!window.HTMLDialogElement?.prototype.showModal)return;
+  if(!brand||!social||!nav||!toggle||document.getElementById('vmg-desk-dialog')||!window.HTMLDialogElement?.prototype.showModal)return;
   const mobile=matchMedia('(max-width:991px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const paths={headset:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1zM21 13h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1zM21 18v1a3 3 0 0 1-3 3h-4',phone:'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.26a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.69A2 2 0 0 1 22 16.92z',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm-2 3 10 6 10-6',chat:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z',help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4m.1 3h.01',chevron:'m9 6 6 6-6 6',close:'M6 6l12 12M18 6 6 18'};
   function icon(name){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.65');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',paths[name]);s.append(p);return s;}
   function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
   function button(cls,label,ico){const b=node('button',cls);b.type='button';b.setAttribute('aria-label',label);b.append(icon(ico));return b;}
-  const trigger=button('vmg-header-desk','VMG Help Desk','headset');trigger.id='vmg-header-desk';trigger.setAttribute('aria-expanded','false');
-  const label=node('span','vmg-desk-trigger-label','Support'),arrow=icon('chevron');arrow.classList.add('vmg-desk-trigger-chevron');trigger.append(label,arrow);
+  const existing=document.getElementById('vmg-header-desk');
+  const trigger=existing||button('vmg-header-desk','VMG Help Desk','headset');trigger.id='vmg-header-desk';trigger.setAttribute('aria-expanded','false');
+  const label=node('span','vmg-desk-trigger-label','Support'),arrow=icon('chevron');arrow.classList.add('vmg-desk-trigger-chevron');if(!existing)trigger.append(label,arrow);
   const dialog=node('dialog','vmg-desk-dialog');dialog.id='vmg-desk-dialog';dialog.setAttribute('aria-labelledby','vmg-desk-title');
   const dropdown=node('div','vmg-desk-dropdown');dropdown.id='vmg-desk-dropdown';dropdown.hidden=true;dropdown.setAttribute('role','region');dropdown.setAttribute('aria-labelledby','vmg-desk-title');
   const panel=node('section','vmg-desk-panel'),close=button('vmg-desk-close','Close help and support','close'),handle=node('div','vmg-desk-handle'),head=node('div','vmg-desk-heading');const title=node('h2',null,'Help & support');title.id='vmg-desk-title';head.append(title);panel.append(close,handle,head);
