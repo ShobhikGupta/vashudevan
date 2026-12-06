@@ -84,3 +84,6 @@
 
 /assets/css/vmg-header-first-paint.css
   Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-feedback.css
+  Cache-Control: no-cache, must-revalidate

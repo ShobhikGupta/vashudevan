@@ -559,7 +559,7 @@ html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-re
 /* Desktop Products menu: mirror approved mobile category styling only.
    The existing dropdown geometry, typography, desktop breakpoints and mobile menu are unchanged. */
 @media(min-width:992px){
- body>.vmg-c2-desktop-shade{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;pointer-events:none;z-index:1199;transition:opacity 200ms ease,visibility 0s linear 200ms}
+ body>.vmg-c2-desktop-shade{position:fixed;inset:0;background:var(--vmg-overlay-tint, rgba(4, 12, 23, .58));opacity:0;visibility:hidden;pointer-events:none;z-index:1199;transition:opacity 200ms ease,visibility 0s linear 200ms}
  body.vmg-c2-desktop-open>.vmg-c2-desktop-shade,
  body:has(.site-nav .has-submenu:is(:hover,:focus-within)>.submenu)>.vmg-c2-desktop-shade{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 200ms ease,visibility 0s}
  body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:vmgC2DesktopOut 200ms ease both;pointer-events:none}

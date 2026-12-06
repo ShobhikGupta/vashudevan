@@ -1,3 +1,5 @@
+:root { --vmg-overlay-tint: rgba(4, 12, 23, .58); }
+
 /* Premium VMG feedback drawer */
 .vmg-feedback-trigger {
   display: inline-flex;
@@ -34,7 +36,7 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: rgba(4, 12, 23, .58);
+  background: var(--vmg-overlay-tint);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -135,7 +137,7 @@ body.vmg-feedback-open .vmg-feedback-drawer { transform: translateX(0); opacity:
   color: rgba(255, 255, 255, .88);
   font-size: .79rem;
   font-weight: 700;
-  text-align: center;
+  text-align: left;
 }
 
 .vmg-feedback-rating-options {
