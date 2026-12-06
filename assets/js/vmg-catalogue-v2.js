@@ -16,7 +16,7 @@ function c2Icon(name){const s=document.createElementNS('http://www.w3.org/2000/s
 function c2Arrow(t,u,c){const a=link(t,u,c);a.append(c2Icon('right'));return a;}
 let promise;
 function data(){return core.loadProducts();}
-function picture(p,s){const im=el('img');const candidates=[s?.image,s?.fallbackImage,p.icon,...(p.subproducts||[]).flatMap(x=>[x.image,x.fallbackImage])].filter((x,i,a)=>typeof x==='string'&&x.trim()&&a.indexOf(x)===i);let attempt=0,retried=false;im.alt=p.slug==='ingots'?'VMG logo — product photograph pending':(s?s.name:title(p))+(p.division==='minerals'?' — representative reference image':'');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{if(!retried&&candidates[attempt]){retried=true;const u=new URL(candidates[attempt],location.href);if(u.origin===location.origin){u.searchParams.set('vmg-retry','1');im.src=u.href;return;}}retried=false;attempt++;if(candidates[attempt])im.src=candidates[attempt];else{im.removeAttribute('src');im.style.visibility='hidden';}});if(candidates.length)im.src=candidates[0];return im;}
+function picture(p,s){const im=el('img');const candidates=[s?.image,s?.fallbackImage,p.icon,...(p.subproducts||[]).flatMap(x=>[x.image,x.fallbackImage])].filter((x,i,a)=>typeof x==='string'&&x.trim()&&a.indexOf(x)===i);let attempt=0,retried=false;im.alt=(s?s.name:title(p))+((p.division==='minerals'||p.slug==='ingots')?' — representative reference image':'');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{if(!retried&&candidates[attempt]){retried=true;const u=new URL(candidates[attempt],location.href);if(u.origin===location.origin){u.searchParams.set('vmg-retry','1');im.src=u.href;return;}}retried=false;attempt++;if(candidates[attempt])im.src=candidates[attempt];else{im.removeAttribute('src');im.style.visibility='hidden';}});if(candidates.length)im.src=candidates[0];return im;}
 function credit(s){if(!s.imageSource)return null;const a=link('Reference photo · '+s.imageCredit,s.imageSource,'vmg-c2-credit');a.target='_blank';a.rel='noopener noreferrer';a.title=s.imageLicense+' — source and licence';return a;}
 function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
 function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');copy.append(el('strong',null,title(p)),el('small',null,p.subproducts.length+' material'+(p.subproducts.length===1?'':'s')+' →'));a.append(copy);return a;}
@@ -35,10 +35,10 @@ function initCatalogue(all){
  const marker=el('div','vmg-c2-sticky-marker'),catalogue=el('div','vmg-c2-layout'),sidebar=el('aside','vmg-c2-sidebar'),content=el('div','vmg-c2-content');
  const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('navright'),el('span',null,'Categories'));edge.hidden=true;
  const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
- const note=el('p','vmg-c2-note','Mineral photographs are representative reference images, not photographs of VMG stock or proof of technical grade. Specifications are confirmed with each quotation.');
+
  const drawer=el('dialog','vmg-c2-catalogue-drawer');drawer.setAttribute('aria-labelledby','vmg-c2-drawer-title');const panel=el('div','vmg-c2-drawer-panel'),head=el('div','vmg-c2-drawer-head'),heading=el('h2',null,'Browse categories');heading.id='vmg-c2-drawer-title';const close=button('','vmg-c2-drawer-close');close.setAttribute('aria-label','Close categories');close.append(c2Icon('close'));head.append(heading,close);
  const drawerBody=el('div','vmg-c2-drawer-body');panel.append(head,drawerBody);drawer.append(panel);document.body.append(drawer,edge);
- toolbar.append(tabs,views);sticky.append(toolbar,pills);catalogue.append(sidebar,content);root.append(marker,sticky,catalogue,note);
+ toolbar.append(tabs,views);sticky.append(toolbar,pills);catalogue.append(sidebar,content);root.append(marker,sticky,catalogue);
  if(!fixed)document.body.classList.add('vmg-c2-explorer');
  let groups=[],returnFocus=null,closing=false,closeTimer=0,frame=0,highlightTimer=0,groupNodes=[],jumpLock=null,layoutLock=0;
  const choices=[['all','All Products'],['metals','Metals'],['minerals','Minerals']];
@@ -253,7 +253,7 @@ function initCatalogue(all){
    });
 
   }
-  note.hidden=!groups.some(p=>p.division==='minerals');applyCollapsed();requestAnimationFrame(()=>alignPill(true));schedule();if(status&&!search?.value.trim())status.textContent=groups.length+' categories · '+groups.reduce((n,p)=>n+p.subproducts.length,0)+' materials';
+  applyCollapsed();requestAnimationFrame(()=>alignPill(true));schedule();if(status&&!search?.value.trim())status.textContent=groups.length+' categories · '+groups.reduce((n,p)=>n+p.subproducts.length,0)+' materials';
  }
  function sync(){const searching=!!search?.value.trim();root.hidden=searching;section.classList.toggle('vmg-c2-browsing',!searching);document.body.classList.toggle('vmg-c2-clean-browsing',!searching&&!fixed);if(searching&&drawer.open)closeDrawer(null,false);if(!searching&&status)status.textContent=groups.length+' categories · '+groups.reduce((n,p)=>n+p.subproducts.length,0)+' materials';schedule();}
  mobile.addEventListener?.('change',()=>{if(drawer.open&&!mobile.matches)closeDrawer(null,false);applyCollapsed();alignPill();});
