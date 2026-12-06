@@ -169,41 +169,6 @@
     existingPhone.insertAdjacentElement('afterend', shobhik);
   }
 
-  function bindExistingFeedbackTriggers() {
-    var drawer = document.getElementById('vmg-feedback-drawer');
-    if (!drawer) return false;
-    document.querySelectorAll('.site-header .vmg-feedback-trigger').forEach(function (button) {
-      if (button.dataset.vmgFeedbackHotfixBound === 'true') return;
-      button.dataset.vmgFeedbackHotfixBound = 'true';
-      button.addEventListener('click', function () {
-        function openExistingDrawer() {
-          document.body.classList.add('vmg-feedback-open');
-          drawer.setAttribute('aria-hidden', 'false');
-          document.querySelectorAll('.vmg-feedback-trigger').forEach(function (item) { item.setAttribute('aria-expanded', 'true'); });
-          window.setTimeout(function () { var first = drawer.querySelector('.vmg-feedback-rating'); if (first) first.focus(); }, 20);
-        }
-        if (window.innerWidth <= 991) {
-          var nav = document.getElementById('site-nav');
-          var toggle = document.querySelector('.nav-toggle');
-          if (nav && nav.classList.contains('open') && toggle) {
-            toggle.click(); window.setTimeout(openExistingDrawer, 170); return;
-          }
-        }
-        openExistingDrawer();
-      });
-    });
-    return true;
-  }
-
-  function scheduleFeedbackBinding() {
-    if (bindExistingFeedbackTriggers()) return;
-    var attempts = 0;
-    var timer = window.setInterval(function () {
-      attempts += 1;
-      if (bindExistingFeedbackTriggers() || attempts >= 20) window.clearInterval(timer);
-    }, 100);
-  }
-
   function stabilizeTradingViewHosts() {
     var hosts = document.querySelectorAll('.market-ticker-tradingview, .market-widget-panel, .market-chart-widget');
     if (!hosts.length) return;
@@ -245,7 +210,6 @@
     scheduleCountryTickerSync();
     guardHomepageTickerInstance();
     ensureContactPeople();
-    scheduleFeedbackBinding();
     stabilizeTradingViewHosts();
     scheduleFloatingStack();
     window.addEventListener('load', scheduleCountryTickerSync, { once: true });

@@ -65,8 +65,9 @@
     homeTabs();
     var row=document.querySelector('.site-header.vmg-econship-header .vmg-nav-brand-row');
     var hamburger=row&&row.querySelector('.nav-toggle');
-    if(!row||!hamburger||document.querySelector('.vmg-mobile-search-trigger'))return;
-    var button=el('button','vmg-mobile-search-trigger');
+    if(!row||!hamburger||row.dataset.vmgSearchReady==='true')return;
+    row.dataset.vmgSearchReady='true';
+    var button=document.querySelector('.vmg-global-search-trigger[data-vmg-static-search]')||el('button','vmg-mobile-search-trigger');
     button.type='button';button.setAttribute('aria-label','Search VMG materials and guides');
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-controls','vmg-mobile-search-dialog');
@@ -74,11 +75,11 @@
     button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.7" cy="10.7" r="6.5"/><path d="m16 16 5 5"/></svg>';
     var header=row.closest('.site-header'),nav=header.querySelector('.site-nav'),navList=nav&&nav.querySelector('ul');
     button.classList.add('vmg-global-search-trigger');
-    button.appendChild(el('span','vmg-global-search-example','Search materials, grades, trade codes…'));button.appendChild(el('span','vmg-global-search-label','Search'));
-    var dock=el('div','vmg-global-search-dock'),desktopSlot=el('li','vmg-global-search-slot'),hero=document.querySelector('.home-hero'),heroSlot=null;
-    header.appendChild(dock);if(navList)navList.appendChild(desktopSlot);
+    button.appendChild(el('span','vmg-global-search-example','Search materials, grades, trade codes…'));button.appendChild(el('span','vmg-global-search-label','Search'));document.querySelectorAll('[data-vmg-static-search]').forEach(function(n){if(n!==button)n.remove();});
+    var dock=header.querySelector('.vmg-global-search-dock')||el('div','vmg-global-search-dock'),desktopSlot=navList&&navList.querySelector('.vmg-global-search-slot')||el('li','vmg-global-search-slot'),hero=document.querySelector('.home-hero'),heroSlot=null;
+    if(!dock.isConnected)header.appendChild(dock);if(navList&&!desktopSlot.isConnected)navList.appendChild(desktopSlot);
     if(hero){heroSlot=hero.querySelector('.vmg-hero-fixed .vmg-hero-search-slot');if(!heroSlot){hero.querySelectorAll('.overlay-ctas').forEach(function(cta){var slot=el('div','vmg-hero-search-slot');cta.before(slot);});heroSlot=hero.querySelector('.carousel-slide.active .vmg-hero-search-slot');}}
-    var currentSlot=null;
+    var currentSlot=button.parentNode&&[dock,desktopSlot].includes(button.parentNode)?button.parentNode:null;
     function place(){var mobile=window.innerWidth<992,threshold=mobile?64:((nav&&nav.getBoundingClientRect().height)||55);if(hero)heroSlot=hero.querySelector('.vmg-hero-fixed .vmg-hero-search-slot')||hero.querySelector('.carousel-slide.active .vmg-hero-search-slot')||heroSlot;var heroVisible=heroSlot&&heroSlot.getBoundingClientRect().bottom>threshold;var target=heroVisible?heroSlot:(mobile?dock:(navList?desktopSlot:dock));if(target!==currentSlot){target.appendChild(button);if(opened&&!mobile){var focused=document.activeElement===input;target.appendChild(field);if(focused)input.focus({preventScroll:true});}currentSlot=target;}header.classList.toggle('vmg-search-docked',target===dock);header.classList.toggle('vmg-search-in-nav',target===desktopSlot);document.body.classList.toggle('vmg-search-mobile-offset',mobile&&!hero);if(opened&& !mobile)positionDialog();}
     var placeFrame=0;function schedulePlace(){if(!placeFrame)placeFrame=requestAnimationFrame(function(){placeFrame=0;place();});}place();window.addEventListener('scroll',schedulePlace,{passive:true});window.addEventListener('resize',schedulePlace,{passive:true});if(hero)new MutationObserver(schedulePlace).observe(hero,{subtree:true,attributes:true,attributeFilter:['class']});
     var example=button.querySelector('.vmg-global-search-example'),triggerPrompt,overlayPrompt;

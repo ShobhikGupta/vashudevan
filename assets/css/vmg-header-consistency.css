@@ -31,3 +31,5 @@
     transform: none !important;
   }
 }
+
+@media(min-width:992px){.site-header.vmg-econship-header .vmg-nav-socials .vmg-feedback-trigger-desktop{flex:0 0 auto!important;white-space:nowrap;}.site-header.vmg-econship-header .vmg-nav-socials .vmg-header-desk{white-space:nowrap;}}

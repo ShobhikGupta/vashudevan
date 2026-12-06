@@ -75,3 +75,12 @@
 
 /assets/js/vmg-mobile-search.js
   Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-combined.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-consistency.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-first-paint.css
+  Cache-Control: no-cache, must-revalidate

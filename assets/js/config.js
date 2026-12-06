@@ -123,13 +123,13 @@ window.VMGSearchCore=(function coreFactory(){
     script.setAttribute(marker, 'true');
     document.head.appendChild(script);
   }
-  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261204b','data-vmg-header-desk-css');
-  loadScript('/assets/js/vmg-header-desk.js?v=20261206-refresh1','data-vmg-header-desk-js');
+  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
+  loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261205-search-core', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261205-search-core', 'data-vmg-catalogue-v2-js');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261206-shell2', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
-  loadScript('/assets/js/skeleton-loader.js?v=20260904b', 'data-vmg-skeleton-loader-script');
+  loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261206-refresh1', 'data-vmg-feedback-script');
   loadScript('/assets/js/vmg-help.js?v=20261204-nav-fix', 'data-vmg-help-script');
   loadScript('/assets/js/vmg-chatbot-controller.js?v=20261204-minerals', 'data-vmg-chatbot-controller-script');
@@ -686,7 +686,7 @@ window.VMGSearchCore=(function coreFactory(){
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);
+ if(!document.querySelector('link[href*="vmg-inset-mobile-nav.css"]')){var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);}
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;

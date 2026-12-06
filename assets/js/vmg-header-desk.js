@@ -10,7 +10,8 @@
   function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
   function button(cls,label,ico){const b=node('button',cls);b.type='button';b.setAttribute('aria-label',label);b.append(icon(ico));return b;}
   const existing=document.getElementById('vmg-header-desk');
-  const trigger=existing||button('vmg-header-desk','VMG Help Desk','headset');trigger.id='vmg-header-desk';trigger.setAttribute('aria-expanded','false');
+  if(!existing)return;
+  const trigger=existing;trigger.id='vmg-header-desk';trigger.setAttribute('aria-expanded','false');
   const label=node('span','vmg-desk-trigger-label','Support'),arrow=icon('chevron');arrow.classList.add('vmg-desk-trigger-chevron');if(!existing)trigger.append(label,arrow);
   const dialog=node('dialog','vmg-desk-dialog');dialog.id='vmg-desk-dialog';dialog.setAttribute('aria-labelledby','vmg-desk-title');
   const dropdown=node('div','vmg-desk-dropdown');dropdown.id='vmg-desk-dropdown';dropdown.hidden=true;dropdown.setAttribute('role','region');dropdown.setAttribute('aria-labelledby','vmg-desk-title');
@@ -54,11 +55,10 @@
   }
   function place(){
    if(mobile.matches){
-    hideDesktop();if(trigger.parentNode!==brand)brand.insertBefore(trigger,toggle);if(panel.parentNode!==dialog)dialog.append(panel);
+    hideDesktop();if(panel.parentNode!==dialog)dialog.append(panel);
     trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',dialog.id);
    }else{
     if(dialog.open){clearTimeout(timer);closing=false;dialog.classList.remove('is-closing');dialog.close();trigger.setAttribute('aria-expanded','false');document.body.classList.remove('vmg-desk-open');}
-    if(trigger.parentNode!==social||trigger.nextElementSibling!==social.querySelector('.vmg-nav-social-icons'))social.insertBefore(trigger,social.querySelector('.vmg-nav-social-icons'));
     if(panel.parentNode!==dropdown)dropdown.append(panel);trigger.removeAttribute('aria-haspopup');trigger.setAttribute('aria-controls',dropdown.id);if(desktopOpen)positionDropdown();
    }
   }
