@@ -9,6 +9,8 @@
   var VIDEO_START_TOLERANCE = 0.08;
   var VIDEO_HANDOFF_AT = 2.90;
   var VIDEO_SAFETY_MS = 6500;
+  // Bound the entire intro, including stalled fallback downloads or media decoding.
+  var INTRO_MAX_MS = 8500;
   var FALLBACK_DURATION_MS = 2900;
   var MOVE_MS = 460;
   var HANDOFF_EASING = 'cubic-bezier(.22,1,.36,1)';
@@ -97,7 +99,7 @@
 
   function clearStateTimers() {
     if (!state) return;
-    ['readinessTimer', 'retryTimer', 'fallbackTimer', 'videoSafetyTimer', 'handoffTimer', 'startFrameTimer', 'seekTimer'].forEach(function (key) {
+    ['readinessTimer', 'retryTimer', 'fallbackTimer', 'videoSafetyTimer', 'handoffTimer', 'startFrameTimer', 'seekTimer', 'hardDeadlineTimer'].forEach(function (key) {
       if (state[key]) window.clearTimeout(state[key]);
       state[key] = 0;
     });
@@ -135,11 +137,19 @@
       try { state.moveAnimation.cancel(); } catch (_) {}
     }
     if (state.video) {
-      try { state.video.pause(); } catch (_) {}
+      try {
+        state.video.pause();
+        state.video.removeAttribute('src');
+        state.video.querySelectorAll('source').forEach(function (source) { source.remove(); });
+        state.video.load();
+      } catch (_) {}
     }
     if (state.fallbackAbort) {
       try { state.fallbackAbort.abort(); } catch (_) {}
       state.fallbackAbort = null;
+    }
+    if (state.fallback) {
+      state.fallback.removeAttribute('src');
     }
     if (state.fallbackObjectUrl) {
       try { window.URL.revokeObjectURL(state.fallbackObjectUrl); } catch (_) {}
@@ -593,6 +603,7 @@
       startResets: 0,
       retryScheduled: false,
       readinessTimer: 0,
+      hardDeadlineTimer: 0,
       retryTimer: 0,
       fallbackTimer: 0,
       videoSafetyTimer: 0,
@@ -612,6 +623,11 @@
       onVisibility: null,
       onVideoReady: null
     };
+
+    // This independent deadline also covers an unresolved fetch or image load.
+    state.hardDeadlineTimer = window.setTimeout(function () {
+      if (state) destroyState(true);
+    }, INTRO_MAX_MS);
 
     skip.addEventListener('click', finishImmediately, { once: true });
     video.addEventListener('ended', function () {
