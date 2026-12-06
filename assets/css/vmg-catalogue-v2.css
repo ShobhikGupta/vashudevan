@@ -660,9 +660,18 @@ body>.vmg-track-status-rail{
 @media(max-width:991px){
  html body .site-header.vmg-econship-header.vmg-reveal-hold,
  html body .site-header.vmg-econship-header.vmg-reveal-hold.vmg-footer-in-view:not(.vmg-menu-open){
- top:0!important;transform:none!important;will-change:auto!important;transition:none!important;pointer-events:auto!important;
+ top:var(--vmg-menu-viewport-top,0px)!important;transform:none!important;will-change:auto!important;transition:none!important;pointer-events:auto!important;
  }
  html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-page-navigation="true"]{
  visibility:visible!important;clip-path:none!important;transition:none!important;pointer-events:none!important;
  }
+}
+
+/* Mobile menu scroll lock: keep the document and viewport-anchored header
+   stationary while preserving independent scrolling inside the menu. */
+@media(max-width:991px){
+ html.vmg-menu-page-lock{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}
+ html.vmg-menu-page-lock body.vmg-menu-page-lock{position:fixed!important;top:var(--vmg-menu-scroll-offset,0px)!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+ html body.vmg-menu-page-lock .site-header.vmg-econship-header.vmg-reveal-hold{position:fixed!important;top:var(--vmg-menu-viewport-top,0px)!important;transform:none!important;will-change:auto!important}
+ html body.vmg-menu-page-lock .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]{position:fixed!important;top:var(--vmg-menu-top,64px)!important;bottom:auto!important;height:var(--vmg-menu-locked-height,calc(100dvh - var(--vmg-menu-top,64px)))!important;box-sizing:border-box!important;overscroll-behavior:none!important}
 }

@@ -129,7 +129,7 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-nav-compact', 'data-vmg-catalogue-v2-css');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-ios-anchor', 'data-vmg-catalogue-v2-css');
   loadScript('/assets/js/vmg-catalogue-v2.js?v=20261207-nav-compact', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
@@ -711,25 +711,54 @@ window.VMGSearchCore=(function coreFactory(){
   Array.from(list.children).forEach(function(n,i){n.style.setProperty('--vmg-menu-order',String(i));});
   // One visual lifecycle, independent of the legacy logical .open class.
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var phase='closed',fallback=0,frame=0,navigating=false,navigationTimer=0;
+  var phase='closed',fallback=0,frame=0,navigating=false,navigationTimer=0,pageLock=null;
   function state(next){phase=next;if(nav.dataset.vmgReveal!==next)nav.dataset.vmgReveal=next;}
   function hold(on){
+   on=!!on&&mq.matches;
+   var body=document.body,root=document.documentElement;
+   if(on&&pageLock===null){
+    // iOS can scroll the root despite overflow:hidden on body. Freeze the
+    // document at its existing scroll position, not at the top of the page.
+    pageLock={x:window.scrollX||0,y:window.scrollY||0};
+    body.style.setProperty('--vmg-menu-scroll-offset',(-pageLock.y)+'px');
+    root.classList.add('vmg-menu-page-lock');
+    body.classList.add('vmg-menu-page-lock');
+   }
    header.classList.toggle('vmg-reveal-hold',on);
-   document.body.classList.toggle('vmg-reveal-hold',on);
+   body.classList.toggle('vmg-reveal-hold',on);
+   if(!on&&pageLock!==null){
+    var saved=pageLock;pageLock=null;
+    body.classList.remove('vmg-menu-page-lock');
+    body.style.removeProperty('--vmg-menu-scroll-offset');
+    body.style.removeProperty('--vmg-menu-viewport-top');
+    root.classList.remove('vmg-menu-page-lock');
+    // A non-animated restoration prevents global smooth-scroll CSS
+    // from scrolling the page behind the menu as the lock is released.
+    window.scrollTo({left:saved.x,top:saved.y,behavior:'instant'});
+   }
   }
   function measure(lock){
    if(!mq.matches)return;
-   var r=brand.getBoundingClientRect(),t=toggle.getBoundingClientRect();
-   var w=document.documentElement.clientWidth||innerWidth,h=innerHeight;
-   if(r.bottom<=0||t.width<=0||w<=0||h<=0)return;
-   var top=Math.ceil(r.bottom),x=t.left+t.width/2,y=t.top+t.height/2-top;
-   var height=Math.max(0,h-top);
+   var vv=window.visualViewport,anchored=pageLock!==null;
+   var useViewport=anchored&&vv&&Math.abs(vv.scale-1)<.01;
+   var viewportTop=useViewport?Math.max(0,vv.offsetTop||0):0;
+   var h=useViewport?vv.height:innerHeight,w=document.documentElement.clientWidth||innerWidth;
+   if(anchored)document.body.style.setProperty('--vmg-menu-viewport-top',viewportTop+'px');
+   var r=brand.getBoundingClientRect(),t=toggle.getBoundingClientRect(),hr=header.getBoundingClientRect();
+   if(r.height<=0||t.width<=0||w<=0||h<=0)return;
+   // Derive the menu inset from the brand row's height within the header.
+   // Do not use a transient negative viewport-relative bottom during iOS pan.
+   var brandBottom=anchored?viewportTop+Math.max(r.height,r.bottom-hr.top):r.bottom;
+   if(brandBottom<=0)return;
+   var top=Math.ceil(brandBottom),x=t.left+t.width/2,y=t.top+t.height/2-top;
+   var height=Math.max(0,viewportTop+h-top);
    var radius=Math.ceil(Math.hypot(Math.max(Math.abs(x),Math.abs(w-x)),Math.max(Math.abs(y),Math.abs(height-y)))+32);
-   nav.style.setProperty('--vmg-menu-top',top+'px');
-   nav.style.setProperty('--vmg-menu-origin-x',x+'px');
-   nav.style.setProperty('--vmg-menu-origin-y',y+'px');
-   nav.style.setProperty('--vmg-menu-radius',radius+'px');
-   if(lock)nav.style.setProperty('--vmg-menu-locked-height',height+'px');
+   function set(name,value){if(nav.style.getPropertyValue(name)!==value)nav.style.setProperty(name,value);}
+   set('--vmg-menu-top',top+'px');
+   set('--vmg-menu-origin-x',x+'px');
+   set('--vmg-menu-origin-y',y+'px');
+   set('--vmg-menu-radius',radius+'px');
+   if(lock||anchored)set('--vmg-menu-locked-height',height+'px');
    else nav.style.removeProperty('--vmg-menu-locked-height');
   }
   function geometry(){
@@ -740,8 +769,9 @@ window.VMGSearchCore=(function coreFactory(){
    if(brochure.parentElement!==footer)footer.appendChild(brochure);
    nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
    footer.hidden=false;
-   if(navigating||phase==='opening'||phase==='closing'||frame)return;
-   frame=requestAnimationFrame(function(){frame=0;if(!navigating&&(phase==='open'||phase==='closed'))measure(false);});
+   if(frame)return;
+   if(!navigating&&(phase==='opening'||phase==='closing'))return;
+   frame=requestAnimationFrame(function(){frame=0;if(navigating||phase==='open'||phase==='closed')measure(navigating);});
   }
   function finish(){
    clearTimeout(fallback);
@@ -771,6 +801,7 @@ window.VMGSearchCore=(function coreFactory(){
   });
   // Hold the header before the legacy click handler changes scroll/header state.
   toggle.addEventListener('click',function(){
+   if(navigating)releaseNavigation();
    if(mq.matches&&!nav.classList.contains('open'))hold(true);
    // Even when a legacy handler declines the click, never retain a stale lock.
    Promise.resolve().then(sync);
@@ -779,7 +810,7 @@ window.VMGSearchCore=(function coreFactory(){
    clearTimeout(navigationTimer);
    navigating=false;
    delete nav.dataset.vmgPageNavigation;
-   nav.style.removeProperty('--vmg-menu-locked-height');
+   if(pageLock===null)nav.style.removeProperty('--vmg-menu-locked-height');
   }
   // Keep the open drawer fixed during an ordinary document navigation.
   // Do not intercept the link or delay the browser's native navigation.
@@ -791,18 +822,20 @@ window.VMGSearchCore=(function coreFactory(){
    if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||/\.pdf$/i.test(u.pathname))return;
    if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return;
    // Capture geometry before Safari changes its visual viewport.
-   hold(true);measure(true);navigating=true;
+   hold(true);clearTimeout(fallback);measure(true);navigating=true;state('open');
    nav.dataset.vmgPageNavigation='true';
    clearTimeout(navigationTimer);
    // Recover if a handler cancels navigation or the browser does not leave.
-   navigationTimer=setTimeout(function(){releaseNavigation();sync();},2500);
+   navigationTimer=setTimeout(function(){releaseNavigation();sync();},5000);
    Promise.resolve().then(function(){if(e.defaultPrevented&&navigating){releaseNavigation();sync();}});
   },true);
   window.addEventListener('pageshow',function(e){
    if(e.persisted&&navigating){
-    releaseNavigation();
-    if(nav.classList.contains('open'))toggle.click();
-    else sync();
+    releaseNavigation();clearTimeout(fallback);
+    if(nav.classList.contains('open'))nav.classList.remove('open');
+    if(toggle.classList.contains('open'))toggle.classList.remove('open');
+    document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');
+    nav.inert=true;wasOpen=false;finish();
    }
   });
   function sync(){
@@ -833,7 +866,12 @@ window.VMGSearchCore=(function coreFactory(){
    if(!mq.matches)return;
    nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
   }).observe(list,{childList:true,subtree:true});
-  window.addEventListener('resize',sync,{passive:true});window.visualViewport?.addEventListener('resize',geometry,{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  // Browser chrome and the keyboard can move the visual viewport without
+  // changing the layout viewport. Update only while the mobile menu is held.
+  function viewportChanged(){if(mq.matches&&pageLock!==null){if(frame)return;frame=requestAnimationFrame(function(){frame=0;if(pageLock!==null)measure(true);});}}
+  window.visualViewport?.addEventListener('resize',viewportChanged,{passive:true});
+  window.visualViewport?.addEventListener('scroll',viewportChanged,{passive:true});
   if('ResizeObserver'in window)new ResizeObserver(geometry).observe(brand);
   if(mq.addEventListener)mq.addEventListener('change',sync);sync();
   document.addEventListener('keydown',function(e){
