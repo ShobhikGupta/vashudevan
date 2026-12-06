@@ -106,7 +106,11 @@ window.VMGSearchCore=(function coreFactory(){
 (function () {
   if (!document || !document.head) return;
   function loadStylesheet(href, marker) {
-    if (document.querySelector('link[' + marker + ']')) return;
+    var existing = document.querySelector('link[' + marker + ']');
+    if (existing) {
+      if (marker === 'data-vmg-catalogue-v2-css' && existing.getAttribute('href') !== href) existing.href = href;
+      return;
+    }
     var link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = href;
@@ -125,8 +129,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261206-mega-menu', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261206-mega-menu', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261206-mega-scroll', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261206-mega-scroll', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');

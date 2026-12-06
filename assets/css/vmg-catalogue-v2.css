@@ -564,7 +564,15 @@ html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-re
  body:has(.site-nav .has-submenu:is(:hover,:focus-within)>.submenu)>.vmg-c2-desktop-shade{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 200ms ease,visibility 0s}
  body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:vmgC2DesktopOut 200ms ease both;pointer-events:none}
  @keyframes vmgC2DesktopOut{from{opacity:1}to{opacity:0}}
- body>.vmg-c2-mega .vmg-c2-mega-main{scrollbar-width:thin;scrollbar-color:#b9b9b9 transparent;overscroll-behavior:contain}
+ /* Cap the grid row AND its children: max-height on the outer grid alone clips tall implicit rows. */
+ body>.vmg-c2-mega{grid-template-rows:minmax(0,1fr)}
+ body>.vmg-c2-mega .vmg-c2-mega-main,body>.vmg-c2-mega .vmg-c2-mega-rail{box-sizing:border-box;max-height:calc(min(68vh,calc(100dvh - var(--c2-top,140px) - 12px)) - 1px);min-height:0}
+ body>.vmg-c2-mega .vmg-c2-mega-main{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#b9b9b9 transparent;overscroll-behavior:contain}
+ body>.vmg-c2-mega a.vmg-c2-mega-overview{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:44px;box-sizing:border-box;padding:8px 12px;background:#faf9f7;border:1px solid #e3e5e7;border-radius:6px;margin-bottom:16px;line-height:1.3;text-decoration:none}
+ body>.vmg-c2-mega .vmg-c2-mega-overview .vmg-c2-recommended{font-size:10px;font-weight:500;color:#526174;white-space:nowrap}
+ body>.vmg-c2-mega .vmg-c2-mega-overview .vmg-c2-icon{margin-left:auto;width:13px;height:13px;flex:0 0 13px}
+ body>.vmg-c2-mega a.vmg-c2-mega-overview:hover{border-color:#b87943;background:#fffaf5;text-decoration:none}
+ body>.vmg-c2-mega a.vmg-c2-mega-overview:focus-visible{outline:2px solid #a36939;outline-offset:1px}
  body>.vmg-c2-mega .vmg-c2-mega-main::-webkit-scrollbar{width:7px}
  body>.vmg-c2-mega .vmg-c2-mega-main::-webkit-scrollbar-thumb{background:#b9b9b9;border-radius:8px}
  body>.vmg-c2-mega .vmg-c2-mega-rail{min-height:0;overscroll-behavior:contain}

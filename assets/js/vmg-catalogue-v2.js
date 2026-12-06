@@ -310,7 +310,7 @@ function initNav(all){
  function draw(div){
   active=div;refreshHints(div);menuPrompt.sync();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(tabs[i][0]===div)));main.replaceChildren();
   if(!desktop()){drawMobile(div);return;}
-  if(div==='all')main.append(c2Arrow('Browse all products',browseURL('all'),'vmg-c2-mega-overview'));
+  if(div==='all'){const overview=c2Arrow('Browse all products',browseURL('all'),'vmg-c2-mega-overview');overview.insertBefore(el('small','vmg-c2-recommended','Recommended'),overview.lastChild);main.append(overview);}
   ['metals','minerals'].filter(k=>div==='all'||div===k).forEach(k=>{
    const h=el('div','vmg-c2-mega-head');h.append(el('strong',null,k==='metals'?'Metals':'Minerals'),c2Arrow('View all',browseURL(k)));main.append(h);
    const cols=el('div','vmg-c2-mega-grid');
