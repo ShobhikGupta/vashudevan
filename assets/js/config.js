@@ -692,7 +692,9 @@ window.VMGSearchCore=(function coreFactory(){
 /* Immersive mobile navigation. Preserve the existing menu controller. */
 (function(){
  'use strict';
- if(!document.querySelector('link[href*="vmg-inset-mobile-nav.css"]')){var style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);}
+ // Reuse the pre-rendered stylesheet; older pages may still need the fallback.
+ var style=document.querySelector('link[href*="vmg-inset-mobile-nav.css"]');
+ if(!style){style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);}
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -765,20 +767,26 @@ window.VMGSearchCore=(function coreFactory(){
   // Hold the header before the legacy click handler changes scroll/header state.
   toggle.addEventListener('click',function(){
    if(mq.matches&&!nav.classList.contains('open'))hold(true);
+   // Even when a legacy handler declines the click, never retain a stale lock.
+   Promise.resolve().then(sync);
   },true);
   function sync(){
    var open=mq.matches&&nav.classList.contains('open');
    nav.inert=mq.matches&&!open;
    if(!mq.matches){
     clearTimeout(fallback);state('closed');hold(false);
+    nav.classList.remove('open');toggle.classList.remove('open');
+    document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');
     nav.style.removeProperty('--vmg-menu-locked-height');wasOpen=false;geometry();return;
    }
    if(open!==wasOpen){wasOpen=open;begin(open);}
+   else if(!open&&phase==='closed'){hold(false);}
    geometry();
   }
-  state('closed');measure(false);
-  style.addEventListener('load',function(){geometry();},{once:true});
+  // Install the logical-state observer regardless of stylesheet load timing.
   new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+  state('closed');measure(false);
+  if(style)style.addEventListener('load',geometry,{once:true});
   // Defend against older cached utility code recreating the moved brochure.
   new MutationObserver(function(){
    if(!mq.matches)return;
