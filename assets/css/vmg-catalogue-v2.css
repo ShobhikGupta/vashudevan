@@ -647,3 +647,22 @@ body>.vmg-track-status-rail{
  body>.vmg-c2-mega .vmg-c2-sheet-head>strong{grid-column:2;grid-row:1;text-align:center;justify-self:stretch;line-height:1.2;min-width:0}
  body>.vmg-c2-mega .vmg-c2-sheet-head>.vmg-c2-sheet-close{grid-column:3;grid-row:1;justify-self:end}
 }
+
+/* Inset separators do not add height, padding, or width to the approved desktop menus. */
+@media(min-width:992px){
+ body>.vmg-c2-small-menu>a.vmg-c2-descriptive-link:not(:last-child),
+ html body .site-header.vmg-econship-header #site-nav .submenu.vmg-c2-descriptive-submenu>li:not(:last-child)>a.vmg-c2-descriptive-link{position:relative}
+ body>.vmg-c2-small-menu>a.vmg-c2-descriptive-link:not(:last-child)::after,
+ html body .site-header.vmg-econship-header #site-nav .submenu.vmg-c2-descriptive-submenu>li:not(:last-child)>a.vmg-c2-descriptive-link::after{
+ content:"";display:block;position:absolute;inset:auto 12px 0;height:1px;background:#e8ebee;border:0;transform:none;pointer-events:none;
+ }
+}
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header.vmg-reveal-hold,
+ html body .site-header.vmg-econship-header.vmg-reveal-hold.vmg-footer-in-view:not(.vmg-menu-open){
+ top:0!important;transform:none!important;will-change:auto!important;transition:none!important;pointer-events:auto!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-page-navigation="true"]{
+ visibility:visible!important;clip-path:none!important;transition:none!important;pointer-events:none!important;
+ }
+}

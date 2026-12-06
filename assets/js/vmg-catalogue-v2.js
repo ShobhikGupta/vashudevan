@@ -443,7 +443,7 @@ const list=nav.querySelector(':scope > ul'),drill=el('div','vmg-mobile-drill');
   const rows=el('div','vmg-drill-links');
   submenu.querySelectorAll('a[href]').forEach(old=>{
    const name=old.dataset.vmgMenuName||old.textContent.trim();if(['Market page','Resources page','VMG Brochure'].includes(name))return;
-   const next=link('',old.getAttribute('href'));next.append(navCopy(name,true),c2Icon('navright'));if(old.target)next.target=old.target;if(old.rel)next.rel=old.rel;next.onclick=()=>{if(nav.classList.contains('open'))document.querySelector('.nav-toggle')?.click();};rows.append(next);
+   const next=link('',old.getAttribute('href'));next.append(navCopy(name,true),c2Icon('navright'));if(old.target)next.target=old.target;if(old.rel)next.rel=old.rel;next.onclick=e=>{if(!nav.classList.contains('open')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(next.href,location.href);if(u.pathname===location.pathname&&u.search===location.search&&u.hash)document.querySelector('.nav-toggle')?.click();};rows.append(next);
   });
   drill.append(rows);drill.hidden=false;list.inert=true;nav.classList.add('vmg-drill-active');drill.scrollTop=0;back.focus({preventScroll:true});
  },true);

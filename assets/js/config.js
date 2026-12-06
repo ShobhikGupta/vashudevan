@@ -129,8 +129,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-nav-refine', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261207-nav-refine', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-nav-compact', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261207-nav-compact', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
@@ -711,7 +711,7 @@ window.VMGSearchCore=(function coreFactory(){
   Array.from(list.children).forEach(function(n,i){n.style.setProperty('--vmg-menu-order',String(i));});
   // One visual lifecycle, independent of the legacy logical .open class.
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var phase='closed',fallback=0,frame=0;
+  var phase='closed',fallback=0,frame=0,navigating=false,navigationTimer=0;
   function state(next){phase=next;if(nav.dataset.vmgReveal!==next)nav.dataset.vmgReveal=next;}
   function hold(on){
    header.classList.toggle('vmg-reveal-hold',on);
@@ -740,8 +740,8 @@ window.VMGSearchCore=(function coreFactory(){
    if(brochure.parentElement!==footer)footer.appendChild(brochure);
    nav.querySelectorAll('.vmg-mobile-brochure-cta').forEach(function(a){if(a!==brochure)a.remove();});
    footer.hidden=false;
-   if(phase==='opening'||phase==='closing'||frame)return;
-   frame=requestAnimationFrame(function(){frame=0;if(phase==='open'||phase==='closed')measure(false);});
+   if(navigating||phase==='opening'||phase==='closing'||frame)return;
+   frame=requestAnimationFrame(function(){frame=0;if(!navigating&&(phase==='open'||phase==='closed'))measure(false);});
   }
   function finish(){
    clearTimeout(fallback);
@@ -775,7 +775,39 @@ window.VMGSearchCore=(function coreFactory(){
    // Even when a legacy handler declines the click, never retain a stale lock.
    Promise.resolve().then(sync);
   },true);
+  function releaseNavigation(){
+   clearTimeout(navigationTimer);
+   navigating=false;
+   delete nav.dataset.vmgPageNavigation;
+   nav.style.removeProperty('--vmg-menu-locked-height');
+  }
+  // Keep the open drawer fixed during an ordinary document navigation.
+  // Do not intercept the link or delay the browser's native navigation.
+  nav.addEventListener('click',function(e){
+   if(!mq.matches||!nav.classList.contains('open')||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   var a=e.target.closest('a[href]');
+   if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self')||a.matches('.vmg-mobile-desk,[aria-controls],[aria-haspopup]')||a.closest('li.has-submenu')&&a.parentElement.classList.contains('has-submenu'))return;
+   var u;try{u=new URL(a.href,location.href);}catch(_){return;}
+   if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||/\.pdf$/i.test(u.pathname))return;
+   if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return;
+   // Capture geometry before Safari changes its visual viewport.
+   hold(true);measure(true);navigating=true;
+   nav.dataset.vmgPageNavigation='true';
+   clearTimeout(navigationTimer);
+   // Recover if a handler cancels navigation or the browser does not leave.
+   navigationTimer=setTimeout(function(){releaseNavigation();sync();},2500);
+   Promise.resolve().then(function(){if(e.defaultPrevented&&navigating){releaseNavigation();sync();}});
+  },true);
+  window.addEventListener('pageshow',function(e){
+   if(e.persisted&&navigating){
+    releaseNavigation();
+    if(nav.classList.contains('open'))toggle.click();
+    else sync();
+   }
+  });
   function sync(){
+   if(navigating&&mq.matches)return;
+   if(navigating)releaseNavigation();
    var open=mq.matches&&nav.classList.contains('open');
    nav.inert=mq.matches&&!open;
    if(!mq.matches){

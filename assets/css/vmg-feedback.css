@@ -292,7 +292,9 @@ body.vmg-feedback-open .vmg-feedback-drawer { transform: translateX(0); opacity:
   }
   .vmg-feedback-drawer-header { padding-inline: 42px; }
   .vmg-feedback-title { font-size: 1.3rem; }
-  .vmg-feedback-rating-options { grid-template-columns: 1fr; }
+  .vmg-feedback-rating-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; }
+  .vmg-feedback-rating { min-width:0; min-height:48px; padding:8px 6px; gap:6px; font-size:.78rem; line-height:1.35; }
+  .vmg-feedback-rating svg { width:18px; height:18px; flex-basis:18px; }
   .vmg-feedback-submit-row { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .vmg-feedback-submit { width: auto; min-width: 180px; }
   .vmg-feedback-status { text-align: center; }
