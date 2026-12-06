@@ -1,11 +1,7 @@
 (function(){
-  var VMG_MATERIAL_URLS = {
-    aluminum: '/products/aluminium/', 'auto-scrap': '/products/auto-scrap/', brass: '/products/brass/', copper: '/products/copper/',
-    'copper-bearing': '/products/copper-bearing/', ferrous: '/products/ferrous/', lead: '/products/lead/',
-    'shredder-scrap': '/products/shredder-scrap/', 'stainless-steel': '/products/stainless-steel/', zinc: '/products/zinc/','silica-sand':'/products/minerals/silica-sand/','china-clay':'/products/minerals/china-clay/','quartz':'/products/minerals/quartz/','ball-clay':'/products/minerals/ball-clay/','m-sand':'/products/minerals/m-sand/'
-  };
-  function vmgMaterialUrl(slug) { return VMG_MATERIAL_URLS[slug] || '/products/'; }
+  function vmgMaterialUrl(product) { return product.url || '/products/'; }
   function loadCatalog() {
+    if(window.VMGSearchCore) return window.VMGSearchCore.loadProducts().then(function(products){return {products:products};}).catch(function(){return {products:[]};});
     try {
       if (window.__CATALOG__ && Array.isArray(window.__CATALOG__.products) && window.__CATALOG__.products.length) {
         return Promise.resolve(window.__CATALOG__);
@@ -90,7 +86,7 @@
       article.className = 'card product';
 
       var link = document.createElement('a');
-      link.href = vmgMaterialUrl(cat.slug);
+      link.href = vmgMaterialUrl(cat);
       link.setAttribute('aria-label', 'View ' + displayName + ' category');
 
       var figure = document.createElement('figure');
@@ -139,7 +135,7 @@
           subproductItem.className = 'subproduct-item';
           
           var subproductLink = document.createElement('a');
-          subproductLink.href = vmgMaterialUrl(cat.slug) + '#' + encodeURIComponent(subproduct.slug);
+          subproductLink.href = vmgMaterialUrl(cat) + '#' + encodeURIComponent(subproduct.slug);
           subproductLink.textContent = subproduct.name;
           subproductLink.className = 'subproduct-link';
           
@@ -230,7 +226,7 @@
     container.innerHTML = '';
 
     var pLink = document.createElement('a');
-    pLink.href = vmgMaterialUrl(product.slug);
+    pLink.href = vmgMaterialUrl(product);
     pLink.textContent = product.name;
 
     var sep = document.createElement('span');
@@ -285,7 +281,7 @@
           article.className = 'card product';
           
           var link = document.createElement('a');
-          link.href = vmgMaterialUrl(product.slug);
+          link.href = vmgMaterialUrl(product);
           link.setAttribute('aria-label', 'View ' + displayName + ' category');
           
           var figure = document.createElement('figure');

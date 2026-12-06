@@ -511,197 +511,218 @@
       "url": "/products/zinc/"
     },
     {
+      "slug": "ingots",
+      "name": "Ingots",
+      "icon": "/assets/img/vmg-header-logo.svg",
+      "subproducts": [
+        {
+          "slug": "aluminium-ingots",
+          "name": "Aluminium Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "aluminium-alloy-ingots",
+          "name": "Aluminium Alloy Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "copper-ingots",
+          "name": "Copper Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "brass-ingots",
+          "name": "Brass Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "zinc-ingots",
+          "name": "Zinc Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "lead-ingots",
+          "name": "Lead Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "stainless-steel-ingots",
+          "name": "Stainless Steel Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        },
+        {
+          "slug": "bronze-ingots",
+          "name": "Bronze Ingots",
+          "image": "/assets/img/vmg-header-logo.svg",
+          "specification": "Specifications on request",
+          "imageType": "VMG logo placeholder; material photograph pending permission"
+        }
+      ],
+      "division": "metals",
+      "url": "/products/ingots/"
+    },
+    {
       "slug": "silica-sand",
       "name": "Silica Sand",
       "division": "minerals",
       "url": "/products/minerals/silica-sand/",
-      "icon": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+      "icon": "/assets/img/products/minerals/silica-sand.png",
       "subproducts": [
         {
           "slug": "foundry-grade-sand",
           "name": "Foundry Grade Sand",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+          "image": "/assets/img/products/minerals/foundry-grade-sand.png",
           "specification": "35–80 mesh",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/foundry-grade-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Quartz_sand.jpg",
-          "imageCredit": "Hi-Res Images of Chemical Elements",
-          "imageLicense": "CC BY 3.0"
+          "fallbackImage": "/assets/img/products/minerals/foundry-grade-sand.svg"
         },
         {
           "slug": "construction-sand",
           "name": "Construction Sand",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_aggregate.jpg?width=640",
+          "image": "/assets/img/products/minerals/construction-sand.png",
           "specification": "Construction grade; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/construction-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Fine_aggregate.jpg",
-          "imageCredit": "Al Riaz Uddin",
-          "imageLicense": "CC BY-SA 4.0"
+          "fallbackImage": "/assets/img/products/minerals/construction-sand.svg"
         },
         {
           "slug": "glass-grade-sand",
           "name": "Glass Grade Sand",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Silica_Sand.jpg?width=640",
+          "image": "/assets/img/products/minerals/glass-grade-sand.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/glass-grade-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Silica_Sand.jpg",
-          "imageCredit": "Augustus Binu",
-          "imageLicense": "CC BY-SA 3.0"
+          "fallbackImage": "/assets/img/products/minerals/glass-grade-sand.svg"
         },
         {
           "slug": "wet-silica-sand",
           "name": "Wet Silica Sand",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+          "image": "/assets/img/products/minerals/wet-silica-sand.png",
           "specification": "Moisture specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/wet-silica-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Quartz_sand.jpg",
-          "imageCredit": "Hi-Res Images of Chemical Elements",
-          "imageLicense": "CC BY 3.0"
+          "fallbackImage": "/assets/img/products/minerals/wet-silica-sand.svg"
         },
         {
           "slug": "dry-silica-sand",
           "name": "Dry Silica Sand",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+          "image": "/assets/img/products/minerals/dry-silica-sand.png",
           "specification": "Dry supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/dry-silica-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Quartz_sand.jpg",
-          "imageCredit": "Hi-Res Images of Chemical Elements",
-          "imageLicense": "CC BY 3.0"
+          "fallbackImage": "/assets/img/products/minerals/dry-silica-sand.svg"
         },
         {
           "slug": "washed-silica-sand",
           "name": "Washed Silica Sand",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Silica_Sand.jpg?width=640",
+          "image": "/assets/img/products/minerals/washed-silica-sand.png",
           "specification": "Washed supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/washed-silica-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Silica_Sand.jpg",
-          "imageCredit": "Augustus Binu",
-          "imageLicense": "CC BY-SA 3.0"
+          "fallbackImage": "/assets/img/products/minerals/washed-silica-sand.svg"
         }
-      ],
-      "iconCredit": "Hi-Res Images of Chemical Elements"
+      ]
     },
     {
       "slug": "china-clay",
       "name": "China Clay (Kaolin)",
       "division": "minerals",
       "url": "/products/minerals/china-clay/",
-      "icon": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kaolin.jpg",
+      "icon": "/assets/img/products/minerals/china-clay-kutch.png",
       "subproducts": [
         {
           "slug": "china-clay-kutch",
           "name": "China Clay (Kaolin)",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kaolin.jpg",
+          "image": "/assets/img/products/minerals/china-clay-kutch.png",
           "specification": "Kutch specification; technical data on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/china-clay-kutch.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Kaolin.jpg",
-          "imageCredit": "USGS",
-          "imageLicense": "Public domain"
+          "fallbackImage": "/assets/img/products/minerals/china-clay-kutch.svg"
         },
         {
           "slug": "calcined-kaolin",
           "name": "Calcined Kaolin",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kaolin.jpg",
+          "image": "/assets/img/products/minerals/calcined-kaolin.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/calcined-kaolin.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Kaolin.jpg",
-          "imageCredit": "USGS",
-          "imageLicense": "Public domain"
+          "fallbackImage": "/assets/img/products/minerals/calcined-kaolin.svg"
         },
         {
           "slug": "hydrous-kaolin",
           "name": "Hydrous Kaolin",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kaolin.jpg",
+          "image": "/assets/img/products/minerals/hydrous-kaolin.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/hydrous-kaolin.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Kaolin.jpg",
-          "imageCredit": "USGS",
-          "imageLicense": "Public domain"
+          "fallbackImage": "/assets/img/products/minerals/hydrous-kaolin.svg"
         }
-      ],
-      "iconCredit": "USGS"
+      ]
     },
     {
       "slug": "quartz",
       "name": "Quartz",
       "division": "minerals",
       "url": "/products/minerals/quartz/",
-      "icon": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+      "icon": "/assets/img/products/minerals/quartz-sand.png",
       "subproducts": [
         {
           "slug": "quartz-sand",
           "name": "Quartz Sand",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quartz_sand.jpg",
+          "image": "/assets/img/products/minerals/quartz-sand.png",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/quartz-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Quartz_sand.jpg",
-          "imageCredit": "Hi-Res Images of Chemical Elements",
-          "imageLicense": "CC BY 3.0"
+          "fallbackImage": "/assets/img/products/minerals/quartz-sand.svg"
         },
         {
           "slug": "silica-flour",
           "name": "Silica Flour",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Silica_Sand.jpg?width=640",
+          "image": "/assets/img/products/minerals/silica-flour.png",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/silica-flour.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Silica_Sand.jpg",
-          "imageCredit": "Augustus Binu",
-          "imageLicense": "CC BY-SA 3.0"
+          "fallbackImage": "/assets/img/products/minerals/silica-flour.svg"
         }
-      ],
-      "iconCredit": "Hi-Res Images of Chemical Elements"
+      ]
     },
     {
       "slug": "ball-clay",
       "name": "Ball Clay",
       "division": "minerals",
       "url": "/products/minerals/ball-clay/",
-      "icon": "https://commons.wikimedia.org/wiki/Special:FilePath/2010-04-07_Purbeck_Ball_Clay_Mine.jpg?width=640",
+      "icon": "/assets/img/products/minerals/ball-clay.png",
       "subproducts": [
         {
           "slug": "ball-clay",
           "name": "Ball Clay",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2010-04-07_Purbeck_Ball_Clay_Mine.jpg?width=640",
+          "image": "/assets/img/products/minerals/ball-clay.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/ball-clay.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:2010-04-07_Purbeck_Ball_Clay_Mine.jpg",
-          "imageCredit": "Huligan0",
-          "imageLicense": "CC BY-SA 3.0"
+          "fallbackImage": "/assets/img/products/minerals/ball-clay.svg"
         }
-      ],
-      "iconCredit": "Huligan0"
+      ]
     },
     {
       "slug": "m-sand",
       "name": "Manufactured Sand (M-Sand)",
       "division": "minerals",
       "url": "/products/minerals/m-sand/",
-      "icon": "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_crushed_into_building_material.jpg?width=640",
+      "icon": "/assets/img/products/minerals/m-sand.png",
       "subproducts": [
         {
           "slug": "m-sand",
           "name": "Manufactured Sand (M-Sand)",
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_crushed_into_building_material.jpg?width=640",
+          "image": "/assets/img/products/minerals/m-sand.png",
           "specification": "Grading and specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/m-sand.svg",
-          "imageSource": "https://commons.wikimedia.org/wiki/File:Stone_crushed_into_building_material.jpg",
-          "imageCredit": "BogTar201213",
-          "imageLicense": "CC BY-SA 4.0"
+          "fallbackImage": "/assets/img/products/minerals/m-sand.svg"
         }
-      ],
-      "iconCredit": "BogTar201213"
+      ]
     }
   ],
   "divisions": [

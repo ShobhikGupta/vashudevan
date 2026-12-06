@@ -985,8 +985,6 @@
     const PAGE_SIZE=20;
     let visibleLimit=PAGE_SIZE;
     if(!input||!grid)return;
-    const urls={aluminum:'/products/aluminium/','auto-scrap':'/products/auto-scrap/',brass:'/products/brass/',copper:'/products/copper/','copper-bearing':'/products/copper-bearing/',ferrous:'/products/ferrous/',lead:'/products/lead/','shredder-scrap':'/products/shredder-scrap/','stainless-steel':'/products/stainless-steel/',zinc:'/products/zinc/','silica-sand':'/products/minerals/silica-sand/','china-clay':'/products/minerals/china-clay/','quartz':'/products/minerals/quartz/','ball-clay':'/products/minerals/ball-clay/','m-sand':'/products/minerals/m-sand/'};
-    const materialPageUrl=slug=>urls[slug]||'/products/';
     const normalize=value=>window.VMGSearchCore?window.VMGSearchCore.normalize(value):String(value||'').toLowerCase().replace(/aluminium/g,'aluminum').replace(/[^a-z0-9]+/g,' ').trim();
     const score=(name,slug,term)=>{
       if(window.VMGSearchCore)return Math.min(window.VMGSearchCore.rank(name,term),window.VMGSearchCore.rank(slug,term));
@@ -1014,7 +1012,7 @@
       if(focus)(isProducts?productsTab:categoriesTab)?.focus();
     };
     const makeCategoryRow=product=>{
-      const link=document.createElement('a');link.className='vmg-matching-category-card';link.href=materialPageUrl(product.slug);
+      const link=document.createElement('a');link.className='vmg-matching-category-card';link.href=product.url||'/products/';
       const img=document.createElement('img');img.src=product.icon||'';img.alt='';img.loading='lazy';img.decoding='async';
       const copy=document.createElement('span');copy.className='vmg-matching-category-copy';
       const eyebrow=document.createElement('small');eyebrow.textContent='Matching Category';
@@ -1165,7 +1163,7 @@
           const title=menu.querySelector('.vmg-browse-header strong');
           const n=menu.querySelector('.vmg-browse-header span');
           if(title)title.textContent='Browse material categories';
-          if(n)n.textContent='10 categories';
+          if(n)n.textContent=(data?.length||parentCards().length)+' categories';
         }
       });
       document.addEventListener('pointerdown',event=>{
