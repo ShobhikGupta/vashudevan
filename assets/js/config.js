@@ -15,7 +15,7 @@ window.VMGSearchCore=(function coreFactory(){
  }
  const materialURL=(p,s)=>'/products/?division='+encodeURIComponent(p.division)+'&view=catalogue#'+encodeURIComponent('material-'+p.slug+'-'+s.slug);
  let cache=null,pending=null;
- function loadProducts(){if(cache)return Promise.resolve(cache);if(pending)return pending;pending=fetch('/assets/data/products.json?v=20261207-catalogue3',{credentials:'same-origin',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(d=>{if(!Array.isArray(d.products)||!d.products.length)throw Error('Invalid catalogue');return cache=d.products;}).catch(e=>{pending=null;throw e});return pending;}
+ function loadProducts(){if(cache)return Promise.resolve(cache);if(pending)return pending;pending=fetch('/assets/data/products.json?v=20261207-catalogue4',{credentials:'same-origin',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(d=>{if(!Array.isArray(d.products)||!d.products.length)throw Error('Invalid catalogue');return cache=d.products;}).catch(e=>{pending=null;throw e});return pending;}
  const metals=['6063 Extrusions (TOTO)','6061 Truck Wheels (TROMA)','Used Beverage Cans (TALDON) (UBC)','Aluminum Extrusions (TATA)','#1 Copper (BERRY/CANDY)','Bare Bright Wire (BARLEY)','HMS 1 & 2','304 Solids (SABOT)','Yellow Brass (HONEY)','ZORBA'];
  const minerals=['Foundry Grade Silica Sand','Glass Grade Silica Sand','China Clay (Kaolin)','M-Sand','Quartz Sand','Washed Silica Sand'];
  const examples={metals,minerals,all:[metals[0],metals[1],minerals[0],metals[4],minerals[1],metals[2],metals[3],minerals[2],...metals.slice(5),...minerals.slice(3)]};
