@@ -611,8 +611,13 @@ window.VMGSearchCore=(function coreFactory(){
     var header = document.querySelector('.site-header.vmg-econship-header');
     if (!header) return;
     header.querySelectorAll('.site-nav > ul > li > a').forEach(function (link) {
-      if (link.children.length || link.querySelector('.vmg-nav-roll-window')) return;
-      var label = link.textContent.trim();
+      if (link.querySelector('.vmg-nav-roll-window')) return;
+      // Wrap only the direct label text; pre-rendered chevrons and counts
+      // belong to the existing navigation controllers and must stay intact.
+      var labelNodes = Array.from(link.childNodes).filter(function (node) {
+        return node.nodeType === 3 && node.textContent.trim();
+      });
+      var label = labelNodes.map(function (node) { return node.textContent.trim(); }).join(' ');
       if (!label) return;
       var viewport = document.createElement('span');
       viewport.className = 'vmg-nav-roll-window';
@@ -621,7 +626,8 @@ window.VMGSearchCore=(function coreFactory(){
       track.textContent = label;
       track.setAttribute('data-roll-label', label);
       viewport.appendChild(track);
-      link.replaceChildren(viewport);
+      link.insertBefore(viewport, labelNodes[0]);
+      labelNodes.forEach(function (node) { node.remove(); });
       if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', label);
     });
     function enhanceSearchTitle() {
