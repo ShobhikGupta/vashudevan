@@ -590,3 +590,18 @@ html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-re
 }
 @media(max-width:991px){.vmg-c2-desktop-shade{display:none!important}}
 @media(min-width:992px) and (prefers-reduced-motion:reduce){body>.vmg-c2-desktop-shade{transition:none!important}body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:none!important}}
+
+/* A brief, non-interactive desktop-only overflow hint; no grid row or page layout changes. */
+.vmg-c2-scroll-hint{display:none}
+@media(min-width:992px){
+ body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){
+  display:block;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;
+  width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;
+  border:1px solid rgba(223,229,236,.96);border-left:3px solid var(--vmg-copper-500,#b87943);
+  border-radius:var(--vmg-radius-md,8px);background:#fff;color:var(--vmg-navy-900,#0a1728);
+  box-shadow:0 5px 16px rgba(10,23,40,.18);font-size:12px;font-weight:600;line-height:1.4;
+  text-align:center;pointer-events:none;animation:vmgC2ScrollHintIn 140ms ease both;
+ }
+ @keyframes vmgC2ScrollHintIn{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){animation:none}}
