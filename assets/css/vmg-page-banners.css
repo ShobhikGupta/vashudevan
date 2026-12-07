@@ -71,3 +71,20 @@ body.vmg-c2-explorer .page-hero.vmg-image-banner.vmg-reference-banner>.container
   background-image:linear-gradient(270deg,rgba(255,255,255,.34),rgba(255,255,255,.60) 24%,rgba(255,255,255,.82) 58%,rgba(255,255,255,.94) 85%,#fff),var(--vmg-banner-image)!important;
  }
 }
+
+/* Products only: reveal more of the existing panorama while keeping its
+   center light for legible text and preserving the shared banner geometry. */
+@media(min-width:1351px){
+ body .page .page-hero.vmg-image-banner.vmg-reference-banner.vmg-products-banner,
+ body.vmg-c2-explorer .page-hero.vmg-image-banner.vmg-reference-banner.vmg-products-banner{
+  background-image:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.75) 30%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.75) 70%,rgba(255,255,255,.08)),var(--vmg-banner-image)!important;
+ }
+}
+@media(min-width:768px) and (max-width:1350px){
+ .page-hero.vmg-image-banner.vmg-reference-banner.vmg-products-banner::before{
+  background-image:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.44) 35%,rgba(255,255,255,.78) 62%,rgba(255,255,255,.92) 84%,#fff),var(--vmg-banner-image)!important;
+ }
+ .page-hero.vmg-image-banner.vmg-reference-banner.vmg-products-banner::after{
+  background-image:linear-gradient(270deg,rgba(255,255,255,.08),rgba(255,255,255,.44) 35%,rgba(255,255,255,.78) 62%,rgba(255,255,255,.92) 84%,#fff),var(--vmg-banner-image)!important;
+ }
+}

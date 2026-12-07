@@ -19,7 +19,7 @@ function data(){return core.loadProducts();}
 function picture(p,s){const im=el('img');const candidates=[s?.image,s?.fallbackImage,p.icon,...(p.subproducts||[]).flatMap(x=>[x.image,x.fallbackImage])].filter((x,i,a)=>typeof x==='string'&&x.trim()&&a.indexOf(x)===i);let attempt=0,retried=false;im.alt=(s?s.name:title(p))+((p.division==='minerals'||p.slug==='ingots')?' — representative reference image':'');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{if(!retried&&candidates[attempt]){retried=true;const u=new URL(candidates[attempt],location.href);if(u.origin===location.origin){u.searchParams.set('vmg-retry','1');im.src=u.href;return;}}retried=false;attempt++;if(candidates[attempt])im.src=candidates[attempt];else{im.removeAttribute('src');im.style.visibility='hidden';}});if(candidates.length)im.src=candidates[0];return im;}
 function credit(s){if(!s.imageSource)return null;const a=link('Reference photo · '+s.imageCredit,s.imageSource,'vmg-c2-credit');a.target='_blank';a.rel='noopener noreferrer';a.title=s.imageLicense+' — source and licence';return a;}
 function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
-function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');copy.append(el('strong',null,title(p)),el('small',null,p.subproducts.length+' material'+(p.subproducts.length===1?'':'s')+' →'));a.append(copy);return a;}
+function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');const caption=el('small','vmg-c2-category-caption',p.subproducts.length+' material'+(p.subproducts.length===1?'':'s'));caption.append(c2Icon('right'));copy.append(el('strong',null,title(p)),caption);a.append(copy);return a;}
 function initCatalogue(all){
  const root=document.getElementById('vmg-catalogue-v2');if(!root)return;
  const scope=document.body.dataset.vmgCatalogueScope||'all',fixed=all.find(p=>p.slug===scope);
@@ -256,9 +256,11 @@ function initCatalogue(all){
    const browse=button('','vmg-c2-browse');browse.setAttribute('aria-label','Browse all categories');browse.append(c2Icon('list'));browse.onclick=openDrawer;pills.append(browse);
    groups.forEach(p=>{const b=button(title(p)+' ('+p.subproducts.length+')','vmg-c2-pill');b.dataset.category=p.slug;b.setAttribute('aria-pressed',String(p===selected));b.onclick=()=>select(p,null);pills.append(b);});
    buildNav(sidebar,false);
+   let previousDivision='';
    groups.forEach(p=>{
     const group=el('section','vmg-c2-group');group.id='category-'+p.slug;group.dataset.category=p.slug;
-    const gh=el('div','vmg-c2-group-head'),name=el('h2','vmg-c2-group-name',title(p));gh.append(name);if(!fixed)gh.append(c2Arrow('View category',p.url,'vmg-c2-all'));
+    if(!fixed&&division==='all'&&previousDivision!==p.division){group.append(el('h2','vmg-c2-catalogue-division',divName(p)));previousDivision=p.division;}
+    const gh=el('div','vmg-c2-group-head'),name=el(!fixed&&division==='all'?'h3':'h2','vmg-c2-group-name',title(p));gh.append(name);if(!fixed)gh.append(c2Arrow('View category',p.url,'vmg-c2-all'));
     group.append(gh,el('p','vmg-c2-group-desc',p.subproducts.length+' material'+(p.subproducts.length===1?'':'s')+(p.division==='minerals'?' · Industrial minerals':' · Recyclable metals')));
     const cards=el('div','vmg-c2-material-grid');
     p.subproducts.forEach(s=>{const card=material(p,s,scope);if(!fixed){if(!s.specification)card.querySelector('.vmg-c2-spec')?.remove();const h=card.querySelector('h3');h.replaceChildren(link(s.name,urlFor(p,s),'vmg-c2-name-link'));}cards.append(card);});

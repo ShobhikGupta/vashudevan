@@ -691,3 +691,45 @@ body>.vmg-track-status-rail{
   flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;
  }
 }
+
+/* Catalogue visual refinement. Existing responsive column counts, container
+   edges, image ratios, sticky layout and interactive controllers are retained. */
+#vmg-catalogue-v2 .vmg-c2-catalogue-division{
+ display:flex;align-items:center;gap:12px;
+ margin:0 0 18px!important;padding:0 0 10px;
+ font:800 clamp(22px,2vw,27px)/1.25 Manrope,Arial,sans-serif!important;
+ color:#0a1728;text-align:left!important;letter-spacing:-.02em;
+ border-bottom:1px solid #dfe4e9;
+}
+#vmg-catalogue-v2 .vmg-c2-catalogue-division::before{
+ content:"";display:block;width:3px;height:21px;flex:0 0 3px;background:#b87943;border-radius:1px;
+}
+#vmg-catalogue-v2 .vmg-c2-material-grid,
+#vmg-catalogue-v2 .vmg-c2-parent-grid{align-items:stretch;min-width:0}
+#vmg-catalogue-v2 .vmg-c2-material,
+#vmg-catalogue-v2 .vmg-c2-category{box-sizing:border-box;align-self:stretch}
+#vmg-catalogue-v2 .vmg-c2-image,
+#vmg-catalogue-v2 .vmg-c2-category>img{flex:0 0 auto}
+#vmg-catalogue-v2 .vmg-c2-copy{min-width:0}
+#vmg-catalogue-v2 .vmg-c2-actions{align-items:stretch}
+#vmg-catalogue-v2 .vmg-c2-actions>a{box-sizing:border-box;min-width:0}
+#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-side-label{
+ color:#8f592f;letter-spacing:.085em;font-weight:750;
+}
+#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-cat{font-weight:700}
+#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-cat small{flex:0 0 auto;text-align:right}
+#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a{
+ padding-left:15px;overflow-wrap:anywhere;
+}
+#vmg-catalogue-v2 .vmg-c2-category>div{flex:1;min-width:0}
+#vmg-catalogue-v2 .vmg-c2-category strong{font-weight:750;line-height:1.4}
+#vmg-catalogue-v2 .vmg-c2-category-caption{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;
+}
+#vmg-catalogue-v2 .vmg-c2-category-caption .vmg-c2-icon{color:#a36939;width:14px;height:14px;flex:0 0 14px}
+@media(min-width:992px){
+ #vmg-catalogue-v2 .vmg-c2-category strong{font-size:15px}
+}
+@media(max-width:991px){
+ #vmg-catalogue-v2 .vmg-c2-catalogue-division{margin-bottom:14px!important;padding-bottom:8px}
+}
