@@ -6,7 +6,8 @@
   if (!form || !countryPhone || form.dataset.vmgV2Bound === 'true') return;
   form.dataset.vmgV2Bound = 'true';
 
-  var PREVIEW_HOST = 'deploy-preview-12--exquisite-hotteok-531d58.netlify.app';
+  var PREVIEW_HOST = 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev';
+  function isPreview(){ return [PREVIEW_HOST,'localhost','127.0.0.1'].indexOf(window.location.hostname)!==-1; }
   var PREVIEW_SITEKEY = '1x00000000000000000000AA';
   var MAX_FILES = 10;
   var MAX_TOTAL = 25 * 1024 * 1024;
@@ -282,7 +283,7 @@
   function renderTurnstile() {
     if (!turnstileHost || turnstileWidgetId !== null) return;
     if (!window.turnstile || typeof window.turnstile.render !== 'function') { window.setTimeout(renderTurnstile, 120); return; }
-    var preview = window.location.hostname === PREVIEW_HOST || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    var preview = isPreview();
     var sitekey = preview ? PREVIEW_SITEKEY : ((window.AppConfig && window.AppConfig.turnstileSiteKey) || '');
     if (!sitekey) { turnstileErrorSet('Security verification is not configured yet.'); return; }
     var options = {
@@ -314,6 +315,89 @@
     general: ['I would like to learn more about VMG.', 'Please contact me about your services.', 'I have a general enquiry about recyclable metals.']
   };
   var messageFieldWrapper = fields.message.closest('.form-field');
+  var params = new URLSearchParams(location.search);
+  var materialContext = null, catalogueMaterials = [];
+  var contextPanel = document.createElement('div');
+  contextPanel.className = 'vmg-enquiry-context';
+  contextPanel.hidden = true;
+  var contextSummary = document.createElement('div');
+  contextSummary.className = 'vmg-enquiry-summary';
+  contextSummary.setAttribute('aria-live','polite');
+  var materialField = document.createElement('div');
+  materialField.className = 'form-field full-width';
+  materialField.innerHTML = '<label for="vmg-enquiry-material">Material</label><input id="vmg-enquiry-material" maxlength="180" list="vmg-enquiry-materials" placeholder="Search materials or enter a requirement" autocomplete="off"><datalist id="vmg-enquiry-materials"></datalist>';
+  var materialInput = materialField.querySelector('input'), materialList=materialField.querySelector('datalist');
+  materialInput.value=(params.get('material')||'').slice(0,180);
+  var structured = document.createElement('div');
+  structured.className='form-row';
+  structured.innerHTML='<div class="form-field"><label for="vmg-enquiry-quantity">Quantity (MT)</label><input id="vmg-enquiry-quantity" type="number" min="0.001" step="any" inputmode="decimal" aria-describedby="vmg-enquiry-quantity-error"><span class="error" id="vmg-enquiry-quantity-error" aria-live="polite"></span></div><div class="form-field"><label for="vmg-enquiry-location">Delivery destination</label><input id="vmg-enquiry-location" maxlength="180" placeholder="City or port"></div><div class="form-field"><label for="vmg-enquiry-frequency">Frequency</label><select id="vmg-enquiry-frequency"><option value="">Select frequency</option><option value="One-time">One-time</option><option value="Regular">Regular</option><option value="Not decided">Not decided</option></select></div>';
+  var quantity=structured.querySelector('input[type=number]'), tradeLocation=structured.querySelector('#vmg-enquiry-location'), frequency=structured.querySelector('select');
+  contextPanel.appendChild(materialField);contextPanel.appendChild(structured);
+  form.insertBefore(contextPanel,messageFieldWrapper);
+  form.querySelector('.form-header').appendChild(contextSummary);
+  function tradeType(){return fields.type.value==='buyer'||fields.type.value==='seller';}
+  function syncContext(){
+    contextPanel.hidden=!tradeType();
+    var selected=materialInput.value.trim(), matches=catalogueMaterials.filter(function(m){return m.name.toLowerCase()===selected.toLowerCase();});
+    materialContext=matches.length===1?matches[0]:matches.find(function(m){return m.category.toLowerCase()===(params.get('category')||'').toLowerCase();})||null;
+    contextSummary.replaceChildren();
+    contextSummary.hidden=!tradeType()||!selected;
+    if(!contextSummary.hidden){
+      var name=document.createElement('strong');name.textContent='Selected material: '+selected;contextSummary.appendChild(name);
+      if(materialContext){var details=document.createElement('div');details.textContent=materialContext.division+' / '+materialContext.category;contextSummary.appendChild(details);
+      if(materialContext.specification){var spec=document.createElement('small');spec.textContent=materialContext.specification;contextSummary.appendChild(spec);}}
+    }
+    structured.querySelector('label[for="vmg-enquiry-location"]').textContent=fields.type.value==='seller'?'Loading location':'Delivery destination';
+    structured.querySelector('label[for="vmg-enquiry-frequency"]').textContent=fields.type.value==='seller'?'Availability frequency':'Requirement frequency';
+  }
+  function loadMaterialContext(){
+    var core=window.VMGSearchCore;
+    var data=core&&typeof core.loadProducts==='function'?core.loadProducts():fetch('/assets/data/products.json').then(function(r){if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(function(j){return j.products;});
+    Promise.resolve(data).then(function(products){
+      catalogueMaterials=products.flatMap(function(p){return (p.subproducts||[]).map(function(m){return {name:m.name,category:p.slug==='aluminum'?'Aluminium':p.name,division:p.division==='minerals'?'Minerals':'Metals',slug:p.slug,specification:m.specification};});});
+      catalogueMaterials.forEach(function(m){var o=document.createElement('option');o.value=m.name;o.label=m.division+' / '+m.category;materialList.appendChild(o);});
+      syncContext();syncMessageGuidance();
+    }).catch(function(){syncContext();});
+  }
+  materialInput.addEventListener('change',function(){syncContext();syncMessageGuidance();});
+  quantity.addEventListener('input',function(){if(quantity.validity.valid)valid(quantity);});
+  function contextualPresets(type){
+    if(!tradeType())return MESSAGE_PRESETS[type]||[];
+    var seller=type==='seller',m=materialContext, mineral=m&&m.division==='Minerals', key=m?(m.slug+' '+m.name).toLowerCase():'';
+    var common=seller?['Offered price and currency:','Delivery terms:','Shipment readiness:']:['Required delivery date:','Delivery terms:'];
+    var specific=[];
+    if(mineral){
+      specific=seller?['Material grade:','Mesh / particle size:','Chemical composition:','Moisture content:','Source or origin:','Packaging:']:['Intended application:','Mesh / particle size:','Required chemical specifications:','Moisture requirement:','Packaging requirement:'];
+      if(/foundry/.test(key))specific.push('AFS GFN (if required):','SiO₂ (%):');
+      if(/glass/.test(key))specific.push('Fe₂O₃ (ppm):','SiO₂ (%):');
+      if(/china clay|kaolin/.test(key))specific.push('Whiteness:');
+      if(/silica/.test(key))specific.push('SiO₂ (%):');
+      if(/quartz/.test(key))specific.push('Purity:','Iron content:');
+      if(/ball clay/.test(key))specific.push('Plasticity:');
+      if(/m-sand|manufactured sand/.test(key))specific.push('Grading:');
+    }else{
+      specific=seller?['Grade and composition:','Material condition:','Contamination:','Country of origin:']:['Required grade or specifications:'];
+      if(/aluminum|aluminium|brass|ingots/.test(key))specific.push('Alloy composition:');
+      if(/ingots/.test(key))specific.push('Purity:');
+      if(/copper/.test(key))specific.push('Copper content:');
+      if(/ferrous/.test(key))specific.push('Dimensions:');
+      if(/stainless/.test(key))specific.push('Stainless steel grade (e.g. 304 or 316):');
+    }
+    if(!m)specific=['Material grade or specifications:','Material application or condition:'];
+    return Array.from(new Set(specific.concat(common)));
+  }
+  function enquiryMessage(){
+    var message=fields.message.value.trim();
+    if(!tradeType())return fields.type.value==='callback'&&!message?'Callback requested. Please contact me using the phone number provided.':message;
+    var lines=[];
+    if(materialInput.value.trim())lines.push('Material: '+materialInput.value.trim());
+    if(materialContext)lines.push('Division / category: '+materialContext.division+' / '+materialContext.category);
+    if(quantity.value)lines.push('Quantity (MT): '+quantity.value);
+    if(tradeLocation.value.trim())lines.push((fields.type.value==='seller'?'Loading location: ':'Delivery destination: ')+tradeLocation.value.trim());
+    if(frequency.value)lines.push('Frequency: '+frequency.value);
+    if(message)lines.push(message);
+    return lines.join('\n');
+  }
   var messageLabel = form.querySelector('label[for="message"]');
 
   // Keep the native textarea exactly where the original form expects it.
@@ -393,17 +477,21 @@
 
   function syncMessageGuidance() {
     var type = fields.type.value;
+    if(!submitting)submit.textContent=tradeType()?'Submit Quote Request':'Submit';
     var callback = type === 'callback';
     fields.message.required = !callback;
     fields.message.minLength = callback ? 0 : 10;
-    if (messageLabel) messageLabel.textContent = callback ? 'Message (optional)' : 'Message *';
+    if (messageLabel) messageLabel.textContent = callback ? 'Message (optional)' : tradeType() ? 'Message / Technical requirements' : 'Message *';
+    fields.message.required=!callback&&!tradeType();
+    fields.message.minLength=callback||tradeType()?0:10;
     fields.message.placeholder = callback ? 'Optional: preferred callback time or topic' : 'Type your query here...';
     messageHint.hidden = !callback;
     messageHint.textContent = callback ? 'We can call you using the contact number above. No message is required.' : '';
 
     closeRecommendations(false);
     messageSuggestions.replaceChildren();
-    var presets = MESSAGE_PRESETS[type] || [];
+    syncContext();
+    var presets = contextualPresets(type);
     recommendationsToggle.disabled = !presets.length;
     recommendationsToggle.title = presets.length ? 'Choose a suggested message' : 'Choose an enquiry type first';
     presets.forEach(function (copy) {
@@ -412,7 +500,11 @@
       option.className = 'vmg-message-preset';
       option.textContent = copy;
       option.addEventListener('click', function () {
-        fields.message.value = copy;
+        var existing=fields.message.value;
+        if(!existing.split('\n').some(function(line){return line.trim()===copy.trim()||line.trim().startsWith(copy.trim());})){
+          var next=existing.trimEnd()+(existing.trim()?'\n':'')+copy;
+          if(next.length<=3000)fields.message.value=next;
+        }
         fields.message.dispatchEvent(new Event('input', { bubbles: true }));
         closeRecommendations(false);
         fields.message.focus();
@@ -447,7 +539,8 @@
     else valid(fields.phone);
     if (org.length > 120) { invalid(fields.organization, 'Organization must be 120 characters or fewer.'); ok=false; } else valid(fields.organization);
     if (TYPE_VALUES.indexOf(fields.type.value) === -1) { invalid(fields.type, 'Please select an enquiry type.'); ok=false; } else valid(fields.type);
-    if ((!message && fields.type.value !== 'callback') || (message && message.length < 10) || message.length > 3000) { invalid(fields.message, fields.type.value === 'callback' ? 'Please enter at least 10 characters if you add a message.' : 'Please enter a message between 10 and 3000 characters.'); ok=false; } else valid(fields.message);
+    if(tradeType() && quantity.value && (!quantity.validity.valid || Number(quantity.value)<=0)){invalid(quantity,'Enter a positive quantity in MT.');ok=false;}else valid(quantity);
+    if ((enquiryMessage().length < 10 && fields.type.value !== 'callback') || (!tradeType() && message && message.length < 10) || enquiryMessage().length > 3000) { invalid(fields.message, fields.type.value === 'callback' ? 'Please enter at least 10 characters if you add a message.' : 'Please enter a message between 10 and 3000 characters.'); ok=false; } else valid(fields.message);
     if (!fields.privacy.checked) { invalid(fields.privacy, 'Please accept the privacy policy to continue.'); ok=false; } else valid(fields.privacy);
     if (!turnstileToken) { turnstileErrorSet('Please complete the security verification and try again.'); ok=false; } else turnstileErrorClear();
     return ok;
@@ -468,7 +561,7 @@
         phoneDialCode:parts.dialCode, phoneNational:parts.national, phoneDisplay:parts.display, 'PHONE NUMBER':parts.display,
         email:fields.email.value.trim(), mailId:fields.email.value.trim(), country:countryName(), Country:countryName(),
         countryIso2:(selectedCountry() || {}).iso2 || '', organization:fields.organization.value.trim(),
-        type:fields.type.value, message:(fields.type.value === 'callback' && !fields.message.value.trim() ? 'Callback requested. Please contact me using the phone number provided.' : fields.message.value.trim()), privacy:true,
+        type:fields.type.value, message:enquiryMessage(), privacy:true,
         attachments:attachments, attachmentCount:attachments.length,
         website:fields.honeypot ? fields.honeypot.value : '', formStartedAt:Number(fields.startedAt.value || startedAt),
         submittedAt:new Date().toISOString(), page:window.location.href, 'cf-turnstile-response':turnstileToken
@@ -477,9 +570,12 @@
   }
 
   function send(data) {
-    var endpoint = (window.AppConfig && (window.AppConfig.contactEndpoint || window.AppConfig.googleScriptUrl)) || '';
+    var config=window.AppConfig || {};
+    // Preview dummy tokens must never reach the production business workflow.
+    if(isPreview() && (!config.contactPreviewEndpoint || config.contactPreviewSecurityReady !== true)) return Promise.reject(new Error('Preview submission is unavailable until an isolated, server-validated test endpoint is configured. Your information has been retained.'));
+    var endpoint = isPreview() ? config.contactPreviewEndpoint : (config.contactEndpoint || config.googleScriptUrl || '');
     if (!endpoint) return Promise.reject(new Error('Submission endpoint is not configured.'));
-    if (!(window.AppConfig && window.AppConfig.contactSecurityReady === true)) return Promise.reject(new Error('Server-side security and attachment handling are not deployed yet.'));
+    if (!isPreview() && config.contactSecurityReady !== true) return Promise.reject(new Error('Server-side security and attachment handling are not deployed yet.'));
     return fetch(endpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'}, body:JSON.stringify(data) }).then(function (response) {
       if (!response.ok) throw new Error('The server could not accept your message.');
       return response.json().catch(function () { return {}; });
@@ -496,6 +592,7 @@
     fields.country.value = 'india'; fields.phone.value = ''; phoneConflict = false; syncCountry();
     fields.country.dispatchEvent(new Event('change', { bubbles:true }));
     fields.type.value = ''; fields.type.dispatchEvent(new Event('change', { bubbles:true }));
+    materialInput.value='';materialContext=null;syncContext();
     resetTurnstile();
   }
 
@@ -516,6 +613,7 @@
   fields.message.addEventListener('input', function(){ var n=this.value.trim().length; if((n===0&&fields.type.value==='callback')||(n>=10&&n<=3000)) valid(this); });
   fields.type.addEventListener('change', function(){ if(TYPE_VALUES.indexOf(this.value)!==-1) valid(this); syncMessageGuidance(); valid(fields.message); });
   syncMessageGuidance();
+  loadMaterialContext();
   fields.privacy.addEventListener('change', function(){ if(this.checked) valid(this); });
   attachmentPicker.addEventListener('click', function(){ fields.attachments.click(); });
   fields.attachments.addEventListener('change', function(){ addAttachments(this.files); });
@@ -526,12 +624,13 @@
     showResult('', '');
     if (!validateAll()) {
       setSubmitState('error'); showResult('Please correct the highlighted fields.', 'error');
+      var first=form.querySelector('[aria-invalid="true"]')||turnstileHost; if(first){var custom=customSelect(first);var focus=custom&&custom.querySelector('button')||first;focus.scrollIntoView({block:'center'});focus.focus({preventScroll:true});}
       window.setTimeout(function(){ setSubmitState('idle'); }, 280); return;
     }
     submitting = true; setSubmitState('loading'); showResult('Sending your message securely…', 'submitting');
     payload().then(send).then(function(){
       setSubmitState('success'); showResult('Thank you! Your message has been sent.', 'success'); resetSuccess();
-      window.setTimeout(function(){ setSubmitState('idle'); showResult('', ''); }, 1800);
+      window.setTimeout(function(){ setSubmitState('idle'); }, 1800);
     }).catch(function(error){
       setSubmitState('error'); showResult(error && error.message ? error.message : 'Unable to send your message. Please try again.', 'error');
       resetTurnstile(); window.setTimeout(function(){ setSubmitState('idle'); }, 280);
