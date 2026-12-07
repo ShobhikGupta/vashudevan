@@ -184,12 +184,12 @@ function initCatalogue(all){
    host.scrollTo({top:Math.max(0,top),behavior:reduced()?'auto':'smooth'});
   }
  }
- function markMaterial(id){
+ function markMaterial(id,persist=true){
   if(materialId===id)return;materialId=id;
   [sidebar,drawerBody].forEach(host=>host.querySelectorAll('[data-material]').forEach(a=>{const yes=a.dataset.material===id;a.classList.toggle('is-material-active',yes);if(yes)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}));
-  save();
+  if(persist)save();
  }
- function setActive(slug,force=false){
+ function setActive(slug,force=false,persist=true){
   if(!force&&active===slug)return;active=slug;
   pills.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===slug)));
   [sidebar,drawerBody].forEach(host=>{
@@ -201,22 +201,35 @@ function initCatalogue(all){
   });
   alignPill(force);
   const row=Array.from(sidebar.querySelectorAll('.vmg-c2-explorer-item')).find(n=>n.dataset.category===slug)?.querySelector('.vmg-c2-explorer-row');
-  revealIn(sidebar,row);save();
+  if(persist){revealIn(sidebar,row);save();}
  }
- // A delegated desktop hover listener: no mousemove polling, storage writes or page scrolling.
- let hoveredCard=null,hoveredLink=null;
- function clearMaterialHover(){if(hoveredLink)hoveredLink.classList.remove('is-material-hover');hoveredCard=null;hoveredLink=null;}
+ // Desktop pointer takes priority over scroll selection without moving the page.
+ // Reuse the existing category expansion and single active material state.
+ let hoveredTarget=null;
+ function clearMaterialHover(){if(!hoveredTarget)return;hoveredTarget=null;schedule();}
  content.addEventListener('pointerover',e=>{
   if(e.pointerType!=='mouse'||mobile.matches||collapsed||view!=='catalogue'||fixed)return;
-  const card=e.target.closest('.vmg-c2-material');if(!card){clearMaterialHover();return;}if(card===hoveredCard)return;
-  clearMaterialHover();hoveredCard=card;
-  hoveredLink=sidebar.querySelector('[data-material="'+CSS.escape(card.id)+'"]');
-  // Reveal only inside the existing sidebar. Never scroll the main document.
-  if(hoveredLink&&!hoveredLink.closest('[hidden]')){hoveredLink.classList.add('is-material-hover');revealIn(sidebar,hoveredLink);}
+  const group=e.target.closest('.vmg-c2-group');
+  const card=e.target.closest('.vmg-c2-material');
+  const target=card||e.target.closest('.vmg-c2-category-header');
+  if(!group||!target){clearMaterialHover();return;}
+  if(target===hoveredTarget)return;
+  hoveredTarget=target;
+  const slug=group.dataset.category;
+  setActive(slug,false,false);
+  markMaterial(card?card.id:'',false);
+  const item=sidebar.querySelector('.vmg-c2-explorer-item[data-category="'+CSS.escape(slug)+'"]');
+  if(!item)return;
+  const list=item.querySelector('.vmg-c2-explorer-materials');
+  if(list.hidden){list.hidden=false;item.querySelector('.vmg-c2-explorer-expand').setAttribute('aria-expanded','true');}
+  const link=card?list.querySelector('[data-material="'+CSS.escape(card.id)+'"]'):item.querySelector('.vmg-c2-explorer-row');
+  revealIn(sidebar,link);
  });
  content.addEventListener('pointerleave',clearMaterialHover);
  function trackScroll(line){
   if(!groupNodes.length)return;
+  if(hoveredTarget&&!mobile.matches&&!collapsed&&hoveredTarget.isConnected)return;
+  if(hoveredTarget)hoveredTarget=null;
   if(jumpLock){const r=jumpLock.target.getBoundingClientRect();if(performance.now()<jumpLock.until)return;jumpLock=null;}
   let current=groupNodes[0];
   const categoryLine=line+Math.min(100,Math.max(20,(innerHeight-line)*.24));
@@ -226,7 +239,7 @@ function initCatalogue(all){
   for(const n of cards){const r=n.getBoundingClientRect();if(r.top<=line+20){if(!card||r.top>card.getBoundingClientRect().top+2)card=n;}else break;}
   if(card)markMaterial(card.id);
  }
- ['wheel','touchstart'].forEach(event=>window.addEventListener(event,e=>{if(!drawer.open&&!pills.contains(e.target)&&!sidebar.contains(e.target)){jumpLock=null;layoutLock=0;}},{passive:true}));
+ ['wheel','touchstart'].forEach(event=>window.addEventListener(event,e=>{if(!drawer.open&&!pills.contains(e.target)&&!sidebar.contains(e.target)){jumpLock=null;layoutLock=0;clearMaterialHover();}},{passive:true}));
  function select(p,s,doJump=true){
   const needsRender=!groups.includes(p)||view!=='catalogue';
   if(!groups.includes(p))division=p.division;
@@ -339,7 +352,7 @@ function initNav(all){
  }
  function hide(x,restore=false,immediate=false){if(!x)return;if(x.sheet)dismissScrollHint();if(x.sheet&&!desktop())sheetScroll=main.scrollTop;if(desktop()){closeDesktopPanel(x,immediate);if(!immediate)document.body.classList.remove('vmg-c2-desktop-open');}else{x.panel.hidden=true;x.panel.inert=false;}x.a.setAttribute('aria-expanded','false');x.panel.removeAttribute('aria-modal');x.panel.removeAttribute('role');if(current===x)current=null;shade.hidden=true;document.body.classList.remove('vmg-c2-sheet-open');document.documentElement.classList.remove('vmg-c2-sheet-open');if(!desktop()&&x.sheet){const back=returnToMenu;returnToMenu=false;if(restore&&back){setTimeout(()=>{if(!nav.classList.contains('open'))document.querySelector('.nav-toggle')?.click();x.a.focus();},0);}else if(restore)document.querySelector('.nav-toggle')?.focus();}else if(restore)x.a.focus();}
  function place(x){const r=nav.getBoundingClientRect(),a=x.a.getBoundingClientRect();if(desktop()||x.sheet){if(x.panel.parentElement!==document.body)document.body.append(x.panel);const top=Math.max(0,r.bottom)+'px',w= x.sheet?240:336,left=Math.max(12,Math.min(innerWidth-w-12,a.left+a.width/2-w/2))+'px';if(x.panel.style.getPropertyValue('--c2-top')!==top)x.panel.style.setProperty('--c2-top',top);if(x.panel.style.getPropertyValue('--c2-left')!==left)x.panel.style.setProperty('--c2-left',left);}else if(x.panel.parentElement!==x.li)x.li.append(x.panel);}
- function show(x){clearTimeout(timer);if(current===x)return;if(current&&current!==x)hide(current,false,desktop());if(desktop())openDesktopPanel(x);place(x);x.panel.hidden=false;x.a.setAttribute('aria-expanded','true');current=x;if(x.sheet){menuPrompt.sync();if(desktop())showScrollHint();}if(!desktop()&&x.sheet){const toggle=document.querySelector('.nav-toggle');returnToMenu=nav.classList.contains('open');if(returnToMenu)toggle?.click();shade.hidden=false;document.body.classList.add('vmg-c2-sheet-open');document.documentElement.classList.add('vmg-c2-sheet-open');positionMobileSheet(x);x.panel.setAttribute('role','dialog');x.panel.setAttribute('aria-modal','true');backSheet.hidden=!returnToMenu;main.scrollTop=sheetScroll;x.panel.querySelector('.vmg-c2-sheet-close')?.focus({preventScroll:true});}}
+ function show(x){clearTimeout(timer);if(current===x)return;if(current&&current!==x)hide(current,false,desktop());if(desktop())openDesktopPanel(x);place(x);x.panel.hidden=false;x.a.setAttribute('aria-expanded','true');current=x;if(x.sheet){menuPrompt.sync();}if(!desktop()&&x.sheet){const toggle=document.querySelector('.nav-toggle');returnToMenu=nav.classList.contains('open');if(returnToMenu)toggle?.click();shade.hidden=false;document.body.classList.add('vmg-c2-sheet-open');document.documentElement.classList.add('vmg-c2-sheet-open');positionMobileSheet(x);x.panel.setAttribute('role','dialog');x.panel.setAttribute('aria-modal','true');backSheet.hidden=!returnToMenu;main.scrollTop=sheetScroll;x.panel.querySelector('.vmg-c2-sheet-close')?.focus({preventScroll:true});}if(x.sheet)showScrollHint();}
  function delay(x){clearTimeout(timer);timer=setTimeout(()=>{if(current===x&&!x.li.matches(':hover')&&!x.panel.matches(':hover')&&!x.panel.contains(document.activeElement))hide(x);},desktop()?200:180);}
  function register(key,panel,sheet=false){const a=nav.querySelector('a[data-vmg-nav-path="'+key+'"]');if(!a)return;const li=a.parentElement;li.classList.add('vmg-c2-nav-parent');a.classList.add('vmg-c2-nav-link');if(!a.querySelector('.vmg-c2-icon'))a.append(c2Icon('chevron'));a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');panel.hidden=true;li.append(panel);const x={a,li,panel,sheet};entries.push(x);
  a.addEventListener('click',e=>{e.preventDefault();if(hover()&&current===x)return;current===x?hide(x):show(x);});
@@ -361,15 +374,14 @@ function initNav(all){
  }
  function showScrollHint(){
   dismissScrollHint();
-  if(!desktop())return;
   scrollHintFrame=requestAnimationFrame(()=>{
    scrollHintFrame=0;
-   if(!desktop()||panel.hidden||current?.panel!==panel||main.scrollHeight-main.clientHeight-main.scrollTop<=2)return;
+   if(panel.hidden||current?.panel!==panel||main.clientHeight<=0||main.scrollHeight-main.clientHeight-main.scrollTop<=2)return;
    scrollHint.hidden=false;
    scrollHintTimer=setTimeout(dismissScrollHint,2100);
   });
  }
- main.addEventListener('scroll',()=>{if(!scrollHint.hidden||scrollHintFrame)dismissScrollHint();},{passive:true});
+ main.addEventListener('scroll',()=>{if(!scrollHint.hidden)dismissScrollHint();},{passive:true});
  const menuPrompt=core.prompt(promptRoot,()=>({division:active||'all',hide:desktop()||panel.hidden||!!search.value||document.activeElement===search}));search.addEventListener('focus',menuPrompt.sync);search.addEventListener('blur',menuPrompt.sync);
  // Reuse the actual catalogue sections across desktop division switches.
  // Keep the original node order, links, counts and scrolling behavior.
@@ -389,10 +401,10 @@ function initNav(all){
   const section=[h,cols];desktopSections.set(k,section);return section;
  }
  function draw(div){
-  if(active!==div&&desktop())dismissScrollHint();
+  if(active!==div)dismissScrollHint();
   active=div;refreshHints(div);menuPrompt.sync();buttons.forEach((b,i)=>{const next=String(tabs[i][0]===div);if(b.getAttribute('aria-pressed')!==next)b.setAttribute('aria-pressed',next);});
   if(desktopRenderFrame){cancelAnimationFrame(desktopRenderFrame);desktopRenderFrame=0;}
-  if(!desktop()){renderedDesktopDivision=null;main.replaceChildren();drawMobile(div);return;}
+  if(!desktop()){renderedDesktopDivision=null;main.replaceChildren();drawMobile(div);if(!panel.hidden&&current?.panel===panel&&!search.value.trim())showScrollHint();return;}
   if(renderedDesktopDivision===div){main.scrollTop=0;return;}
   const nodes=[];
   if(div==='all'){
