@@ -296,3 +296,12 @@
 @media(max-width:768px){
   .vmg-enquiry-context>.form-row{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Shared VMG select, including the searchable material variant. */
+#contact-form .vmg-custom-select-search{position:sticky;top:0;z-index:1;width:100%;min-height:42px;margin:0 0 6px;background:#fff;border:1px solid #dfe4e9;border-radius:6px;padding:8px 10px;box-sizing:border-box;font:inherit}
+#contact-form .vmg-custom-select-option[hidden],#contact-form .vmg-other-material[hidden]{display:none!important}
+#contact-form .vmg-other-material{margin-top:12px}
+#contact-form .vmg-custom-select-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#contact-form .vmg-custom-select-button{justify-content:center;text-align:center}
+#contact-form .vmg-custom-select-option{text-align:center}
+#contact-form #vmg-enquiry-material+.vmg-custom-select .vmg-custom-select-option{text-align:left}
