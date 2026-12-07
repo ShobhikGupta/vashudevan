@@ -33,6 +33,7 @@ function initCatalogue(all){
  const sticky=el('div','vmg-c2-sticky-controls'),toolbar=el('div','vmg-c2-toolbar'),tabs=el('div','vmg-c2-tabs'),views=el('div','vmg-c2-views'),pills=el('div','vmg-c2-category-pills');
  pills.setAttribute('aria-label','Material categories');
  const marker=el('div','vmg-c2-sticky-marker'),catalogue=el('div','vmg-c2-layout'),sidebar=el('aside','vmg-c2-sidebar'),content=el('div','vmg-c2-content');
+ const catalogueMain=el('div','vmg-c2-catalogue-main');
  const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('navright'),el('span',null,'Categories'));edge.hidden=true;
  const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
 
@@ -212,7 +213,19 @@ function initCatalogue(all){
  edge.onclick=e=>{if(mobile.matches)openDrawer(e);else toggleSidebar(false);};
  close.onclick=()=>closeDrawer();drawer.addEventListener('cancel',e=>{e.preventDefault();closeDrawer();});drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer();});
  let touch=null;head.addEventListener('touchstart',e=>{touch=e.touches[0].clientX;},{passive:true});head.addEventListener('touchend',e=>{if(touch!==null&&touch-e.changedTouches[0].clientX>65)closeDrawer();touch=null;},{passive:true});
- function applyCollapsed(){catalogue.classList.toggle('is-collapsed',collapsed&&!mobile.matches&&view==='catalogue');sidebar.hidden=view==='grid'||(!mobile.matches&&collapsed)||!!fixed;sideToggle.setAttribute('aria-expanded',String(!collapsed));schedule();}
+ function applyCollapsed(){
+  catalogue.classList.toggle('is-collapsed',collapsed&&!mobile.matches&&view==='catalogue');
+  sidebar.hidden=view==='grid'||(!mobile.matches&&collapsed)||!!fixed;
+  // Reuse the same controls and content. Only the expanded desktop Catalogue
+  // uses the two-column layout; mobile, Grid and collapsed keep their original DOM.
+  const sideBySide=!mobile.matches&&!fixed&&view==='catalogue'&&!collapsed;
+  if(sideBySide&&sticky.parentNode!==catalogueMain){
+   catalogue.append(catalogueMain);catalogueMain.append(sticky,content);
+  }else if(!sideBySide&&sticky.parentNode===catalogueMain){
+   root.insertBefore(sticky,catalogue);catalogue.append(content);catalogueMain.remove();
+  }
+  sideToggle.setAttribute('aria-expanded',String(!collapsed));schedule();
+ }
  sideToggle.onclick=()=>{toggleSidebar(true);requestAnimationFrame(()=>{if(!edge.hidden)edge.focus({preventScroll:true});});};
  function buildNav(host,isDrawer){
   host.replaceChildren();if(!isDrawer){const row=el('div','vmg-c2-side-top');row.append(el('strong','vmg-c2-side-heading','All Categories'),sideToggle);host.append(row);}

@@ -675,3 +675,19 @@ body>.vmg-track-status-rail{
  html body.vmg-menu-page-lock .site-header.vmg-econship-header.vmg-reveal-hold{position:fixed!important;top:var(--vmg-menu-viewport-top,0px)!important;transform:none!important;will-change:auto!important}
  html body.vmg-menu-page-lock .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]{position:fixed!important;top:var(--vmg-menu-top,64px)!important;bottom:auto!important;height:var(--vmg-menu-locked-height,calc(100dvh - var(--vmg-menu-top,64px)))!important;box-sizing:border-box!important;overscroll-behavior:none!important}
 }
+
+/* Desktop Catalogue alignment: the existing sidebar and controls share one top
+   edge and the existing product grid keeps its original column/gap dimensions. */
+@media(min-width:992px){
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-catalogue-main{min-width:0;align-self:start}
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-layout:not(.is-collapsed)>.vmg-c2-sidebar{
+  margin-top:0;
+  top:var(--c2-sticky-top,100px);
+  max-height:calc(100dvh - var(--c2-sticky-top,100px) - 16px);
+ }
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-catalogue-main>.vmg-c2-sticky-controls{min-width:0}
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-catalogue-main .vmg-c2-toolbar{flex-wrap:nowrap}
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-catalogue-main .vmg-c2-category-pills{
+  flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;
+ }
+}
