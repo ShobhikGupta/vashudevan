@@ -292,7 +292,7 @@ body.vmg-c2-clean-browsing .vmg-bot-greeting{display:none!important}
 .vmg-c2-explorer-catalogue .vmg-c2-content{padding-top:20px}
 .vmg-c2-explorer-catalogue .vmg-c2-sidebar{margin-top:20px;scrollbar-width:thin;scrollbar-color:#dce2e7 transparent;padding:10px}
 .vmg-c2-explorer-catalogue .vmg-c2-group{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid #dfe4e9}
-.vmg-c2-explorer-catalogue .vmg-c2-group:last-child{border-bottom:0;margin-bottom:0}
+.vmg-c2-explorer-catalogue .vmg-c2-group:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .vmg-c2-explorer-catalogue .vmg-c2-group-name{font-size:23px!important;line-height:1.25!important;margin:0!important;color:#0a1728;text-align:left!important}
 .vmg-c2-side-top{position:sticky;top:-10px;background:#fff;z-index:1;padding:10px 6px 12px}
 .vmg-c2-explorer-item{margin:2px 0;border-bottom:1px solid #edf0f2}
@@ -876,3 +876,8 @@ body.vmg-c2-quote-open{overflow:hidden!important}
 }
 
 @media(prefers-reduced-motion:reduce){#vmg-catalogue-v2 .vmg-c2-material:hover,#vmg-catalogue-v2 .vmg-c2-category:hover{transform:none}}
+
+/* End the catalogue at its actual final row, with a small footer gutter. */
+body.vmg-products-page.vmg-c2-clean-browsing main.page{padding-bottom:0}
+body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bottom:22px!important}
+@media(hover:hover) and (pointer:fine){#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a.is-material-hover{background:var(--vmg-category-surface);color:var(--vmg-category-ink)}}
