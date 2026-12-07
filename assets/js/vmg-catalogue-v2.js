@@ -34,8 +34,9 @@ function initCatalogue(all){
  pills.setAttribute('aria-label','Material categories');
  const marker=el('div','vmg-c2-sticky-marker'),catalogue=el('div','vmg-c2-layout'),sidebar=el('aside','vmg-c2-sidebar'),content=el('div','vmg-c2-content');
  const catalogueMain=el('div','vmg-c2-catalogue-main');
+ sidebar.id='vmg-c2-category-sidebar';
  const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('navright'),el('span',null,'Categories'));edge.hidden=true;
- const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
+ const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');sideToggle.setAttribute('aria-controls',sidebar.id);const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
 
  const drawer=el('dialog','vmg-c2-catalogue-drawer');drawer.setAttribute('aria-labelledby','vmg-c2-drawer-title');const panel=el('div','vmg-c2-drawer-panel'),head=el('div','vmg-c2-drawer-head'),heading=el('h2',null,'Browse categories');heading.id='vmg-c2-drawer-title';const close=button('','vmg-c2-drawer-close');close.setAttribute('aria-label','Close categories');close.append(c2Icon('close'));head.append(heading,close);
  const drawerBody=el('div','vmg-c2-drawer-body');panel.append(head,drawerBody);drawer.append(panel);document.body.append(drawer,edge);
@@ -90,12 +91,19 @@ function initCatalogue(all){
   if(performance.now()<headerMovingUntil)schedule();
  }
 
+ function updateEdge(top){
+  const busy=document.body.classList.contains('menu-open')||document.body.classList.contains('vmg-reveal-hold')||document.body.classList.contains('vmg-c2-sheet-open')||document.body.classList.contains('vmg-desk-open')||document.body.classList.contains('vmg-help-open')||!!document.querySelector('.opening-popup-overlay');
+  const bounds=root.getBoundingClientRect();
+  const outside=mobile.matches?marker.getBoundingClientRect().top>top||bounds.bottom<innerHeight*.55:bounds.top>=innerHeight||bounds.bottom<=top+44;
+  edge.hidden=!!fixed||root.hidden||view!=='catalogue'||drawer.open||busy||(!mobile.matches&&!collapsed)||outside;
+  if(mobile.matches){edge.setAttribute('aria-label','Browse material categories');edge.removeAttribute('aria-controls');edge.removeAttribute('aria-expanded');}
+  else{edge.setAttribute('aria-label','Expand category sidebar');edge.setAttribute('aria-controls',sidebar.id);edge.setAttribute('aria-expanded',String(!collapsed));}
+ }
  function geometry(){
   frame=0;smartHeader();const top=Math.ceil(headerBottom());root.style.setProperty('--c2-sticky-top',top+'px');const controls=!fixed&&!root.hidden?sticky.getBoundingClientRect().height:0;
   root.style.setProperty('--c2-scroll-top',Math.ceil(top+controls+14)+'px');
   if(view==='catalogue'&&!fixed&&!root.hidden&&!drawer.open&&performance.now()>=layoutLock)trackScroll(top+controls+16);
-  const busy=document.body.classList.contains('menu-open')||document.body.classList.contains('vmg-reveal-hold')||document.body.classList.contains('vmg-c2-sheet-open')||document.body.classList.contains('vmg-desk-open')||document.body.classList.contains('vmg-help-open')||!!document.querySelector('.opening-popup-overlay');
-  edge.hidden=!!fixed||root.hidden||view!=='catalogue'||drawer.open||busy||(!mobile.matches&&!collapsed)||(mobile.matches&&marker.getBoundingClientRect().top>top)||root.getBoundingClientRect().bottom<innerHeight*.55;
+  updateEdge(top);
   if(mobile.matches&&!edge.hidden){
    const bot=document.querySelector('#vmg-help .vmg-help-trigger'),back=document.getElementById('back-to-top');
    const b=bot?.getBoundingClientRect(),t=back?.getBoundingClientRect();
@@ -144,10 +152,20 @@ function initCatalogue(all){
  }
  function toggleSidebar(next){
  if(collapsed===next)return;
- const t=currentVisible('.vmg-c2-material'),y=t?.getBoundingClientRect().top;
+ // Keep the same visible material when the desktop grid reflows. Before
+ // the sticky region is reached, retain the existing page scroll position.
+ const scrolled=marker.getBoundingClientRect().top<=headerBottom()+2;
+ const t=scrolled?currentVisible('.vmg-c2-material'):null,y=t?.getBoundingClientRect().top;
  layoutLock=performance.now()+380;collapsed=next;applyCollapsed();
- if(t&&Number.isFinite(y))window.scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-y),behavior:'instant'});
+ if(t&&Number.isFinite(y)){
+  const delta=t.getBoundingClientRect().top-y;
+  if(Math.abs(delta)>1)window.scrollTo({top:Math.max(0,scrollY+delta),behavior:'instant'});
+ }
+ alignPill(true);
  if(!next)revealIn(sidebar,sidebar.querySelector('.vmg-c2-explorer-row.is-active'),true);
+ updateEdge(Math.ceil(headerBottom()));
+ const focusTarget=next?edge:sideToggle;
+ if(!focusTarget.hidden)focusTarget.focus({preventScroll:true});
  finishLayout();
  }
  function jump(id,flash=false){const t=document.getElementById(id);if(!t)return;jumpLock={target:t,until:performance.now()+1800};travel=0;direction=0;scrollToTarget(t,true);setTimeout(schedule,1820);if(flash){clearTimeout(highlightTimer);content.querySelectorAll('.is-targeted').forEach(n=>n.classList.remove('is-targeted'));t.classList.add('is-targeted');highlightTimer=setTimeout(()=>t.classList.remove('is-targeted'),2200);}}
@@ -224,9 +242,9 @@ function initCatalogue(all){
   }else if(!sideBySide&&sticky.parentNode===catalogueMain){
    root.insertBefore(sticky,catalogue);catalogue.append(content);catalogueMain.remove();
   }
-  sideToggle.setAttribute('aria-expanded',String(!collapsed));schedule();
+  sideToggle.setAttribute('aria-expanded',String(!collapsed));updateEdge(Math.ceil(headerBottom()));schedule();
  }
- sideToggle.onclick=()=>{toggleSidebar(true);requestAnimationFrame(()=>{if(!edge.hidden)edge.focus({preventScroll:true});});};
+ sideToggle.onclick=()=>toggleSidebar(true);
  function buildNav(host,isDrawer){
   host.replaceChildren();if(!isDrawer){const row=el('div','vmg-c2-side-top');row.append(el('strong','vmg-c2-side-heading','All Categories'),sideToggle);host.append(row);}
   let previous='';

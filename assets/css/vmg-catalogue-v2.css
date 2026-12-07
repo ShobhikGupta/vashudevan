@@ -205,7 +205,7 @@ body.vmg-c2-explorer .page-hero{padding:24px 0 18px!important}
 body.vmg-c2-explorer .page-hero h1{font-size:clamp(30px,3.2vw,42px)!important;margin:0 0 8px!important;line-height:1.15!important}
 body.vmg-c2-explorer .page-hero p{font-size:14px!important;line-height:1.6!important;margin:0 auto!important}
 body.vmg-c2-explorer .page-hero .product-search{margin-top:9px!important}
-body.vmg-c2-explorer .vmg-products-directory{padding-top:18px!important}
+body.vmg-c2-explorer .vmg-products-directory{padding-top:9px!important}
 .vmg-c2-sticky-controls{background:#fff;min-width:0}
 .vmg-c2-explorer-catalogue .vmg-c2-sticky-controls{position:sticky;top:var(--c2-sticky-top,100px);z-index:12;padding:6px 0 0}
 #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-toolbar{margin:0 0 12px;padding:0 0 8px}
@@ -251,7 +251,7 @@ body.vmg-c2-drawer-open{overflow:hidden!important}
  body.vmg-c2-explorer .page-hero{padding:18px 0 14px!important}
  body.vmg-c2-explorer .page-hero h1{font-size:30px!important}
  body.vmg-c2-explorer .page-hero p{font-size:13px!important}
- body.vmg-c2-explorer .vmg-products-directory{padding-top:10px!important}
+ body.vmg-c2-explorer .vmg-products-directory{padding-top:6px!important}
  #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-toolbar{flex-wrap:nowrap;gap:6px;margin-bottom:0}
  #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-tabs{width:auto;flex:1;gap:clamp(6px,2vw,13px)}
  #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-tab{font-size:11px;padding:10px 1px}
@@ -732,4 +732,59 @@ body>.vmg-track-status-rail{
 }
 @media(max-width:991px){
  #vmg-catalogue-v2 .vmg-c2-catalogue-division{margin-bottom:14px!important;padding-bottom:8px}
+}
+
+/* Compact Products controls and category rail. Preserve the existing grid
+   tracks, product cards, single-row pills and desktop/mobile controllers. */
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-sticky-controls{padding-top:0}
+#vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-pill:not([aria-pressed=true]){
+ background:#f6efe7;border-color:#e9ded0;color:#784b28;
+}
+#vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-pill[aria-pressed=true]{
+ background:#0a1728;border-color:#0a1728;color:#fff;
+}
+@media(hover:hover){
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-pill:not([aria-pressed=true]):hover{
+  background:#f0e3d4;border-color:#bc8655;color:#784b28;
+ }
+}
+@media(min-width:992px){
+ #vmg-catalogue-v2.vmg-c2-explorer-catalogue .vmg-c2-layout:not(.is-collapsed)>.vmg-c2-sidebar{
+  padding:8px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#d6dce2 transparent;scrollbar-gutter:stable;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-side-top{
+  top:-8px;padding:6px 6px 8px;min-height:34px;box-sizing:border-box;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-side-heading{font-size:14px;line-height:1.4}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-side-toggle{width:30px;height:30px;flex:0 0 30px}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-side-label{padding:11px 7px 6px}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-item{margin:3px 0;border-bottom-color:#eef0f2}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-row{
+  border-left:2px solid transparent;border-radius:4px;background:#f6f0e9;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-row.is-active{
+  background:#efe3d5;border-left-color:#b87943;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-cat{
+  padding:8px 7px;color:#784b28;line-height:1.4;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-cat small{
+  min-width:19px;color:#79522f;font-size:11px;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-expand{min-height:32px;flex-basis:29px;color:#866343}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials{padding:3px 0 5px}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a{
+  padding:6px 7px 6px 15px;line-height:1.45;border-radius:0 3px 3px 0;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a.is-material-active{background:#faf4ed;color:#89572f}
+ body.vmg-c2-explorer>.vmg-c2-edge{
+  position:fixed;left:0;top:50%;bottom:auto;transform:translateY(-50%);
+  width:30px;height:112px;box-sizing:border-box;justify-content:center;gap:8px;padding:7px 4px;
+ }
+ body.vmg-c2-explorer>.vmg-c2-edge:focus-visible{outline:2px solid #b87943;outline-offset:2px}
+ @media(hover:hover){
+  #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-row:not(.is-active):hover{background:#f0e6d9}
+  #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a:not(.is-material-active):hover{background:#f7f4ef;color:#89572f}
+  body>.vmg-c2-mega .vmg-c2-mega-col a.vmg-c2-mega-category:hover{background:#efe2d3;color:#784b28}
+ }
 }
