@@ -8647,10 +8647,15 @@ button:active,
 .home-view .home-main .vmg-home-carousel-track .home-product-tile:hover figcaption{background:#925b30;color:#fff}
 .home-main .vmg-home-carousel-controls[hidden]{display:none!important}
 .home-main .vmg-home-carousel-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin:3px 0 0}
-.home-main .vmg-home-carousel-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:85%}
-.home-main .vmg-home-carousel-dot{display:grid;place-items:center;width:16px;height:20px;padding:0;border:0;background:transparent;cursor:pointer}
-.home-main .vmg-home-carousel-dot::before{content:"";display:block;width:11px;height:3px;border-radius:3px;background:#c5cbd0}
-.home-main .vmg-home-carousel-dot[aria-current=true]::before{width:17px;background:var(--home-copper)}
+/* Keep every canonical pagination marker on one responsive row. */
+.home-main .vmg-home-carousel-dots{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(1px,.5cqw,4px);width:max-content;max-width:100%;min-width:0}
+.home-main .vmg-home-carousel-dot{display:grid;place-items:center;flex:0 1 17px;min-width:0;width:17px;height:20px;padding:0;border:0;background:transparent;cursor:pointer}
+.home-main .vmg-home-carousel-dot::before{content:"";display:block;width:65%;height:3px;border-radius:3px;background:#c5cbd0}
+.home-main .vmg-home-carousel-dot[aria-current=true]::before{width:100%;background:var(--home-copper)}
+@media(max-width:600px){
+ .home-main .vmg-home-carousel-dots{width:min(100%,320px);gap:2px}
+ .home-main .vmg-home-carousel-dot{flex:1 1 0;width:auto;min-width:0;height:18px}
+}
 .home-main .vmg-home-carousel-play{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}.home-main .vmg-home-carousel-play:focus-visible{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font:inherit;font-size:12px;background:#fff;color:var(--home-navy);padding:4px 8px}
 .home-main .vmg-home-carousel-arrow{position:absolute;top:40%;z-index:5;display:grid;place-items:center;width:36px;height:36px;border:1px solid #dce2e7;border-radius:50%;background:#fff;color:var(--home-navy);box-shadow:0 3px 10px #10233918;font-size:24px;line-height:1;cursor:pointer;opacity:0;transition:opacity .18s}
 .home-main .vmg-home-carousel-prev{left:4px}
