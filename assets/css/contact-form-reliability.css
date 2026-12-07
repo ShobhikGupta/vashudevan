@@ -309,7 +309,7 @@
 /* Conditional quote requirements: keep original form grid and field heights. */
 #contact-form .vmg-enquiry-context [hidden]{display:none!important}
 #contact-form .vmg-quantity-undecided{display:flex;align-items:center;gap:7px;margin:7px 0 0;font-size:12px;font-weight:400;cursor:pointer}
-#contact-form .vmg-quantity-undecided input{width:15px;height:15px;min-height:0;margin:0;accent-color:#b87943}
+
 #contact-form #vmg-enquiry-quantity:disabled{background:#f3f4f6;color:#64748b;cursor:not-allowed}
 #contact-form .vmg-required-note{grid-column:1/-1;text-align:center;font-size:12px;color:#64748b;margin:0}
 
@@ -380,4 +380,45 @@
 @media(prefers-reduced-motion:reduce){
   #contact-form,#contact-form::after{transition:none!important}
   #contact-form::after{animation:none!important;opacity:0!important}
+}
+
+/* Consistent Contact page geometry; preserve the hero's independent type scale. */
+main.vmg-contact-page > section:is(.vmg-contact-information,.vmg-contact-form-section,.find-us,#join-family) > .container{
+ width:min(calc(100% - 48px),1080px)!important;
+ max-width:1080px!important;
+ margin-inline:auto;
+ box-sizing:border-box;
+}
+main.vmg-contact-page :is(#vmg-get-in-touch,#vmg-send-message,.find-us h2,#join-family h2){
+ font-size:clamp(1.5rem,2.05vw,1.85rem)!important;
+ font-weight:800!important;
+ line-height:1.2!important;
+ letter-spacing:-.02em!important;
+ text-align:center;
+}
+main.vmg-contact-page #contact-form .form-header h2{margin:0}
+main.vmg-contact-page .find-us .map-wrap,
+main.vmg-contact-page .find-us .map-embed{width:100%;max-width:100%;box-sizing:border-box}
+#contact-form input[type="checkbox"]{
+ appearance:auto!important;
+ width:16px!important;height:16px!important;
+ min-width:16px!important;min-height:16px!important;
+ max-width:16px!important;max-height:16px!important;
+ flex:0 0 16px!important;
+ box-sizing:border-box!important;
+ margin:2px 0 0!important;padding:0!important;
+ accent-color:#b87943;
+ cursor:pointer;
+}
+#contact-form .vmg-quantity-undecided{
+ display:flex!important;align-items:flex-start!important;gap:8px!important;
+ margin:7px 0 0!important;font-size:12px!important;line-height:1.4!important;
+}
+#contact-form .vmg-quantity-undecided span{font-weight:400}
+#contact-form .form-checkbox .checkbox-row{align-items:flex-start;gap:8px}
+#contact-form .form-checkbox label{font-size:12px!important;line-height:1.4!important}
+@media(max-width:768px){
+ main.vmg-contact-page > section:is(.vmg-contact-information,.vmg-contact-form-section,.find-us,#join-family) > .container{
+  width:calc(100% - 32px)!important;
+ }
 }
