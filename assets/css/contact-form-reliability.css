@@ -325,8 +325,8 @@
   transition:border-color .35s ease,box-shadow .35s ease;
 }
 #contact-form:is(.vmg-form-glow-entry,:focus-within):not(.vmg-form-glow-settled):not(.vmg-form-glow-outside){
-  border-color:#cda779;
-  box-shadow:0 3px 10px rgba(10,23,40,.07),0 0 16px rgba(184,121,67,.11);
+  border-color:#bdcbd0;
+  box-shadow:0 3px 10px rgba(10,23,40,.07),0 0 15px rgba(0,111,149,.12);
 }
 #contact-form.vmg-form-glow-success{
   border-color:#78ae8b;
@@ -338,13 +338,15 @@
     position:absolute;
     inset:-1px;
     border-radius:inherit;
-    padding:1.5px;
+    padding:2.5px;
     box-sizing:border-box;
     pointer-events:none;
     z-index:1;
     background:conic-gradient(from var(--vmg-contact-sweep-angle),
-      transparent 0deg 210deg,rgba(184,121,67,.12) 240deg,
-      #b87943 280deg,#f5ddad 302deg,#c18b56 325deg,transparent 360deg);
+      transparent 0deg 115deg,rgba(15,91,163,.05) 140deg,
+      #1455b8 180deg,#008eae 220deg,#16834b 255deg,
+      #a2bf37 282deg,#f3c52c 310deg,#f8dd69 326deg,
+      rgba(243,197,44,.25) 348deg,transparent 360deg);
     -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;
     mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
@@ -353,12 +355,12 @@
     transition:opacity .35s ease;
   }
   #contact-form.vmg-form-glow-entry:not(.vmg-form-glow-settled):not(.vmg-form-glow-outside)::after{
-    opacity:.9;
+    opacity:1;
     animation:vmgContactBorderSweep 2.5s linear 1;
   }
   #contact-form:focus-within:not(.vmg-form-glow-settled):not(.vmg-form-glow-outside)::after{
-    opacity:.85;
-    animation:vmgContactBorderSweep 6s linear infinite;
+    opacity:1;
+    animation:vmgContactBorderSweep 4.5s linear infinite;
   }
   #contact-form.vmg-form-glow-success::after{
     background:conic-gradient(from var(--vmg-contact-sweep-angle),transparent 0deg 210deg,#4b9b69 280deg,#b5e4bd 302deg,#4b9b69 325deg,transparent 360deg);
@@ -372,7 +374,7 @@
 }
 @media(max-width:768px){
   #contact-form:is(.vmg-form-glow-entry,:focus-within):not(.vmg-form-glow-settled):not(.vmg-form-glow-outside){
-    box-shadow:0 2px 8px rgba(10,23,40,.06),0 0 9px rgba(184,121,67,.08);
+    box-shadow:0 2px 8px rgba(10,23,40,.06),0 0 9px rgba(0,111,149,.09);
   }
 }
 @media(prefers-reduced-motion:reduce){
