@@ -325,7 +325,7 @@
   contextSummary.setAttribute('aria-live','polite');
   var materialField = document.createElement('div');
   materialField.className = 'form-field full-width';
-  materialField.innerHTML = '<label for="vmg-enquiry-material">Material</label><select id="vmg-enquiry-material"><option value="">Select or change material</option></select><div class="vmg-other-material" hidden><label for="vmg-enquiry-other">Specify material</label><input id="vmg-enquiry-other" maxlength="180" placeholder="Enter material name"></div>';
+  materialField.innerHTML = '<label for="vmg-enquiry-material">Material</label><select id="vmg-enquiry-material" aria-describedby="vmg-enquiry-material-error"><option value="">Select or change material</option></select><span class="error" id="vmg-enquiry-material-error" aria-live="polite"></span><div class="vmg-other-material form-field" hidden><label for="vmg-enquiry-other">Specify material</label><input id="vmg-enquiry-other" maxlength="180" placeholder="Enter material name" aria-describedby="vmg-enquiry-other-error"><span class="error" id="vmg-enquiry-other-error" aria-live="polite"></span></div>';
   var materialInput = materialField.querySelector('select'), materialList=materialInput;
   var otherMaterial=materialField.querySelector('#vmg-enquiry-other'), otherWrap=otherMaterial.parentElement;
   var requestedMaterial=(params.get('material')||'').slice(0,180);
@@ -334,26 +334,42 @@
   function enhanceSelect(select,searchable){if(typeof window.VMGEnhanceSelect==='function')return window.VMGEnhanceSelect(select,searchable);}
   var structured = document.createElement('div');
   structured.className='form-row';
-  structured.innerHTML='<div class="form-field"><label for="vmg-enquiry-quantity">Quantity (MT)</label><input id="vmg-enquiry-quantity" type="number" min="0.001" step="any" inputmode="decimal" aria-describedby="vmg-enquiry-quantity-error"><span class="error" id="vmg-enquiry-quantity-error" aria-live="polite"></span></div><div class="form-field"><label for="vmg-enquiry-location">Delivery destination</label><input id="vmg-enquiry-location" maxlength="180" placeholder="City or port"></div><div class="form-field"><label for="vmg-enquiry-frequency">Frequency</label><select id="vmg-enquiry-frequency"><option value="">Select frequency</option><option value="One-time">One-time</option><option value="Regular">Regular</option><option value="Not decided">Not decided</option></select></div>';
+  structured.innerHTML='<div class="form-field"><label for="vmg-enquiry-quantity">Quantity (MT)</label><input id="vmg-enquiry-quantity" type="number" min="0.001" step="any" inputmode="decimal" aria-describedby="vmg-enquiry-quantity-error"><label class="vmg-quantity-undecided"><input type="checkbox" id="vmg-enquiry-undecided"> <span>Not decided yet</span></label><span class="error" id="vmg-enquiry-quantity-error" aria-live="polite"></span></div><div class="form-field"><label for="vmg-enquiry-location">Delivery destination</label><input id="vmg-enquiry-location" maxlength="180" placeholder="City or port" aria-describedby="vmg-enquiry-location-error"><span class="error" id="vmg-enquiry-location-error" aria-live="polite"></span></div><div class="form-field"><label for="vmg-enquiry-frequency">Frequency</label><select id="vmg-enquiry-frequency"><option value="">Select frequency</option><option value="One-time">One-time</option><option value="Regular">Regular</option><option value="Not decided">Not decided</option></select></div>';
   var quantity=structured.querySelector('input[type=number]'), tradeLocation=structured.querySelector('#vmg-enquiry-location'), frequency=structured.querySelector('select');
+  var undecided=structured.querySelector('#vmg-enquiry-undecided');
+  var locationField=tradeLocation.closest('.form-field'), frequencyField=frequency.closest('.form-field');
   contextPanel.appendChild(materialField);contextPanel.appendChild(structured);
   form.insertBefore(contextPanel,messageFieldWrapper);
   form.querySelector('.form-header').appendChild(contextSummary);
   function tradeType(){return fields.type.value==='buyer'||fields.type.value==='seller';}
+  function hasTradeContext(){return tradeType()||fields.type.value==='quotation';}
+  function messageRequired(){return !tradeType()&&fields.type.value!=='callback';}
+  function requireField(control, required){control.required=required;control.setAttribute('aria-required',String(required));}
+  function syncQuantity(){quantity.disabled=!hasTradeContext()||undecided.checked;requireField(quantity,tradeType()&&!undecided.checked);if(quantity.disabled)valid(quantity);}
   function syncContext(){
-    contextPanel.hidden=!tradeType();
+    var trade=tradeType(), contextual=hasTradeContext();
+    contextPanel.hidden=!contextual;
+    materialInput.disabled=!contextual;otherMaterial.disabled=!contextual||materialInput.value!=='__other__';
+    requireField(materialInput,trade);requireField(otherMaterial,trade&&materialInput.value==='__other__');
+    requireField(tradeLocation,trade);tradeLocation.disabled=!trade;frequency.disabled=!trade;undecided.disabled=!contextual;
+    locationField.hidden=!trade;frequencyField.hidden=!trade;
+    materialField.querySelector('label[for="vmg-enquiry-material"]').textContent=trade?'Material *':'Material (optional)';
+    otherWrap.querySelector('label').textContent=trade?'Specify material *':'Specify material (optional)';
+    structured.querySelector('label[for="vmg-enquiry-quantity"]').textContent=trade?'Quantity (MT) *':'Quantity (MT) (optional)';
+    syncQuantity();
+    if(!trade){valid(materialInput);valid(otherMaterial);valid(tradeLocation);}
     otherWrap.hidden=materialInput.value!=='__other__';
     var selected=selectedMaterial(), matches=catalogueMaterials.filter(function(m){return m.name.toLowerCase()===selected.toLowerCase();});
     materialContext=matches.length===1?matches[0]:matches.find(function(m){return m.category.toLowerCase()===(params.get('category')||'').toLowerCase();})||null;
     contextSummary.replaceChildren();
-    contextSummary.hidden=!tradeType()||!selected;
+    contextSummary.hidden=!contextual||!selected;
     if(!contextSummary.hidden){
       var name=document.createElement('strong');name.textContent='Selected material: '+selected;contextSummary.appendChild(name);
       if(materialContext){var details=document.createElement('div');details.textContent=materialContext.division+' / '+materialContext.category;contextSummary.appendChild(details);
       if(materialContext.specification){var spec=document.createElement('small');spec.textContent=materialContext.specification;contextSummary.appendChild(spec);}}
     }
-    structured.querySelector('label[for="vmg-enquiry-location"]').textContent=fields.type.value==='seller'?'Loading location':'Delivery destination';
-    structured.querySelector('label[for="vmg-enquiry-frequency"]').textContent=fields.type.value==='seller'?'Availability frequency':'Requirement frequency';
+    structured.querySelector('label[for="vmg-enquiry-location"]').textContent=fields.type.value==='seller'?'Loading location *':'Delivery destination *';
+    structured.querySelector('label[for="vmg-enquiry-frequency"]').textContent=fields.type.value==='seller'?'Availability frequency (optional)':'Requirement frequency (optional)';
   }
   function loadMaterialContext(){
     var core=window.VMGSearchCore;
@@ -367,12 +383,14 @@
       else if(current){materialInput.value='__other__';otherMaterial.value=current;}
       enhanceSelect(materialInput,true);
       syncContext();syncMessageGuidance();
-    }).catch(function(){syncContext();});
+    }).catch(function(){if(!Array.from(materialInput.options).some(function(o){return o.value==='__other__';}))materialInput.appendChild(new Option('Other material / not listed','__other__'));enhanceSelect(materialInput,true);syncContext();});
   }
-  materialInput.addEventListener('change',function(){syncContext();syncMessageGuidance();if(materialInput.value==='__other__')otherMaterial.focus();});
-  otherMaterial.addEventListener('input',function(){syncContext();});
+  materialInput.addEventListener('change',function(){valid(materialInput);valid(otherMaterial);syncMessageGuidance();if(materialInput.value==='__other__')otherMaterial.focus();});
+  otherMaterial.addEventListener('input',function(){if(otherMaterial.value.trim())valid(otherMaterial);syncContext();});
+  undecided.addEventListener('change',function(){syncQuantity();});
+  tradeLocation.addEventListener('input',function(){if(tradeLocation.value.trim())valid(tradeLocation);});
   enhanceSelect(frequency,false);
-  quantity.addEventListener('input',function(){if(quantity.validity.valid)valid(quantity);});
+  quantity.addEventListener('input',function(){if(quantity.validity.valid&&(!tradeType()||quantity.value||undecided.checked))valid(quantity);});
   function contextualPresets(type){
     if(!tradeType())return MESSAGE_PRESETS[type]||[];
     var seller=type==='seller',m=materialContext, mineral=m&&m.division==='Minerals', key=m?(m.slug+' '+m.name).toLowerCase():'';
@@ -400,15 +418,15 @@
   }
   function enquiryMessage(){
     var message=fields.message.value.trim();
-    if(!tradeType())return message||'Enquiry type: '+(fields.type.options[fields.type.selectedIndex]||{}).textContent;
+    if(!hasTradeContext())return message||(fields.type.value==='callback'?'Callback requested. Please contact me using the phone number provided.':'');
     var lines=[];
     if(selectedMaterial())lines.push('Material: '+selectedMaterial());
     if(materialContext)lines.push('Division / category: '+materialContext.division+' / '+materialContext.category);
-    if(quantity.value)lines.push('Quantity (MT): '+quantity.value);
-    if(tradeLocation.value.trim())lines.push((fields.type.value==='seller'?'Loading location: ':'Delivery destination: ')+tradeLocation.value.trim());
-    if(frequency.value)lines.push('Frequency: '+frequency.value);
+    if(undecided.checked)lines.push('Quantity (MT): Not decided yet');else if(quantity.value)lines.push('Quantity (MT): '+quantity.value);
+    if(tradeType()&&tradeLocation.value.trim())lines.push((fields.type.value==='seller'?'Loading location: ':'Delivery destination: ')+tradeLocation.value.trim());
+    if(tradeType()&&frequency.value)lines.push('Frequency: '+frequency.value);
     if(message)lines.push(message);
-    return lines.join('\n')||'Enquiry type: '+(fields.type.options[fields.type.selectedIndex]||{}).textContent;
+    return lines.join('\n');
   }
   var messageLabel = form.querySelector('label[for="message"]');
 
@@ -491,11 +509,12 @@
     var type = fields.type.value;
     if(!submitting)submit.textContent=tradeType()?'Submit Quote Request':'Submit';
     var callback = type === 'callback';
-    fields.message.required = !callback;
-    fields.message.minLength = callback ? 0 : 10;
-    if (messageLabel) messageLabel.textContent = callback ? 'Message (optional)' : tradeType() ? 'Message / Technical requirements (optional)' : 'Message (optional)';
-    fields.message.required=false;
-    fields.message.minLength=0;
+    requireField(fields.email,!callback);
+    form.querySelector('label[for="emailID"]').textContent=callback?'Email ID (optional)':'Email ID *';
+    if(callback&&!fields.email.value.trim())valid(fields.email);
+    requireField(fields.message,messageRequired());
+    fields.message.minLength=messageRequired()?10:0;
+    if(messageLabel)messageLabel.textContent=tradeType()?'Message / Technical requirements (optional)':callback?'Message (optional)':'Message *';
     fields.message.placeholder = callback ? 'Optional: preferred callback time or topic' : 'Type your query here...';
     messageHint.hidden = !callback;
     messageHint.textContent = callback ? 'We can call you using the contact number above. No message is required.' : '';
@@ -544,15 +563,19 @@
     var name = fields.fullName.value.trim(), email = fields.email.value.trim(), org = fields.organization.value.trim(), message = fields.message.value.trim();
     if (name.length < 2 || name.length > 80) { invalid(fields.fullName, 'Please enter your full name (2–80 characters).'); ok=false; } else valid(fields.fullName);
     if (!selectedCountry()) { invalid(fields.country, 'Please select a country.'); ok=false; } else valid(fields.country);
-    if (!emailOkay(email)) { invalid(fields.email, 'Please enter a valid email address.'); ok=false; } else valid(fields.email);
+    if ((fields.type.value!=='callback'||email)&&!emailOkay(email)) { invalid(fields.email, 'Please enter a valid email address.'); ok=false; } else valid(fields.email);
     if (!fields.phone.value.trim()) { invalid(fields.phone, 'Please enter your phone number.'); ok=false; }
     else if (phoneConflict) { invalid(fields.phone, 'The number includes a different country code. Change Country first.'); ok=false; }
     else if (!phoneParts()) { invalid(fields.phone, 'Please enter a valid phone number for ' + (countryName() || 'the selected country') + '.'); ok=false; }
     else valid(fields.phone);
     if (org.length > 120) { invalid(fields.organization, 'Organization must be 120 characters or fewer.'); ok=false; } else valid(fields.organization);
     if (TYPE_VALUES.indexOf(fields.type.value) === -1) { invalid(fields.type, 'Please select an enquiry type.'); ok=false; } else valid(fields.type);
-    if(tradeType() && quantity.value && (!quantity.validity.valid || Number(quantity.value)<=0)){invalid(quantity,'Enter a positive quantity in MT.');ok=false;}else valid(quantity);
-    if (enquiryMessage().length > 3000) { invalid(fields.message, 'Please keep the combined enquiry details within 3000 characters.'); ok=false; } else valid(fields.message);
+    if(tradeType()&&!materialInput.value){invalid(materialInput,'Please select a material.');ok=false;}else valid(materialInput);
+    if(hasTradeContext()&&materialInput.value==='__other__'&&!otherMaterial.value.trim()){invalid(otherMaterial,'Please specify the material.');ok=false;}else valid(otherMaterial);
+    if(hasTradeContext()&&!undecided.checked&&((tradeType()&&!quantity.value)||quantity.validity.badInput||(quantity.value&&(!quantity.validity.valid||Number(quantity.value)<=0)))){invalid(quantity,'Enter a positive quantity in MT or select Not decided yet.');ok=false;}else valid(quantity);
+    if(tradeType()&&!tradeLocation.value.trim()){invalid(tradeLocation,fields.type.value==='seller'?'Please enter the loading location.':'Please enter the delivery destination.');ok=false;}else valid(tradeLocation);
+    if(messageRequired()&&message.length<10){invalid(fields.message,'Please describe your enquiry in at least 10 characters.');ok=false;}
+    else if (enquiryMessage().length > 3000) { invalid(fields.message, 'Please keep the combined enquiry details within 3000 characters.'); ok=false; } else valid(fields.message);
     if (!fields.privacy.checked) { invalid(fields.privacy, 'Please accept the privacy policy to continue.'); ok=false; } else valid(fields.privacy);
     if (!turnstileToken) { turnstileErrorSet('Please complete the security verification and try again.'); ok=false; } else turnstileErrorClear();
     return ok;
@@ -604,7 +627,7 @@
     fields.country.value = 'india'; fields.phone.value = ''; phoneConflict = false; syncCountry();
     fields.country.dispatchEvent(new Event('change', { bubbles:true }));
     fields.type.value = ''; fields.type.dispatchEvent(new Event('change', { bubbles:true }));
-    materialInput.value='';otherMaterial.value='';materialContext=null;materialInput.dispatchEvent(new Event('change',{bubbles:true}));frequency.dispatchEvent(new Event('change',{bubbles:true}));syncContext();
+    materialInput.value='';otherMaterial.value='';undecided.checked=false;materialContext=null;materialInput.dispatchEvent(new Event('change',{bubbles:true}));frequency.dispatchEvent(new Event('change',{bubbles:true}));syncContext();
     resetTurnstile();
   }
 
@@ -620,9 +643,9 @@
   fields.phone.addEventListener('input', normalizePhoneInput);
   fields.phone.addEventListener('blur', normalizePhoneInput);
   fields.fullName.addEventListener('input', function(){ if (this.value.trim().length >= 2) valid(this); });
-  fields.email.addEventListener('input', function(){ if (emailOkay(this.value.trim())) valid(this); });
+  fields.email.addEventListener('input', function(){ if (emailOkay(this.value.trim())||(fields.type.value==='callback'&&!this.value.trim())) valid(this); });
   fields.organization.addEventListener('input', function(){ if (this.value.trim().length <= 120) valid(this); });
-  fields.message.addEventListener('input', function(){ if(enquiryMessage().length<=3000)valid(this); });
+  fields.message.addEventListener('input', function(){ if((!messageRequired()||this.value.trim().length>=10)&&enquiryMessage().length<=3000)valid(this); });
   fields.type.addEventListener('change', function(){ if(TYPE_VALUES.indexOf(this.value)!==-1) valid(this); syncMessageGuidance(); valid(fields.message); });
   syncMessageGuidance();
   loadMaterialContext();
