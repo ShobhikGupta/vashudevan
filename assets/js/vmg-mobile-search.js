@@ -24,7 +24,7 @@
     const section=cp.closest('.home-products'),motion=matchMedia('(prefers-reduced-motion: reduce)');
     let active=cp,visible=false,paused=false,hovered=false,interacting=false,focusInside=false,timer=0,resumeTimer=0,products=null,loading=null;
     const views=new Map();
-    const title=p=>p.slug==='aluminum'?'Aluminium':p.name===p.name.toUpperCase()?p.name.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase()):p.name;
+    const title=p=>p.slug==='aluminum'?'Aluminium':p.name===p.name.toUpperCase()?p.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):p.name;
     function card(p,sub){
       const name=sub?sub.name:title(p),article=el('article','home-product-tile'),a=el('a'),figure=el('figure'),img=el('img'),caption=el('figcaption',null,name);
       a.href=sub?core.materialURL(p,sub):p.url;a.setAttribute('aria-label',(sub?'View ':'View category ')+name);
@@ -32,9 +32,7 @@
       let attempt=0;img.alt=name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
       img.addEventListener('error',()=>{attempt++;if(candidates[attempt])img.src=candidates[attempt];else img.style.visibility='hidden';});
       if(candidates.length)img.src=candidates[0];
-      figure.append(img,caption);
-      const cta=el('span','product-card-cta'),arrow=el('span','product-card-cta-arrow','→');arrow.setAttribute('aria-hidden','true');
-      cta.append(el('span','product-card-cta-label',sub?'View Product':'View Category'),arrow);a.append(figure,cta);article.append(a);return article;
+      figure.append(img,caption);a.append(figure);article.append(a);return article;
     }
     function stop(){clearTimeout(timer);timer=0;}
     function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
