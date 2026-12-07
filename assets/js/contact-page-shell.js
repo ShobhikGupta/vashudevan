@@ -66,8 +66,12 @@
       var phoneField = phone.closest('.form-field');
       var countryField = country.closest('.form-field');
       if (phoneField && countryField) {
-        rows[1].appendChild(phoneField);
-        rows[0].appendChild(countryField);
+        var emailField=form.querySelector('#emailID').closest('.form-field');
+        var orgField=form.querySelector('#organization').closest('.form-field');
+        var typeField=form.querySelector('#type').closest('.form-field');
+        rows[0].appendChild(countryField);rows[0].appendChild(emailField);
+        rows[1].appendChild(phoneField);rows[1].appendChild(orgField);rows[1].appendChild(typeField);
+        if(rows[2]&&!rows[2].children.length)rows[2].remove();
       }
     }
 
@@ -95,7 +99,7 @@
 
     function loadV2() {
       if (document.querySelector('script[data-vmg-contact-v2]')) return;
-      ensureScript('/assets/js/contact-form-v2.js?v=20261027-label-rec-autogrow', 'data-vmg-contact-v2');
+      ensureScript('/assets/js/contact-form-v2.js?v=20261207-enquiry1', 'data-vmg-contact-v2');
     }
 
     if (window.VMGCountryPhone) loadV2();
