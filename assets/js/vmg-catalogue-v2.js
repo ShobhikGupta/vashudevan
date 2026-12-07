@@ -208,10 +208,11 @@ function initCatalogue(all){
  function clearMaterialHover(){if(hoveredLink)hoveredLink.classList.remove('is-material-hover');hoveredCard=null;hoveredLink=null;}
  content.addEventListener('pointerover',e=>{
   if(e.pointerType!=='mouse'||mobile.matches||collapsed||view!=='catalogue'||fixed)return;
-  const card=e.target.closest('.vmg-c2-material');if(!card||card===hoveredCard)return;
+  const card=e.target.closest('.vmg-c2-material');if(!card){clearMaterialHover();return;}if(card===hoveredCard)return;
   clearMaterialHover();hoveredCard=card;
   hoveredLink=sidebar.querySelector('[data-material="'+CSS.escape(card.id)+'"]');
-  if(hoveredLink){hoveredLink.classList.add('is-material-hover');}
+  // Reveal only inside the existing sidebar. Never scroll the main document.
+  if(hoveredLink&&!hoveredLink.closest('[hidden]')){hoveredLink.classList.add('is-material-hover');revealIn(sidebar,hoveredLink);}
  });
  content.addEventListener('pointerleave',clearMaterialHover);
  function trackScroll(line){
