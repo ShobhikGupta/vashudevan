@@ -203,6 +203,17 @@ function initCatalogue(all){
   const row=Array.from(sidebar.querySelectorAll('.vmg-c2-explorer-item')).find(n=>n.dataset.category===slug)?.querySelector('.vmg-c2-explorer-row');
   revealIn(sidebar,row);save();
  }
+ // A delegated desktop hover listener: no mousemove polling, storage writes or page scrolling.
+ let hoveredCard=null,hoveredLink=null;
+ function clearMaterialHover(){if(hoveredLink)hoveredLink.classList.remove('is-material-hover');hoveredCard=null;hoveredLink=null;}
+ content.addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse'||mobile.matches||collapsed||view!=='catalogue'||fixed)return;
+  const card=e.target.closest('.vmg-c2-material');if(!card||card===hoveredCard)return;
+  clearMaterialHover();hoveredCard=card;
+  hoveredLink=sidebar.querySelector('[data-material="'+CSS.escape(card.id)+'"]');
+  if(hoveredLink){hoveredLink.classList.add('is-material-hover');}
+ });
+ content.addEventListener('pointerleave',clearMaterialHover);
  function trackScroll(line){
   if(!groupNodes.length)return;
   if(jumpLock){const r=jumpLock.target.getBoundingClientRect();if(performance.now()<jumpLock.until)return;jumpLock=null;}
@@ -261,7 +272,7 @@ function initCatalogue(all){
   });
  }
  function render(){
-  jumpLock=null;groupNodes=[];groups=visibleGroups();if(!groups.some(p=>p.slug===active))active=groups[0]?.slug||'';
+  clearMaterialHover();jumpLock=null;groupNodes=[];groups=visibleGroups();if(!groups.some(p=>p.slug===active))active=groups[0]?.slug||'';
   tabs.replaceChildren();views.replaceChildren();pills.replaceChildren();content.replaceChildren();
   const selected=groups.find(p=>p.slug===active);root.classList.toggle('vmg-c2-explorer-catalogue',view==='catalogue'&&!fixed);
   if(!fixed){choices.forEach(([key,name])=>{const b=button(name,'vmg-c2-tab');b.setAttribute('aria-pressed',String(division===key));b.onclick=()=>switchDivision(key);tabs.append(b);});
