@@ -893,22 +893,23 @@ body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bot
  #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a:is(.is-material-hover,:hover)::before{background:#b87943}
 }
 
-/* Logo-inspired edge on the shared Products panel (desktop and mobile).
-   The ring stays inside the clipped panel and never intercepts gestures. */
+/* Logo-inspired edge only on Browse all products (desktop and mobile).
+   Leave the outer menu border unchanged and preserve link interaction. */
 @property --vmg-menu-sweep-angle {
  syntax:"<angle>";
  inherits:false;
  initial-value:0deg;
 }
 @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
- body>#vmg-c2-products-menu:not([hidden])::after{
+ body>#vmg-c2-products-menu a.vmg-c2-mega-overview{position:relative}
+ body>#vmg-c2-products-menu:not([hidden]) a.vmg-c2-mega-overview::after{
   content:"";
   position:absolute;
   inset:0;
   border-radius:inherit;
   box-sizing:border-box;
   padding:2.5px;
-  z-index:5;
+  z-index:1;
   pointer-events:none;
   background:conic-gradient(from var(--vmg-menu-sweep-angle),
    transparent 0deg 115deg,rgba(15,91,163,.05) 140deg,
@@ -921,11 +922,11 @@ body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bot
   mask-composite:exclude;
   animation:vmgProductsMenuSweep 4.5s linear infinite;
  }
- body>#vmg-c2-products-menu.vmg-c2-desktop-closing::after{
+ body>#vmg-c2-products-menu.vmg-c2-desktop-closing a.vmg-c2-mega-overview::after{
   animation-play-state:paused;
  }
  @media(prefers-reduced-motion:reduce){
-  body>#vmg-c2-products-menu:not([hidden])::after{animation:none}
+  body>#vmg-c2-products-menu:not([hidden]) a.vmg-c2-mega-overview::after{animation:none}
  }
 }
 @keyframes vmgProductsMenuSweep{
