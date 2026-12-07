@@ -312,3 +312,70 @@
 #contact-form .vmg-quantity-undecided input{width:15px;height:15px;min-height:0;margin:0;accent-color:#b87943}
 #contact-form #vmg-enquiry-quantity:disabled{background:#f3f4f6;color:#64748b;cursor:not-allowed}
 #contact-form .vmg-required-note{grid-column:1/-1;text-align:center;font-size:12px;color:#64748b;margin:0}
+
+/* Contact card only: animate the gradient angle, not the rectangular ring.
+   No clipping, extra layout boxes, external assets or pointer interception. */
+@property --vmg-contact-sweep-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+#contact-form{
+  position:relative;
+  transition:border-color .35s ease,box-shadow .35s ease;
+}
+#contact-form:is(.vmg-form-glow-entry,:focus-within):not(.vmg-form-glow-settled):not(.vmg-form-glow-outside){
+  border-color:#cda779;
+  box-shadow:0 3px 10px rgba(10,23,40,.07),0 0 16px rgba(184,121,67,.11);
+}
+#contact-form.vmg-form-glow-success{
+  border-color:#78ae8b;
+  box-shadow:0 3px 10px rgba(10,23,40,.07),0 0 14px rgba(42,128,77,.13);
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  #contact-form::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:inherit;
+    padding:1.5px;
+    box-sizing:border-box;
+    pointer-events:none;
+    z-index:1;
+    background:conic-gradient(from var(--vmg-contact-sweep-angle),
+      transparent 0deg 210deg,rgba(184,121,67,.12) 240deg,
+      #b87943 280deg,#f5ddad 302deg,#c18b56 325deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  #contact-form.vmg-form-glow-entry:not(.vmg-form-glow-settled):not(.vmg-form-glow-outside)::after{
+    opacity:.9;
+    animation:vmgContactBorderSweep 2.5s linear 1;
+  }
+  #contact-form:focus-within:not(.vmg-form-glow-settled):not(.vmg-form-glow-outside)::after{
+    opacity:.85;
+    animation:vmgContactBorderSweep 6s linear infinite;
+  }
+  #contact-form.vmg-form-glow-success::after{
+    background:conic-gradient(from var(--vmg-contact-sweep-angle),transparent 0deg 210deg,#4b9b69 280deg,#b5e4bd 302deg,#4b9b69 325deg,transparent 360deg);
+    opacity:.9;
+    animation:vmgContactBorderSweep 2.2s linear 1;
+  }
+}
+@keyframes vmgContactBorderSweep{
+  from{--vmg-contact-sweep-angle:0deg}
+  to{--vmg-contact-sweep-angle:360deg}
+}
+@media(max-width:768px){
+  #contact-form:is(.vmg-form-glow-entry,:focus-within):not(.vmg-form-glow-settled):not(.vmg-form-glow-outside){
+    box-shadow:0 2px 8px rgba(10,23,40,.06),0 0 9px rgba(184,121,67,.08);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #contact-form,#contact-form::after{transition:none!important}
+  #contact-form::after{animation:none!important;opacity:0!important}
+}
