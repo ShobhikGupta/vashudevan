@@ -72,6 +72,39 @@
   var selectedFiles = [];
   var startedAt = Date.now();
   var submitting = false;
+  // The visual effect is independent of validation, values and submission.
+  var glowEntryTimer=0,glowSuccessTimer=0;
+  function stopEntryGlow(){clearTimeout(glowEntryTimer);form.classList.remove('vmg-form-glow-entry');}
+  function beginEntryGlow(){
+    if(form.classList.contains('vmg-form-glow-outside')||form.classList.contains('vmg-form-glow-settled'))return;
+    form.classList.add('vmg-form-glow-entry');
+    glowEntryTimer=window.setTimeout(stopEntryGlow,2500);
+  }
+  function engageGlow(){
+    form.classList.remove('vmg-form-glow-outside','vmg-form-glow-settled');
+  }
+  form.addEventListener('focusin',engageGlow);
+  form.addEventListener('pointerdown',engageGlow,{passive:true});
+  form.addEventListener('input',engageGlow);
+  document.addEventListener('pointerdown',function(event){
+    if(!form.contains(event.target)){stopEntryGlow();form.classList.add('vmg-form-glow-outside');}
+  },{passive:true});
+  form.addEventListener('reset',function(){stopEntryGlow();form.classList.add('vmg-form-glow-settled');});
+  function showSuccessGlow(){
+    stopEntryGlow();
+    clearTimeout(glowSuccessTimer);
+    form.classList.add('vmg-form-glow-settled','vmg-form-glow-success');
+    glowSuccessTimer=window.setTimeout(function(){form.classList.remove('vmg-form-glow-success');},2200);
+  }
+  var glowParams=new URLSearchParams(location.search);
+  if(glowParams.get('material')&&['buyer','seller','quotation'].includes(glowParams.get('type'))){
+    if('IntersectionObserver' in window){
+      var glowObserver=new IntersectionObserver(function(entries){
+        if(entries.some(function(entry){return entry.isIntersecting;})){glowObserver.disconnect();beginEntryGlow();}
+      },{threshold:0.1});
+      glowObserver.observe(form);
+    }else beginEntryGlow();
+  }
   var phoneConflict = false;
   var iti = null;
   var itiInput = null;
@@ -664,7 +697,7 @@
     }
     submitting = true; setSubmitState('loading'); showResult('Sending your message securely…', 'submitting');
     payload().then(send).then(function(){
-      setSubmitState('success'); showResult('Thank you! Your message has been sent.', 'success'); resetSuccess();
+      setSubmitState('success'); showResult('Thank you! Your message has been sent.', 'success'); resetSuccess(); showSuccessGlow();
       window.setTimeout(function(){ setSubmitState('idle'); }, 1800);
     }).catch(function(error){
       setSubmitState('error'); showResult(error && error.message ? error.message : 'Unable to send your message. Please try again.', 'error');
