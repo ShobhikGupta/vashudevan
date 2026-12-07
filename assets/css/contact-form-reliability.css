@@ -266,3 +266,12 @@
   .contact-form-new .vmg-attachment-chip-size { grid-column: 2; }
   .contact-form-new .vmg-attachment-remove { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* Contextual fields in the existing Contact form. */
+.vmg-enquiry-context[hidden],.vmg-enquiry-summary[hidden]{display:none!important}
+.vmg-enquiry-summary{margin:12px 0;padding:10px 12px;border:1px solid #e7d2ba;border-radius:8px;background:#fbf4eb;color:#784b28;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.vmg-enquiry-summary strong,.vmg-enquiry-summary small{display:block}
+.vmg-enquiry-context{margin-bottom:12px;min-width:0}
+.vmg-enquiry-context>.form-field{margin-bottom:12px}
+@media(min-width:769px){#contact-form .form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:768px){#contact-form .form-row{display:grid;grid-template-columns:minmax(0,1fr)}}
