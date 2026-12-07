@@ -36,17 +36,19 @@
     }
     function stop(){clearTimeout(timer);timer=0;}
     function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
-    function schedule(){stop();if(eligible()&&views.has(active))timer=setTimeout(()=>{step(views.get(active),1);schedule();},1600);}
+    function schedule(){stop();const view=views.get(active);if(eligible()&&view?.ready&&view.scrollable)timer=setTimeout(()=>{step(view,1);schedule();},1600);}
     function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},2200);}
     // A short presentation-only buffer at each end lets the strip move in
     // either direction across its seam. The canonical catalogue is unchanged.
     const mod=(n,m)=>((n%m)+m)%m;
-    function offsets(view){
+    // Cache geometry on resize/tab activation, not on each animation frame.
+    function measure(view){
       const nodes=Array.from(view.track.children);
       if(!nodes.length||!view.track.clientWidth)return [];
       const left=nodes[0].getBoundingClientRect().left;
       return nodes.map(n=>n.getBoundingClientRect().left-left);
     }
+    function offsets(view){return view.positions||[];}
     function physicalIndex(view,positions=offsets(view)){
       return positions.reduce((best,x,i)=>Math.abs(x-view.track.scrollLeft)<Math.abs(positions[best]-view.track.scrollLeft)?i:best,0);
     }
@@ -65,21 +67,40 @@
       sync(view);
     }
     function prepare(view){
-      if(view.panel.hidden||!view.track.clientWidth)return;
+      if(!view||view.panel.hidden||!view.track.clientWidth)return;
       const width=view.track.clientWidth;
-      if(view.width!==width){
+      if(!view.ready||view.width!==width){
         const logical=view.ready?view.logical:0;
-        view.width=width;view.ready=true;jump(view,view.buffer+logical);
+        const original=view.track.querySelector('.home-product-tile:not([data-loop-buffer])');
+        if(!original)return;
+        const gap=parseFloat(getComputedStyle(view.track).columnGap)||0;
+        const cardWidth=original.getBoundingClientRect().width;
+        if(!cardWidth)return;
+        const shown=Math.max(1,Math.round((width+gap)/(cardWidth+gap)));
+        const buffer=view.count>shown?Math.min(shown,view.count-1):0;
+        if(view.buffer!==buffer){
+          view.track.querySelectorAll('[data-loop-buffer]').forEach(n=>n.remove());
+          view.buffer=buffer;
+          if(buffer){
+            const before=document.createDocumentFragment(),after=document.createDocumentFragment();
+            view.entries.slice(-buffer).forEach(entry=>before.append(view.makeTile(entry,true)));
+            view.entries.slice(0,buffer).forEach(entry=>after.append(view.makeTile(entry,true)));
+            view.track.prepend(before);view.track.append(after);
+          }
+        }
+        view.width=width;view.positions=measure(view);
+        view.scrollable=view.count>shown;
+        view.ready=true;jump(view,view.scrollable?view.buffer+logical:0);
       }
-      sync(view);
+      sync(view);schedule();
     }
     function go(view,n){
-      if(!view.count)return;
+      if(!view.count||!view.scrollable)return;
       if(!view.ready)prepare(view);
       jump(view,view.buffer+mod(n,view.count),motion.matches?'instant':'smooth');
     }
     function step(view,dir){
-      if(!view||!view.ready||view.count<=1)return;
+      if(!view||!view.ready||!view.scrollable)return;
       settle(view);
       const positions=offsets(view);
       if(!positions.length)return;
@@ -87,7 +108,7 @@
       jump(view,physicalIndex(view,positions)+dir,motion.matches?'instant':'smooth');
     }
     function sync(view){
-      if(view.panel.hidden||!view.track.clientWidth)return;
+      if(view.panel.hidden||!view.track.clientWidth||!view.ready)return;
       const positions=offsets(view),count=view.count,selected=index(view,positions);
       view.logical=selected;
       if(view.dots.childElementCount!==count){
@@ -98,28 +119,27 @@
         }
       }
       Array.from(view.dots.children).forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-      view.prev.disabled=view.next.disabled=count<=1;
+      view.prev.disabled=view.next.disabled=!view.scrollable;
+      view.dots.parentElement.hidden=!view.scrollable;
     }
     function build(panel,entries){
       const shell=el('div','vmg-home-carousel'),track=el('div','vmg-home-carousel-track'),controls=el('div','vmg-home-carousel-controls'),dots=el('div','vmg-home-carousel-dots');
       const prev=el('button','vmg-home-carousel-arrow vmg-home-carousel-prev','‹'),next=el('button','vmg-home-carousel-arrow vmg-home-carousel-next','›'),play=el('button','vmg-home-carousel-play',paused?'Play':'Pause');
       prev.type=next.type=play.type='button';prev.setAttribute('aria-label','Previous product');next.setAttribute('aria-label','Next product');play.setAttribute('aria-label',paused?'Play automatic sliding':'Pause automatic sliding');
       track.tabIndex=0;track.setAttribute('aria-label',panel===cp?'Material categories carousel':'Popular products carousel');
-      const count=entries.length,buffer=count>6?6:0;
-      function appendEntry(entry,isBuffer){
+      const count=entries.length;
+      function makeTile(entry,isBuffer){
         const tile=card(...entry);
         if(isBuffer){
           tile.dataset.loopBuffer='true';tile.setAttribute('aria-hidden','true');
           tile.querySelector('a').tabIndex=-1;
           tile.addEventListener('mousedown',e=>e.preventDefault());
         }
-        track.append(tile);
+        return tile;
       }
-      if(buffer)entries.slice(-buffer).forEach(entry=>appendEntry(entry,true));
-      entries.forEach(entry=>appendEntry(entry,false));
-      if(buffer)entries.slice(0,buffer).forEach(entry=>appendEntry(entry,true));
+      entries.forEach(entry=>track.append(makeTile(entry,false)));
       controls.append(dots,play);shell.append(track,prev,next,controls);panel.replaceChildren(shell);panel.classList.add('vmg-home-carousel-panel');
-      const view={panel,track,dots,prev,next,play,count,buffer,logical:0,width:0,ready:false,dragging:false};views.set(panel,view);
+      const view={panel,track,dots,prev,next,play,count,entries,makeTile,buffer:0,positions:[],logical:0,width:0,ready:false,scrollable:false,dragging:false};views.set(panel,view);
       prev.onclick=()=>{pauseBriefly();step(view,-1);};next.onclick=()=>{pauseBriefly();step(view,1);};
       play.onclick=()=>{paused=!paused;for(const v of views.values()){v.play.textContent=paused?'Play':'Pause';v.play.setAttribute('aria-label',paused?'Play automatic sliding':'Pause automatic sliding');}schedule();};
       track.addEventListener('pointerdown',()=>{view.dragging=true;pauseBriefly();},{passive:true});
@@ -135,7 +155,7 @@
       track.addEventListener('scrollend',()=>{clearTimeout(settleTimer);settle(view);},{passive:true});
       track.addEventListener('keydown',e=>{if(e.target!==track||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();pauseBriefly();if(e.key==='Home')go(view,0);else if(e.key==='End')go(view,view.count-1);else step(view,e.key==='ArrowRight'?1:-1);});
       if('ResizeObserver'in window)new ResizeObserver(()=>prepare(view)).observe(track);
-      requestAnimationFrame(()=>prepare(view));return view;
+      prepare(view);return view;
     }
     function load(){
       if(loading)return loading;
@@ -160,7 +180,7 @@
     section.addEventListener('focusin',()=>{focusInside=!!section.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
     section.addEventListener('focusout',e=>{if(!section.contains(e.relatedTarget)){focusInside=false;schedule();}});
     document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);
-    if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);schedule();},{threshold:0}).observe(section);
+    if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.25);schedule();},{threshold:[0,.25]}).observe(section);
     // Keep static content usable until the canonical catalogue resolves.
     try{select(sessionStorage.getItem('vmg-home-product-tab')==='popular');}catch(_){select(false);}
   }
