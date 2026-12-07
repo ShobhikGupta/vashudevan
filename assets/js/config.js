@@ -129,8 +129,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-catalogue9', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261207-catalogue9', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261207-enquiry1', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261207-enquiry1', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20260904b', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
@@ -407,10 +407,10 @@ window.VMGSearchCore=(function coreFactory(){
     if (!typeSelect) return;
 
     var typeOptions = [
-      ['', 'Select enquiry type'], ['buyer', 'Buyer / Purchase Requirement'], ['seller', 'Supplier / Material Offer'],
-      ['quotation', 'Bulk Quotation / Market Enquiry'], ['partnership', 'Business Partnership'],
-      ['documentation', 'Documentation / Shipment Support'], ['callback', 'Call Back Request'],
-      ['investor', 'Investor'], ['finance', 'Finance'], ['general', 'General Enquiry']
+      ['', 'Select enquiry type'], ['buyer', 'Buy From Us'], ['seller', 'Sell To Us'],
+      ['quotation', 'Market Enquiry'], ['partnership', 'Business Partnership'],
+      ['documentation', 'Shipment & Documentation Support'], ['callback', 'Request a Callback'],
+      ['investor', 'Investment Enquiry'], ['finance', 'Finance & Accounts'], ['general', 'General Enquiry']
     ];
     var enquiryParams = new URLSearchParams(window.location.search);
     // Material-specific quotations must identify the visitor's trade direction.
