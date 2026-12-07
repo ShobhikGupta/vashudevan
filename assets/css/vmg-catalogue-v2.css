@@ -892,3 +892,43 @@ body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bot
  }
  #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a:is(.is-material-hover,:hover)::before{background:#b87943}
 }
+
+/* Logo-inspired edge on the shared Products panel (desktop and mobile).
+   The ring stays inside the clipped panel and never intercepts gestures. */
+@property --vmg-menu-sweep-angle {
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+ body>#vmg-c2-products-menu:not([hidden])::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-sizing:border-box;
+  padding:2.5px;
+  z-index:5;
+  pointer-events:none;
+  background:conic-gradient(from var(--vmg-menu-sweep-angle),
+   transparent 0deg 115deg,rgba(15,91,163,.05) 140deg,
+   #1455b8 180deg,#008eae 220deg,#16834b 255deg,
+   #a2bf37 282deg,#f3c52c 310deg,#f8dd69 326deg,
+   rgba(243,197,44,.25) 348deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  animation:vmgProductsMenuSweep 4.5s linear infinite;
+ }
+ body>#vmg-c2-products-menu.vmg-c2-desktop-closing::after{
+  animation-play-state:paused;
+ }
+ @media(prefers-reduced-motion:reduce){
+  body>#vmg-c2-products-menu:not([hidden])::after{animation:none}
+ }
+}
+@keyframes vmgProductsMenuSweep{
+ from{--vmg-menu-sweep-angle:0deg}
+ to{--vmg-menu-sweep-angle:360deg}
+}
