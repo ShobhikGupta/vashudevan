@@ -880,4 +880,15 @@ body.vmg-c2-quote-open{overflow:hidden!important}
 /* End the catalogue at its actual final row, with a small footer gutter. */
 body.vmg-products-page.vmg-c2-clean-browsing main.page{padding-bottom:0}
 body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bottom:22px!important}
-@media(hover:hover) and (pointer:fine){#vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a.is-material-hover{background:var(--vmg-category-surface);color:var(--vmg-category-ink)}}
+/* The pointer takes visual precedence over scroll selection. Keep aria-current
+   and the saved scroll state intact; show exactly one material highlight. */
+@media(hover:hover) and (pointer:fine){
+ #vmg-catalogue-v2 .vmg-c2-sidebar:has(.vmg-c2-explorer-materials:not([hidden]) a:is(.is-material-hover,:hover)) .vmg-c2-explorer-materials a.is-material-active:not(.is-material-hover):not(:hover){
+  background:transparent;color:#526174;border-left-color:transparent;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar:has(.vmg-c2-explorer-materials:not([hidden]) a:is(.is-material-hover,:hover)) .vmg-c2-explorer-materials a.is-material-active:not(.is-material-hover):not(:hover)::before{background:#9da8b2}
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a:is(.is-material-hover,:hover){
+  background:#faf4ed;color:#89572f;border-left-color:#b87943;
+ }
+ #vmg-catalogue-v2 .vmg-c2-sidebar .vmg-c2-explorer-materials a:is(.is-material-hover,:hover)::before{background:#b87943}
+}
