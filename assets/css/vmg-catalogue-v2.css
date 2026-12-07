@@ -604,19 +604,23 @@ body>.vmg-track-status-rail{
  box-shadow:var(--vmg-notice-shadow)!important;
  background:#fff!important;
 }
-/* A brief, non-interactive desktop-only overflow hint; no grid row or page layout changes. */
+/* Shared overflow hint: only displayed when the existing panel can scroll. */
 .vmg-c2-scroll-hint{display:none}
-@media(min-width:992px){
- body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){
-  display:block;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;
-  width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;
-  border:var(--vmg-notice-border);
-  border-radius:var(--vmg-notice-radius);background:#fff;color:var(--vmg-navy-900,#0a1728);
-  box-shadow:var(--vmg-notice-shadow);font-size:12px;font-weight:600;line-height:1.4;
-  text-align:center;pointer-events:none;animation:vmgC2ScrollHintIn 140ms ease both;
- }
- @keyframes vmgC2ScrollHintIn{from{opacity:0}to{opacity:1}}
+body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){
+ display:block;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;
+ width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;
+ border:var(--vmg-notice-border);border-radius:var(--vmg-notice-radius);
+ background:#fff;color:var(--vmg-navy-900,#0a1728);box-shadow:var(--vmg-notice-shadow);
+ font-size:12px;font-weight:600;line-height:1.4;text-align:center;
+ pointer-events:none;animation:vmgC2ScrollHintIn 140ms ease both;
 }
+@media(max-width:991px){
+ body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){
+  left:65%;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:60%;
+  padding:7px 10px;font-size:11px;
+ }
+}
+@keyframes vmgC2ScrollHintIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body>.vmg-c2-mega>.vmg-c2-scroll-hint:not([hidden]){animation:none}}
 
 /* Shared navigation descriptions; existing desktop and mobile menu controllers retained. */
