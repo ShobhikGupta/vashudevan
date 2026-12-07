@@ -543,6 +543,6 @@ function initQuoteIntent(){
   e.preventDefault();document.body.classList.add('vmg-c2-quote-open');options[0].focus({preventScroll:true});
  });
 }
-function init(){initQuoteIntent();data().then(all=>{initCatalogue(all);initNav(all);const home=document.getElementById('vmg-home-category-panel');if(home&&!home.querySelector('.vmg-c2-mineral-home')){const a=link('Explore Minerals →','/products/?division=minerals','vmg-c2-mineral-home');home.after(a);const ingots=all.find(p=>p.slug==='ingots');if(ingots){const i=link('Explore '+title(ingots)+' →',ingots.url,'vmg-c2-mineral-home');a.after(i);}} }).catch(e=>console.error('VMG catalogue:',e));}
+function init(){initQuoteIntent();data().then(all=>{initCatalogue(all);initNav(all); }).catch(e=>console.error('VMG catalogue:',e));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
