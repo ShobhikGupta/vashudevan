@@ -8629,7 +8629,7 @@ button:active,
 
 
 /* Unified homepage carousel — image-led cards, compact section spacing. */
-.home-view .home-main .home-section.home-products{padding:20px 0!important;background:#fff}
+.home-view .home-main .home-section.home-products{padding:16px 0!important;background:#fff}
 .home-view .home-main .home-products .home-container{max-width:1280px;width:min(94%,1280px)}
 .home-view .home-main .home-products .home-section-heading{margin-bottom:8px}
 .home-view .home-main .home-products .home-section-heading p{margin-block:5px}
@@ -8642,9 +8642,10 @@ button:active,
 .home-view .home-main .vmg-home-carousel-track .home-product-tile>a{display:flex;flex-direction:column;height:100%;width:100%}
 .home-view .home-main .vmg-home-carousel-track .home-product-tile figure{display:flex;flex-direction:column;flex:1;margin:0;height:auto}
 .home-view .home-main .vmg-home-carousel-track .home-product-tile figure::before,.home-view .home-main .vmg-home-carousel-track .home-product-tile figure::after{display:none}
-.home-view .home-main .vmg-home-carousel-track .home-product-tile img{display:block;width:100%;height:auto!important;aspect-ratio:1.7/1!important;object-fit:cover;filter:none}
-.home-view .home-main .vmg-home-carousel-track .home-product-tile figcaption{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;text-align:center!important;flex:1;min-height:40px;padding:7px 6px;font-size:clamp(.8rem,1vw,.95rem);font-weight:750;line-height:1.25;letter-spacing:0;text-transform:none;color:#fff;background:#ad7544;overflow-wrap:anywhere}
+.home-view .home-main .vmg-home-carousel-track .home-product-tile img{display:block;width:100%;height:auto!important;aspect-ratio:1.85/1!important;object-fit:cover;filter:none}
+.home-view .home-main .vmg-home-carousel-track .home-product-tile figcaption{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;text-align:center!important;flex:1;min-height:36px;padding:6px;font-size:clamp(.8rem,1vw,.95rem);font-weight:750;line-height:1.25;letter-spacing:0;text-transform:none;color:#fff;background:#ad7544;overflow-wrap:anywhere}
 .home-view .home-main .vmg-home-carousel-track .home-product-tile:hover figcaption{background:#925b30;color:#fff}
+.home-main .vmg-home-carousel-controls[hidden]{display:none!important}
 .home-main .vmg-home-carousel-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin:3px 0 0}
 .home-main .vmg-home-carousel-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:85%}
 .home-main .vmg-home-carousel-dot{display:grid;place-items:center;width:16px;height:20px;padding:0;border:0;background:transparent;cursor:pointer}
@@ -8664,7 +8665,7 @@ button:active,
 @container (min-width:970px){.home-main .vmg-home-carousel-track{--vmg-card-width:calc((100% - 48px)/5)}}
 @container (min-width:1190px){.home-main .vmg-home-carousel-track{--vmg-card-width:calc((100% - 60px)/6)}}
 @media(max-width:600px){
- .home-view .home-main .home-section.home-products{padding:16px 0!important}
+ .home-view .home-main .home-section.home-products{padding:12px 0!important}
  .home-view .home-main .vmg-home-carousel-track .home-product-tile figcaption{min-height:36px;font-size:.78rem}
 }
 @supports not (container-type:inline-size){
@@ -8675,3 +8676,5 @@ button:active,
 }
 @media(hover:none),(pointer:coarse){.home-main .vmg-home-carousel-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){.home-main .vmg-home-carousel-arrow{transition:none}}
+
+.home-main .vmg-home-carousel-arrow:disabled{display:none}
