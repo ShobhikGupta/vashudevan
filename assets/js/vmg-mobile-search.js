@@ -36,8 +36,8 @@
     }
     function stop(){clearTimeout(timer);timer=0;}
     function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
-    function schedule(){stop();if(eligible()&&views.has(active))timer=setTimeout(()=>{step(views.get(active),1);schedule();},3000);}
-    function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},4000);}
+    function schedule(){stop();if(eligible()&&views.has(active))timer=setTimeout(()=>{step(views.get(active),1);schedule();},1600);}
+    function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},2200);}
     function offsets(view){
       const track=view.track,max=Math.max(0,track.scrollWidth-track.clientWidth);
       return [...new Set(Array.from(track.children,n=>Math.min(max,Math.max(0,n.offsetLeft-track.children[0].offsetLeft))).map(Math.round))];
@@ -90,9 +90,9 @@
     }
     cats.onclick=()=>select(false);pop.onclick=()=>select(true);
     [cats,pop].forEach(b=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?false:e.key==='End'?true:b===cats;select(next);(next?pop:cats).focus();}));
-    section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;stop();}});
-    section.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule();}});
-    section.addEventListener('focusin',()=>{focusInside=true;stop();});
+    section.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest('.vmg-home-carousel-track .home-product-tile')){hovered=true;stop();}});
+    section.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hovered&&!e.relatedTarget?.closest?.('.vmg-home-carousel-track .home-product-tile')){hovered=false;schedule();}});
+    section.addEventListener('focusin',()=>{focusInside=!!section.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
     section.addEventListener('focusout',e=>{if(!section.contains(e.relatedTarget)){focusInside=false;schedule();}});
     document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);
     if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);schedule();},{threshold:0}).observe(section);
