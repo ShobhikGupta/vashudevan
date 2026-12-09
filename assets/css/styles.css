@@ -1283,9 +1283,15 @@ img, button, input, textarea, select {
   display: block;
 }
 
+/* Compact the provider credit without resizing or clipping its price iframe. */
 .market-ticker-tradingview .tradingview-widget-copyright {
-  font-size: 10%;
-  line-height: 1.2;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 1px 0 3px !important;
+  font-size: 11px !important;
+  line-height: 15px !important;
 }
 
 .market-ticker-link {
