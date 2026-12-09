@@ -35,10 +35,10 @@ function initCatalogue(all){
  const marker=el('div','vmg-c2-sticky-marker'),catalogue=el('div','vmg-c2-layout'),sidebar=el('aside','vmg-c2-sidebar'),content=el('div','vmg-c2-content');
  const catalogueMain=el('div','vmg-c2-catalogue-main');
  sidebar.id='vmg-c2-category-sidebar';
- const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('navright'),el('span',null,'Categories'));edge.hidden=true;
+ const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('list'),el('span',null,'Categories'),c2Icon('chevron'));edge.hidden=true;
  const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');sideToggle.setAttribute('aria-controls',sidebar.id);const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
 
- const drawer=el('dialog','vmg-c2-catalogue-drawer');drawer.setAttribute('aria-labelledby','vmg-c2-drawer-title');const panel=el('div','vmg-c2-drawer-panel'),head=el('div','vmg-c2-drawer-head'),heading=el('h2',null,'Browse categories');heading.id='vmg-c2-drawer-title';const close=button('','vmg-c2-drawer-close');close.setAttribute('aria-label','Close categories');close.append(c2Icon('close'));head.append(heading,close);
+ const drawer=el('dialog','vmg-c2-catalogue-drawer');drawer.id='vmg-c2-category-drawer';drawer.setAttribute('aria-labelledby','vmg-c2-drawer-title');const panel=el('div','vmg-c2-drawer-panel'),head=el('div','vmg-c2-drawer-head'),heading=el('h2',null,'Browse categories');heading.id='vmg-c2-drawer-title';const close=button('','vmg-c2-drawer-close');close.setAttribute('aria-label','Close categories');close.append(c2Icon('close'));head.append(heading,close);
  const drawerBody=el('div','vmg-c2-drawer-body');panel.append(head,drawerBody);drawer.append(panel);document.body.append(drawer,edge);
  toolbar.append(tabs,views);sticky.append(toolbar,pills);catalogue.append(sidebar,content);root.append(marker,sticky,catalogue);
  if(!fixed)document.body.classList.add('vmg-c2-explorer');
@@ -92,28 +92,18 @@ function initCatalogue(all){
  }
 
  function updateEdge(top){
-  const busy=document.body.classList.contains('menu-open')||document.body.classList.contains('vmg-reveal-hold')||document.body.classList.contains('vmg-c2-sheet-open')||document.body.classList.contains('vmg-desk-open')||document.body.classList.contains('vmg-help-open')||!!document.querySelector('.opening-popup-overlay');
+  const busy=headerBusy()||document.body.classList.contains('vmg-c2-desktop-open')||!!document.querySelector('dialog[open]');
   const bounds=root.getBoundingClientRect();
   const outside=mobile.matches?marker.getBoundingClientRect().top>top||bounds.bottom<innerHeight*.55:bounds.top>=innerHeight||bounds.bottom<=top+44;
   edge.hidden=!!fixed||root.hidden||view!=='catalogue'||drawer.open||busy||(!mobile.matches&&!collapsed)||outside;
-  if(mobile.matches){edge.setAttribute('aria-label','Browse material categories');edge.removeAttribute('aria-controls');edge.removeAttribute('aria-expanded');}
-  else{edge.setAttribute('aria-label','Expand category sidebar');edge.setAttribute('aria-controls',sidebar.id);edge.setAttribute('aria-expanded',String(!collapsed));}
+  if(mobile.matches){edge.setAttribute('aria-label','Browse material categories');edge.setAttribute('aria-controls',drawer.id);edge.setAttribute('aria-haspopup','dialog');edge.setAttribute('aria-expanded',String(drawer.open));}
+  else{edge.setAttribute('aria-label','Expand category sidebar');edge.setAttribute('aria-controls',sidebar.id);edge.removeAttribute('aria-haspopup');edge.setAttribute('aria-expanded',String(!collapsed));}
  }
  function geometry(){
   frame=0;smartHeader();const top=Math.ceil(headerBottom());root.style.setProperty('--c2-sticky-top',top+'px');const controls=!fixed&&!root.hidden?sticky.getBoundingClientRect().height:0;
   root.style.setProperty('--c2-scroll-top',Math.ceil(top+controls+14)+'px');
   if(view==='catalogue'&&!fixed&&!root.hidden&&!drawer.open&&performance.now()>=layoutLock)trackScroll(top+controls+16);
   updateEdge(top);
-  if(mobile.matches&&!edge.hidden){
-   const bot=document.querySelector('#vmg-help .vmg-help-trigger'),back=document.getElementById('back-to-top');
-   const b=bot?.getBoundingClientRect(),t=back?.getBoundingClientRect();
-   if(b&&b.height>0&&b.bottom<=innerHeight+2&&b.bottom>0){
-    const bottom=Math.max(0,innerHeight-b.bottom);
-    const stackHeight=back?.classList.contains('visible')&&t&&t.height>0&&t.top<b.top?b.bottom-t.top:Math.max(104,b.height*2+10);
-    edge.style.setProperty('--c2-edge-bottom',Math.round(bottom)+'px');
-    edge.style.setProperty('--c2-edge-height',Math.round(Math.max(104,Math.min(140,stackHeight)))+'px');
-   }
-  }
   followHeader();
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(geometry);}

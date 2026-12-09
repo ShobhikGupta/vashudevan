@@ -139,13 +139,14 @@
     <link rel="stylesheet" href="/assets/css/vmg-premium-system.css?v=20261201-track-v2">
   <link rel="stylesheet" href="/assets/css/vmg-mobile-search.css?v=20261204-hero-circle-fill-v9">
 <link rel="stylesheet" href="/assets/css/vmg-header-desk.css?v=20261206-shell2" data-vmg-header-desk-css="true">
-<link rel="stylesheet" href="/assets/css/vmg-catalogue-v2.css?v=20261207-hintfollow1" data-vmg-catalogue-v2-css="true">
+<link rel="stylesheet" href="/assets/css/vmg-catalogue-v2.css?v=20261209-ticker-categories1" data-vmg-catalogue-v2-css="true">
 <link rel="stylesheet" href="/assets/css/vmg-inset-mobile-nav.css?v=20261204k">
 <link rel="stylesheet" href="/assets/css/vmg-header-combined.css?v=20261206-shell2">
 <link rel="stylesheet" href="/assets/css/vmg-header-consistency.css?v=20261206-shell2">
 <link rel="stylesheet" href="/assets/css/vmg-header-first-paint.css?v=20261206-shell2">
 <script defer src="/assets/js/vmg-header-desk.js?v=20261206-shell2" data-vmg-header-desk-js="true"></script>
 <script defer src="/assets/js/vmg-feedback.js?v=20261206-refresh1" data-vmg-feedback-script="true"></script>
+    <script defer src="/assets/js/vmg-market-ticker.js?v=20261209-ticker-categories1"></script>
 </head>
   <body class="home-view">
     <div class="vmg-home-intro" data-vmg-intro-shell="static">
@@ -293,79 +294,7 @@
         </div>
       </section>
 
-      <section class="market-ticker-strip" aria-label="Metal price ticker">
-        <div class="market-ticker-widget">
-          <div class="tradingview-widget-container market-ticker-tradingview">
-            <div class="tradingview-widget-container__widget">
-              <div class="market-ticker-fallback">Market data temporarily unavailable.</div>
-            </div>
-            <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/?utm_source=www.vashudevanmetglobal.com&amp;utm_medium=widget_new&amp;utm_campaign=ticker-tape" rel="noopener nofollow" target="_blank"><span class="blue-text">Ticker tape</span></a><span class="trademark"> by TradingView</span></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-            {
-              "symbols": [
-                {
-                  "description": "Aluminium",
-                  "proName": "CAPITALCOM:ALUMINUM"
-                },
-                {
-                  "description": "Copper",
-                  "proName": "CAPITALCOM:MCU3"
-                },
-                {
-                  "description": "Zinc",
-                  "proName": "PEPPERSTONE:ZINC"
-                },
-                {
-                  "description": "Nickel",
-                  "proName": "PEPPERSTONE:NICKEL"
-                },
-                {
-                  "description": "Lead",
-                  "proName": "CAPITALCOM:LEAD"
-                },
-                {
-                  "description": "Iron Ore",
-                  "proName": "CAPITALCOM:TSI"
-                },
-                {
-                  "description": "Gold",
-                  "proName": "CAPITALCOM:XAUUSD"
-                },
-                {
-                  "description": "Silver",
-                  "proName": "CAPITALCOM:XAGUSD"
-                },
-                {
-                  "description": "Platinum",
-                  "proName": "PEPPERSTONE:XPTUSD"
-                },
-                {
-                  "description": "USD/INR",
-                  "proName": "FX_IDC:USDINR"
-                },
-                {
-                  "description": "GBP/INR",
-                  "proName": "FX_IDC:GBPINR"
-                },
-                {
-                  "description": "EUR/INR",
-                  "proName": "FX_IDC:EURINR"
-                }
-              ],
-              "showSymbolLogo": false,
-              "colorTheme": "light",
-              "isTransparent": true,
-              "displayMode": "compact",
-              "locale": "en"
-            }
-            </script>
-          </div>
-          <a class="market-ticker-link" href="/market/" aria-label="View market prices">
-            <span class="market-ticker-link-full">View Market</span>
-            <span class="market-ticker-link-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
+      <section class="market-ticker-strip" aria-label="Metal price ticker" data-vmg-market-ticker><div class="market-ticker-widget"></div></section>
 
       <section class="home-trust" data-vmg-stats aria-label="VMG at a glance">
         <div class="container home-container home-trust-grid">
@@ -556,7 +485,7 @@
   </div>
 </footer>
 
-    <script src="/assets/js/config.js?v=20261207-hintfollow1"></script>
+    <script src="/assets/js/config.js?v=20261209-ticker-categories1"></script>
     <script src="/assets/js/main.js?v=20261207-stats1"></script>
     <script src="/assets/js/products.render.simple.js"></script>
 
