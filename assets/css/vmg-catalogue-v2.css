@@ -232,7 +232,7 @@ body.vmg-c2-explorer .vmg-products-directory{padding-top:9px!important}
 .vmg-c2-next-button{position:relative;display:flex;flex:1;flex-direction:column;gap:4px;text-align:left;padding:12px 28px 12px 12px;border:1px solid #dfe4e9;background:#fff;border-radius:7px;color:#0a1728;cursor:pointer}
 .vmg-c2-next-button small{color:#647386;font-size:11px}.vmg-c2-next-button svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#995c30}
 .vmg-c2-edge{position:fixed;left:50%;top:auto;bottom:calc(var(--vmg-float-base,16px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1150;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:calc(100vw - 128px);padding:10px 16px;box-sizing:border-box;border:0;border-radius:12px;background:#0a1728;color:#fff;box-shadow:0 4px 16px #0a172833;cursor:pointer;touch-action:manipulation;animation:vmgC2FloatIn .18s ease-out both}
-.vmg-c2-edge svg{width:17px;height:17px;flex:0 0 17px;color:#dca978}.vmg-c2-edge svg:last-child{width:13px;height:13px;flex-basis:13px;transform:rotate(180deg);color:#fff}.vmg-c2-edge span{font:700 13px Manrope,Arial,sans-serif;white-space:nowrap;letter-spacing:0}
+.vmg-c2-edge svg{width:17px;height:17px;flex:0 0 17px;color:#dca978}.vmg-c2-edge span{font:700 13px Manrope,Arial,sans-serif;white-space:nowrap;letter-spacing:0}
 .vmg-c2-edge:focus-visible{outline:2px solid #b87943;outline-offset:2px}
 @keyframes vmgC2FloatIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.vmg-c2-edge{animation:none}}

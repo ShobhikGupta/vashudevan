@@ -1258,7 +1258,11 @@ img, button, input, textarea, select {
   .bsj-grid { grid-template-columns: 1fr; }
 }
 
+/* The provider controls its iframe height. Put attribution beside the tape,
+   beneath the existing Market link, so it no longer adds a separate full-width row. */
 .market-ticker-strip {
+  --market-ticker-rail: 124px;
+  --market-ticker-credit: 28px;
   background: #ffffff;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -1272,58 +1276,66 @@ img, button, input, textarea, select {
   overflow: hidden;
 }
 
-.market-ticker-tradingview,
+.market-ticker-tradingview {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) var(--market-ticker-rail);
+  width: 100%;
+  min-height: 58px;
+  align-items: end;
+}
+
 .market-ticker-tradingview .tradingview-widget-container__widget {
+  grid-column: 1;
+  grid-row: 1;
   display: block;
   width: 100%;
+  min-width: 0;
   min-height: 44px;
+  align-self: center;
 }
 
 .market-ticker-tradingview iframe {
   display: block;
+  max-width: 100%;
 }
 
-/* Compact the provider credit without resizing or clipping its price iframe. */
 .market-ticker-tradingview .tradingview-widget-copyright {
+  grid-column: 2;
+  grid-row: 1;
   box-sizing: border-box;
+  width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 1px 0 3px !important;
+  padding: 0 3px 3px !important;
+  text-align: center;
   font-size: 11px !important;
-  line-height: 15px !important;
+  line-height: 12px !important;
+  white-space: normal;
 }
 
 .market-ticker-link {
   position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--market-ticker-credit);
   z-index: 2;
-  width: 124px;
-  min-height: 100%;
+  width: var(--market-ticker-rail);
+  min-height: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 4px;
-  padding: 0 13px 0 22px;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.72) 16%,
-    rgba(255, 255, 255, 0.96) 46%,
-    rgba(255, 255, 255, 1) 100%
-  );
+  padding: 0 5px;
+  background: #fff;
   color: var(--ink-soft);
   font-size: 0.86rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
   border-left: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow: -14px 0 22px rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(8px) saturate(130%);
-  -webkit-backdrop-filter: blur(8px) saturate(130%);
   transition: color 180ms var(--ease-press);
 }
 
@@ -1344,7 +1356,7 @@ img, button, input, textarea, select {
 
 .market-ticker-fallback {
   min-height: 44px;
-  padding-right: 120px;
+  padding-inline: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1872,16 +1884,8 @@ img, button, input, textarea, select {
 }
 
 @media (max-width: 900px) {
-  .market-ticker-link {
-    width: 116px;
-    padding-left: 20px;
-    padding-right: 12px;
-    font-size: 0.78rem;
-  }
-
-  .market-ticker-fallback {
-    padding-right: 116px;
-  }
+  .market-ticker-strip { --market-ticker-rail: 116px; }
+  .market-ticker-link { font-size: 0.78rem; }
 
   .market-page-hero {
     padding: 26px 0 18px;
@@ -1908,18 +1912,10 @@ img, button, input, textarea, select {
 }
 
 @media (max-width: 640px) {
-  .market-ticker-link {
-    width: 104px;
-    padding-left: 14px;
-    padding-right: 10px;
-    font-size: 0.72rem;
-  }
-
-  .market-ticker-fallback {
-    justify-content: flex-start;
-    padding-left: 16px;
-    padding-right: 104px;
-  }
+  .market-ticker-strip { --market-ticker-rail: 84px; --market-ticker-credit: 28px; }
+  .market-ticker-link { font-size: 0.72rem; gap: 2px; }
+  .market-ticker-link-full { white-space: normal; text-align: center; }
+  .market-ticker-fallback { justify-content: flex-start; }
 
   .market-page-hero {
     padding: 22px 0 16px;
@@ -2004,16 +2000,8 @@ img, button, input, textarea, select {
 }
 
 @media (max-width: 380px) {
-  .market-ticker-link {
-    width: 96px;
-    padding-left: 10px;
-    padding-right: 8px;
-    font-size: 0.68rem;
-  }
-
-  .market-ticker-fallback {
-    padding-right: 96px;
-  }
+  .market-ticker-strip { --market-ticker-rail: 78px; }
+  .market-ticker-link { font-size: 0.68rem; }
 }
 
 /* Tiny overlay cards */

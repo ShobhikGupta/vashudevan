@@ -35,7 +35,7 @@ function initCatalogue(all){
  const marker=el('div','vmg-c2-sticky-marker'),catalogue=el('div','vmg-c2-layout'),sidebar=el('aside','vmg-c2-sidebar'),content=el('div','vmg-c2-content');
  const catalogueMain=el('div','vmg-c2-catalogue-main');
  sidebar.id='vmg-c2-category-sidebar';
- const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('list'),el('span',null,'Categories'),c2Icon('chevron'));edge.hidden=true;
+ const edge=button('','vmg-c2-edge');edge.setAttribute('aria-label','Browse material categories');edge.append(c2Icon('list'),el('span',null,'Categories'));edge.hidden=true;
  const sideToggle=button('','vmg-c2-side-toggle');sideToggle.setAttribute('aria-label','Collapse category sidebar');sideToggle.setAttribute('aria-controls',sidebar.id);const sideIcon=c2Icon('navright');sideToggle.append(sideIcon);
 
  const drawer=el('dialog','vmg-c2-catalogue-drawer');drawer.id='vmg-c2-category-drawer';drawer.setAttribute('aria-labelledby','vmg-c2-drawer-title');const panel=el('div','vmg-c2-drawer-panel'),head=el('div','vmg-c2-drawer-head'),heading=el('h2',null,'Browse categories');heading.id='vmg-c2-drawer-title';const close=button('','vmg-c2-drawer-close');close.setAttribute('aria-label','Close categories');close.append(c2Icon('close'));head.append(heading,close);
