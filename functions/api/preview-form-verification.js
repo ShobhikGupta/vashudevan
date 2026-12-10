@@ -21,7 +21,7 @@ export async function onRequestPost({ request }) {
       body: new URLSearchParams({ secret: '1x0000000000000000000000000000000AA', response: token })
     });
     const result = await response.json();
-    const success = response.ok && result.success === true && result.hostname === 'dummy';
+    const success = response.ok && result.success === true && result.hostname === 'example.com';
     return Response.json({ success, preview: true }, { headers });
   } catch (_) {
     return Response.json({ success: false, message: 'Preview verification is unavailable.' }, { headers });
