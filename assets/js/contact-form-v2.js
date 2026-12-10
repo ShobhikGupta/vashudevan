@@ -6,9 +6,6 @@
   if (!form || !countryPhone || form.dataset.vmgV2Bound === 'true') return;
   form.dataset.vmgV2Bound = 'true';
 
-  var PREVIEW_HOST = 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev';
-  function isPreview(){ return [PREVIEW_HOST,'localhost','127.0.0.1'].indexOf(window.location.hostname)!==-1; }
-  var PREVIEW_SITEKEY = '1x00000000000000000000AA';
   var MAX_FILES = 10;
   var MAX_TOTAL = 25 * 1024 * 1024;
   var MAX_FILE = 10 * 1024 * 1024;
@@ -67,7 +64,6 @@
   var attachmentList = document.getElementById('attachment-list');
   var attachmentError = document.getElementById('attachments-error');
   var turnstileHost = document.getElementById('contact-turnstile');
-  var turnstileError = document.getElementById('contact-turnstile-error');
 
   var selectedFiles = [];
   var startedAt = Date.now();
@@ -109,8 +105,6 @@
   var iti = null;
   var itiInput = null;
   var itiReady = false;
-  var turnstileToken = '';
-  var turnstileWidgetId = null;
 
   function setSubmitState(state) {
     if (window.VMGSubmitState && submit) window.VMGSubmitState.set(submit, state);
@@ -304,35 +298,6 @@
       reader.readAsDataURL(file);
     });
   }
-
-  function turnstileErrorSet(message) {
-    if (turnstileHost) turnstileHost.classList.add('is-invalid');
-    if (turnstileError) { turnstileError.textContent = message; turnstileError.classList.add('show'); }
-  }
-  function turnstileErrorClear() {
-    if (turnstileHost) turnstileHost.classList.remove('is-invalid');
-    if (turnstileError) { turnstileError.textContent = ''; turnstileError.classList.remove('show'); }
-  }
-  function renderTurnstile() {
-    if (!turnstileHost || turnstileWidgetId !== null) return;
-    if (!window.turnstile || typeof window.turnstile.render !== 'function') { window.setTimeout(renderTurnstile, 120); return; }
-    var preview = isPreview();
-    var sitekey = preview ? PREVIEW_SITEKEY : ((window.AppConfig && window.AppConfig.turnstileSiteKey) || '');
-    if (!sitekey) { turnstileErrorSet('Security verification is not configured yet.'); return; }
-    var options = {
-      sitekey:sitekey, theme:'light', appearance:'always', size:'flexible', action:'contact_form',
-      callback:function(token){ turnstileToken=token||''; turnstileErrorClear(); },
-      'expired-callback':function(){ turnstileToken=''; turnstileErrorSet('Security verification expired. Please verify again.'); },
-      'error-callback':function(){ turnstileToken=''; turnstileErrorSet('Security verification failed. Please try again.'); }
-    };
-    try { turnstileWidgetId = window.turnstile.render(turnstileHost, options); }
-    catch (_) { delete options.size; turnstileWidgetId = window.turnstile.render(turnstileHost, options); }
-  }
-  function resetTurnstile() {
-    turnstileToken = '';
-    try { if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId); } catch (_) {}
-  }
-
 
   // Editable suggestions depend on enquiry type. For callback, the visitor
   // can leave Message empty; a server-compatible default is sent in payload.
@@ -610,7 +575,6 @@
     if(messageRequired()&&message.length<10){invalid(fields.message,'Please describe your enquiry in at least 10 characters.');ok=false;}
     else if (enquiryMessage().length > 3000) { invalid(fields.message, 'Please keep the combined enquiry details within 3000 characters.'); ok=false; } else valid(fields.message);
     if (!fields.privacy.checked) { invalid(fields.privacy, 'Please accept the privacy policy to continue.'); ok=false; } else valid(fields.privacy);
-    if (!turnstileToken) { turnstileErrorSet('Please complete the security verification and try again.'); ok=false; } else turnstileErrorClear();
     return ok;
   }
 
@@ -632,24 +596,8 @@
         type:fields.type.value, message:enquiryMessage(), privacy:true,
         attachments:attachments, attachmentCount:attachments.length,
         website:fields.honeypot ? fields.honeypot.value : '', formStartedAt:Number(fields.startedAt.value || startedAt),
-        submittedAt:new Date().toISOString(), page:window.location.href, 'cf-turnstile-response':turnstileToken
+        submittedAt:new Date().toISOString(), page:window.location.href
       };
-    });
-  }
-
-  function send(data) {
-    var config=window.AppConfig || {};
-    // Preview dummy tokens must never reach the production business workflow.
-    if(isPreview() && (!config.contactPreviewEndpoint || config.contactPreviewSecurityReady !== true)) return Promise.reject(new Error('Preview submission is unavailable until an isolated, server-validated test endpoint is configured. Your information has been retained.'));
-    var endpoint = isPreview() ? config.contactPreviewEndpoint : (config.contactEndpoint || config.googleScriptUrl || '');
-    if (!endpoint) return Promise.reject(new Error('Submission endpoint is not configured.'));
-    if (!isPreview() && config.contactSecurityReady !== true) return Promise.reject(new Error('Server-side security and attachment handling are not deployed yet.'));
-    return fetch(endpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'}, body:JSON.stringify(data) }).then(function (response) {
-      if (!response.ok) throw new Error('The server could not accept your message.');
-      return response.json().catch(function () { return {}; });
-    }).then(function (body) {
-      if (!body || body.success !== true) throw new Error((body && body.message) || 'The server did not confirm your submission.');
-      return body;
     });
   }
 
@@ -661,7 +609,6 @@
     fields.country.dispatchEvent(new Event('change', { bubbles:true }));
     fields.type.value = ''; fields.type.dispatchEvent(new Event('change', { bubbles:true }));
     materialInput.value='';otherMaterial.value='';undecided.checked=false;materialContext=null;materialInput.dispatchEvent(new Event('change',{bubbles:true}));frequency.dispatchEvent(new Event('change',{bubbles:true}));syncContext();
-    resetTurnstile();
   }
 
   populateCountries();
@@ -670,7 +617,6 @@
   syncCountry();
   initEnhancedPhone();
   renderAttachments();
-  renderTurnstile();
 
   fields.country.addEventListener('change', function () { valid(fields.country); syncCountry(); normalizePhoneInput(); });
   fields.phone.addEventListener('input', normalizePhoneInput);
@@ -696,12 +642,17 @@
       window.setTimeout(function(){ setSubmitState('idle'); }, 280); return;
     }
     submitting = true; setSubmitState('loading'); showResult('Sending your message securely…', 'submitting');
-    payload().then(send).then(function(){
-      setSubmitState('success'); showResult('Thank you! Your message has been sent.', 'success'); resetSuccess(); showSuccessGlow();
+    payload().then(function(data){
+      if (!window.VMGFormSecurity) throw new Error('Security verification is temporarily unavailable. Please try again.');
+      return window.VMGFormSecurity.submit(form, data, turnstileHost);
+    }).then(function(result){
+      setSubmitState('success');
+      showResult(result.preview ? window.VMGFormSecurity.previewMessage : 'Thank you! Your message has been sent.', 'success');
+      resetSuccess(); showSuccessGlow();
       window.setTimeout(function(){ setSubmitState('idle'); }, 1800);
     }).catch(function(error){
       setSubmitState('error'); showResult(error && error.message ? error.message : 'Unable to send your message. Please try again.', 'error');
-      resetTurnstile(); window.setTimeout(function(){ setSubmitState('idle'); }, 280);
+      window.setTimeout(function(){ setSubmitState('idle'); }, 280);
     }).finally(function(){ submitting=false; });
   }, true);
 })();

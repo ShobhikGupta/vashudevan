@@ -66,6 +66,8 @@ window.VMGSearchCore=(function coreFactory(){
   window.AppConfig = window.AppConfig || {};
   window.AppConfig.googleScriptUrl = 'https://script.google.com/macros/s/AKfycbxsmNbhUkhWY3hEmYof4dGi7cOEYEbMDoBSFe3erSciipp-_-tI1RKuQ7P3ms9gyYYR/exec';
   window.AppConfig.contactEndpoint = window.AppConfig.contactEndpoint || '';
+  // Enable only after the consolidated Apps Script verifies all four actions.
+  window.AppConfig.publicFormSecurityReady = window.AppConfig.publicFormSecurityReady === true;
   // Enabled only because the deployed Apps Script now performs
   // server-side Turnstile verification, routing, spam guards
   // and attachment handling.
@@ -134,7 +136,7 @@ window.VMGSearchCore=(function coreFactory(){
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
-  loadScript('/assets/js/vmg-feedback.js?v=20261206-refresh1', 'data-vmg-feedback-script');
+  loadScript('/assets/js/vmg-feedback.js?v=20261210-turnstile', 'data-vmg-feedback-script');
   loadScript('/assets/js/vmg-help.js?v=20261204-nav-fix', 'data-vmg-help-script');
   loadScript('/assets/js/vmg-chatbot-controller.js?v=20261204-minerals', 'data-vmg-chatbot-controller-script');
 })();

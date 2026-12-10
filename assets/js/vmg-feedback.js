@@ -22,9 +22,10 @@
   }
 
   ensureStyle('/assets/css/vmg-submit-state.css?v=20260905a','data-vmg-submit-state-style');
-  ensureScript('/assets/js/vmg-submit-state.js?v=20260905a','data-vmg-submit-state-script');
+  ensureScript('/assets/js/vmg-popup-security.js?v=20261210-turnstile','data-vmg-popup-security');
+  ensureScript('/assets/js/vmg-submit-state.js?v=20261210-turnstile','data-vmg-submit-state-script');
   ensureStyle('/assets/css/vmg-footer.css','data-vmg-footer-style');
-  ensureScript('/assets/js/vmg-footer.js?v=20260905a','data-vmg-footer-script');
+  ensureScript('/assets/js/vmg-footer.js?v=20261210-turnstile','data-vmg-footer-script');
 })();
 
 (function () {
@@ -102,6 +103,7 @@
         '<button class="vmg-feedback-close" type="button" aria-label="Close feedback panel">' + closeIcon + '</button>',
       '</div>',
       '<form class="vmg-feedback-form" id="vmg-feedback-form" novalidate>',
+        '<input type="text" name="website" hidden autocomplete="off" tabindex="-1">',
         '<div class="vmg-feedback-group">',
           '<span class="vmg-feedback-rating-label">How was your experience? <span class="vmg-feedback-required">*</span></span>',
           '<div class="vmg-feedback-rating-options" role="group" aria-label="Feedback rating">',
@@ -167,6 +169,7 @@
     var drawer = document.getElementById(DRAWER_ID);
     if (!drawer) return;
     lastFocused = trigger || document.activeElement;
+    drawer.querySelector('form').dataset.startedAt = String(Date.now());
     document.body.classList.add('vmg-feedback-open');
     drawer.setAttribute('aria-hidden', 'false');
     document.querySelectorAll('.vmg-feedback-trigger').forEach(function (item) {
@@ -239,14 +242,16 @@
       return;
     }
 
-    var endpoint = window.AppConfig && window.AppConfig.googleScriptUrl;
-    if (!endpoint) {
+    var security = window.VMGFormSecurity;
+    if (!security) {
       setStatus('Feedback submission is temporarily unavailable.', 'is-error');
       return;
     }
 
     var payload = {
       source: 'website-feedback',
+      website: form.elements.website.value,
+      formStartedAt: Number(form.dataset.startedAt),
       type: 'Website Feedback',
       rating: rating,
       email: email,
@@ -262,19 +267,14 @@
     submitState(submitButton, 'loading');
     setStatus('Sending feedback…', '');
 
-    fetch(endpoint, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).then(function () {
-      setStatus('Thank you. Your feedback has been sent.', 'is-success');
+    security.submit(form, payload).then(function (result) {
+      setStatus(result.preview ? security.previewMessage : 'Thank you. Your feedback has been sent.', 'is-success');
       submitState(submitButton, 'success');
       resetForm();
       window.setTimeout(closeDrawer, 1300);
       window.setTimeout(function () { submitState(submitButton, 'idle'); }, 1400);
-    }).catch(function () {
-      setStatus('Could not send feedback. Please try again.', 'is-error');
+    }).catch(function (error) {
+      setStatus(error.message || 'Could not send feedback. Please try again.', 'is-error');
       submitState(submitButton, 'error');
       window.setTimeout(function () { submitState(submitButton, 'idle'); }, 280);
     }).finally(function () {

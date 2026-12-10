@@ -99,7 +99,7 @@
 
     function loadV2() {
       if (document.querySelector('script[data-vmg-contact-v2]')) return;
-      ensureScript('/assets/js/contact-form-v2.js?v=20261207-glow1', 'data-vmg-contact-v2');
+      ensureScript('/assets/js/contact-form-v2.js?v=20261210-turnstile', 'data-vmg-contact-v2');
     }
 
     if (window.VMGCountryPhone) loadV2();

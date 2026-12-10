@@ -98,6 +98,7 @@
     var input=form.querySelector('.vmg-footer-subscribe-input');
     var button=form.querySelector('.vmg-footer-subscribe-button');
     var status=form.querySelector('.vmg-footer-subscribe-status');
+    var submitting=false;
 
     function clearStatus(){
       status.textContent='';
@@ -109,6 +110,7 @@
 
     form.addEventListener('submit',function(event){
       event.preventDefault();
+      if(submitting)return;
       clearStatus();
       var email=(input.value||'').trim();
       if(!email){
@@ -126,28 +128,33 @@
         return;
       }
 
-      var endpoint=window.AppConfig&&window.AppConfig.googleScriptUrl;
-      if(!endpoint){
+      var security=window.VMGFormSecurity;
+      if(!security){
         status.textContent='Subscription is temporarily unavailable.';
         status.classList.add('is-error');
         return;
       }
 
+      submitting=true;
       button.disabled=true;
       button.textContent='Sending…';
       status.textContent='Sending subscription request…';
 
-      fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'trade-updates-subscription',type:'Trade Updates Subscription',email:email,'MAIL ID':email,page:window.location.href,submittedAt:new Date().toISOString()})})
-        .then(function(){
-          status.textContent='Thank you. Your subscription request was sent.';
+      security.submit(form,{
+        source:'trade-updates-subscription',type:'Trade Updates Subscription',
+        email:email.toLowerCase(),'MAIL ID':email.toLowerCase(),
+        page:window.location.href,submittedAt:new Date().toISOString()
+      }).then(function(result){
+          status.textContent=result.preview ? security.previewMessage : 'Thank you. Your subscription request was sent.';
           status.classList.add('is-success');
           form.reset();
         })
-        .catch(function(){
-          status.textContent='Could not send the request. Please try again.';
+        .catch(function(error){
+          status.textContent=error.message || 'Could not send the request. Please try again.';
           status.classList.add('is-error');
         })
         .finally(function(){
+          submitting=false;
           button.disabled=false;
           button.textContent='Subscribe';
         });

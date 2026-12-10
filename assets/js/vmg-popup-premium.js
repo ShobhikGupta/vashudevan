@@ -56,7 +56,6 @@
       '.opening-popup-close{top:0!important;right:0!important;width:28px!important;height:28px!important;display:grid!important;place-items:center!important;padding:0!important;color:#667085!important;font-size:19px!important;border-radius:8px!important;z-index:3!important}',
       '.opening-popup-close:hover{background:#f5f6f7!important;color:#344054!important}',
       '.opening-popup-submit:disabled{background:#e9ebef!important;color:#98a2b3!important;box-shadow:none!important}',
-      '.opening-popup-turnstile-field{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}',
       '@media(max-width:430px){.opening-popup-brand{margin-bottom:12px;padding-bottom:11px}.opening-popup-brand-logo{max-width:238px;height:auto;margin-bottom:8px}.opening-popup-contact-row{gap:7px;font-size:10.25px}.opening-popup-contact-item{gap:4px}.opening-popup-contact-item svg{width:15px;height:15px;flex-basis:15px}.opening-popup-contact-separator{height:15px}}',
       '@media(max-width:360px){.opening-popup-contact-row{font-size:9.7px;gap:5px}.opening-popup-contact-item{gap:3px}}',
       '@media(prefers-reduced-motion:reduce){.opening-popup-overlay.vmg-premium-overlay{animation:vmgPopupBackdropIn 120ms linear forwards}.opening-popup-overlay.vmg-premium-overlay.is-closing{animation:vmgPopupBackdropOut 120ms linear forwards}.opening-popup-card.vmg-premium-card{animation:vmgPopupFadeIn 120ms linear forwards;transform:none!important}.opening-popup-card.vmg-premium-card.is-closing{animation:vmgPopupFadeOut 120ms linear forwards;transform:none!important}@keyframes vmgPopupFadeIn{from{opacity:0}to{opacity:1}}@keyframes vmgPopupFadeOut{from{opacity:1}to{opacity:0}}}'
@@ -94,6 +93,7 @@
         '<button type="button" class="opening-popup-close" aria-label="Close">×</button>',
       '</div>',
       '<form class="opening-popup-form" novalidate>',
+        '<input type="text" name="website" hidden autocomplete="off" tabindex="-1">',
         '<div class="field">',
           '<label for="op-country">Country*</label>',
           '<select id="op-country" name="country" required aria-required="true">' + buildCountryOptions() + '</select>',
@@ -113,7 +113,7 @@
           '<div class="error-text" data-for="email"></div>',
         '</div>',
         '<div class="opening-popup-actions"><button type="submit" class="opening-popup-submit" disabled>Submit</button></div>',
-        '<div class="opening-popup-success" style="display:none;">Thank you! We\'ll be in touch soon.</div>',
+        '<div class="opening-popup-success" role="status" aria-live="polite" style="display:none;">Thank you! We\'ll be in touch soon.</div>',
       '</form>'
     ].join('');
   }
@@ -166,7 +166,7 @@
     if (emailValue && !emailOk) setError(card, 'email', 'Please enter a valid email.');
     else setError(card, 'email', '');
 
-    button.disabled = !(country.value && phoneOk && emailOk);
+    button.disabled = card.querySelector('.opening-popup-form').dataset.submitting === 'true' || !(country.value && phoneOk && emailOk);
     return !button.disabled;
   }
 
@@ -224,6 +224,7 @@
     var email = card.querySelector('#op-email');
     var button = card.querySelector('.opening-popup-submit');
     var success = card.querySelector('.opening-popup-success');
+    var startedAt = Date.now();
 
     function refresh() {
       syncCountry(card);
@@ -246,19 +247,27 @@
       var e164 = entry && national ? '+' + entry.dialCode + national : phone.value.trim();
       var countryName = entry ? entry.name : country.options[country.selectedIndex].text;
 
-      var endpoint = (window.AppConfig && (window.AppConfig.googleScriptUrl || window.AppConfig.contactEndpoint)) || '';
-      if (!endpoint) {
+      var security = window.VMGFormSecurity;
+      if (!security) {
         success.style.display = 'block';
-        success.textContent = 'Submission endpoint is not configured.';
+        success.textContent = 'Security verification is temporarily unavailable. Please try again.';
         return;
       }
 
-      submittedThisPageLoad = true;
-      clearTimer('reopen');
+      form.dataset.submitting = 'true';
       button.disabled = true;
+      success.classList.remove('is-success');
+      success.style.display = 'block';
+      success.textContent = 'Verifying securely…';
 
       var payload = {
         source: 'popup',
+        website: form.elements.website.value,
+        formStartedAt: startedAt,
+        phoneDialCode: entry ? '+' + entry.dialCode : '',
+        phoneNational: national,
+        phoneDisplay: entry ? '+' + entry.dialCode + ' ' + national : e164,
+        countryIso2: entry ? entry.iso2 : '',
         submittedAt: new Date().toISOString(),
         page: window.location.href,
         phone: e164,
@@ -271,22 +280,20 @@
         'MAIL ID': email.value.trim()
       };
 
-      try {
-        window.fetch(endpoint, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        success.style.display = 'block';
-        success.textContent = 'Thank you! Your details have been submitted.';
-        window.setTimeout(closePopup, 1400);
-      } catch (_) {
-        submittedThisPageLoad = false;
-        success.style.display = 'block';
-        success.textContent = 'Sorry, there was a problem sending your details. Please try again.';
+      security.submit(form, payload).then(function (result) {
+        if (!card.isConnected) return;
+        submittedThisPageLoad = true;
+        clearTimer('reopen');
+        success.classList.add('is-success');
+        success.textContent = result.preview ? security.previewMessage : 'Thank you! Your details have been submitted.';
+        window.setTimeout(function () { if (active && active.card === card) closePopup(); }, 1400);
+      }).catch(function (error) {
+        if (!card.isConnected) return;
+        delete form.dataset.submitting;
+        success.textContent = error.message || 'Sorry, there was a problem sending your details. Please try again.';
+        if (window.VMGSubmitState) window.VMGSubmitState.set(button, 'error');
         validateLive(card);
-      }
+      });
     });
   }
 

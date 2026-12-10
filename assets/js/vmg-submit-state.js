@@ -35,8 +35,7 @@
     document.head.appendChild(script);
   }
   load('/assets/js/vmg-country-phone.js?v=20260905a', 'data-vmg-country-phone');
-  load('/assets/js/vmg-popup-security.js?v=20260905c', 'data-vmg-popup-security');
-  load('/assets/js/vmg-popup-premium.js?v=20260909b', 'data-vmg-popup-premium');
+  load('/assets/js/vmg-popup-premium.js?v=20261210-turnstile', 'data-vmg-popup-premium');
 })();
 
 (function () {
@@ -161,7 +160,7 @@
       var successObserver = new MutationObserver(function () {
         var style = window.getComputedStyle(success);
         var visible = style.display !== 'none' && style.visibility !== 'hidden' && (success.textContent || '').trim();
-        if (visible) set(button, 'success');
+        if (visible && success.classList.contains('is-success')) set(button, 'success');
       });
       successObserver.observe(success, { attributes: true, childList: true, characterData: true, subtree: true });
     }

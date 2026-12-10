@@ -18,19 +18,15 @@
     FEEDBACK
     Trade Updates Subscription
 
-  Required Script Properties:
-    CONTACT_TURNSTILE_SECRET_KEY
-    POPUP_TURNSTILE_SECRET_KEY
+  Script Properties:
     CONTACT_UPLOAD_FOLDER_ID
+    TURNSTILE_SECRET_KEY (shared production widget)
+    CONTACT_TURNSTILE_SECRET_KEY and POPUP_TURNSTILE_SECRET_KEY
+      (legacy per-widget fallbacks; feedback and subscriptions use the
+      contact widget when a shared production widget is not configured)
 
-  Compatibility fallback (optional during migration):
-    TURNSTILE_SECRET_KEY
-
-  Optional preview-only Script Property:
-    TURNSTILE_ALLOW_TEST_HOSTNAME = true
-
-  Set the optional preview property only while testing Cloudflare's documented test
-  sitekey on Netlify. Remove it or set it to false before production verification.
+  Cloudflare Pages preview uses a separate verification endpoint. This web
+  app accepts verified tokens only from the public website hostnames.
   Never put the real Turnstile secret or private Drive folder ID in GitHub.
 */
 
@@ -197,20 +193,16 @@ function vmgCacheGate_(options) {
 
 function vmgTurnstileSecret_(expectedAction) {
   var props = PropertiesService.getScriptProperties();
-  if (expectedAction === 'popup_form') {
-    return props.getProperty('POPUP_TURNSTILE_SECRET_KEY') || props.getProperty('TURNSTILE_SECRET_KEY') || '';
-  }
-  if (expectedAction === 'contact_form') {
-    return props.getProperty('CONTACT_TURNSTILE_SECRET_KEY') || props.getProperty('TURNSTILE_SECRET_KEY') || '';
-  }
-  return '';
+  var shared = props.getProperty('TURNSTILE_SECRET_KEY');
+  if (shared) return shared;
+  var key = expectedAction === 'popup_form' ? 'POPUP_TURNSTILE_SECRET_KEY' : 'CONTACT_TURNSTILE_SECRET_KEY';
+  return props.getProperty(key) || '';
 }
 
 function vmgVerifyTurnstile_(token, expectedAction) {
   var secret = vmgTurnstileSecret_(expectedAction);
   if (!secret) return { ok: false, message: 'Security verification is not configured.' };
-  token = vmgNormalize_(token, 4096);
-  if (!token) return { ok: false, message: 'Please complete the security verification and try again.' };
+  if (typeof token !== 'string' || !token || token.length > 2048) return { ok: false, message: 'Please complete the security verification and try again.' };
 
   try {
     var response = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -223,13 +215,9 @@ function vmgVerifyTurnstile_(token, expectedAction) {
     if (expectedAction && body.action !== expectedAction) return { ok: false, message: 'Security verification failed.' };
 
     var hostname = vmgNormalize_(body.hostname, 255).toLowerCase();
-    var allowTestHostname = String(PropertiesService.getScriptProperties().getProperty('TURNSTILE_ALLOW_TEST_HOSTNAME') || '').toLowerCase() === 'true';
-    var validHostname = hostname === 'vashudevan.com' || hostname === 'www.vashudevan.com' ||
-      hostname === 'deploy-preview-12--exquisite-hotteok-531d58.netlify.app' ||
-      /--exquisite-hotteok-531d58\.netlify\.app$/.test(hostname);
-
-    if (hostname === 'dummy' && allowTestHostname) validHostname = true;
-    if (!validHostname) return { ok: false, message: 'Security verification failed.' };
+    if (hostname !== 'vashudevan.com' && hostname !== 'www.vashudevan.com') {
+      return { ok: false, message: 'Security verification failed.' };
+    }
     return { ok: true };
   } catch (error) {
     return { ok: false, message: 'Security verification could not be completed.' };
@@ -390,6 +378,9 @@ function vmgValidateFeedbackSecurity_(raw) {
   if (!comments || comments.length > 1500) return { ok: false, message: 'Feedback comments are required and must be 1500 characters or fewer.' };
   if (email && !vmgEmailValid_(email)) return { ok: false, message: 'Invalid email address.' };
 
+  var turnstile = vmgVerifyTurnstile_(data['cf-turnstile-response'], 'feedback_form');
+  if (!turnstile.ok) return turnstile;
+
   var identity = vmgSha256_((email || 'anonymous') + '|' + rating).slice(0, 32);
   var duplicate = vmgSha256_(email + '|' + rating + '|' + comments).slice(0, 40);
   var cacheGate = vmgCacheGate_({
@@ -423,6 +414,9 @@ function vmgValidateSubscription_(raw) {
   var email = vmgEmail_(data.email || data['MAIL ID']);
   var page = vmgNormalize_(data.page, 1000);
   if (!vmgEmailValid_(email)) return { ok: false, message: 'Invalid email address.' };
+
+  var turnstile = vmgVerifyTurnstile_(data['cf-turnstile-response'], 'subscription_form');
+  if (!turnstile.ok) return turnstile;
 
   var cache = CacheService.getScriptCache();
   var key = 'vmg_subscribe_' + vmgSha256_(email).slice(0, 40);
