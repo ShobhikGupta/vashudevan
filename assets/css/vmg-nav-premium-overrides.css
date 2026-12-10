@@ -17,9 +17,9 @@
 
   /* Stable three-column Tier 1. Equal side columns keep the VMG lockup truly centered. */
   .vmg-nav-brand-row {
-    width: min(1400px, calc(100% - 72px));
+    width: min(1240px, calc(100% - 80px));
     min-height: 82px;
-    grid-template-columns: minmax(360px, 1fr) auto minmax(360px, 1fr);
+    grid-template-columns: minmax(330px, 1fr) auto minmax(330px, 1fr);
     gap: 20px;
     border: 0;
   }
@@ -172,7 +172,7 @@
   }
 
   .vmg-econship-header .site-nav > ul {
-    width: min(1200px, calc(100% - 56px));
+    width: min(1440px, calc(100% - 96px));
     min-height: 52px;
   }
 
@@ -291,7 +291,7 @@
 
 @media (max-width: 1320px) and (min-width: 992px) {
   .vmg-nav-brand-row {
-    width: calc(100% - 48px);
+    width: min(1240px, calc(100% - 48px));
     grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 1fr);
     gap: 16px;
   }
@@ -443,3 +443,47 @@
     transform: none;
   }
 }
+
+/* VMG desktop Tier 2: six evenly distributed navigation tracks with
+   wider coverage but deliberate outer gutters, like the user's reference. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .vmg-econship-header .site-nav > ul {
+    width: calc(100% - 48px);
+  }
+}
+
+/* Keyboard-visible focus and restrained premium desktop feedback. */
+@media (min-width: 992px) {
+  .vmg-econship-header .site-nav > ul > li > a:focus-visible {
+    outline: 2px solid #e1b487;
+    outline-offset: -5px;
+    border-radius: 3px;
+  }
+  .vmg-econship-header .site-nav > ul > li > a:hover::before,
+  .vmg-econship-header .site-nav > ul > li > a:focus-visible::before {
+    width: 42px;
+  }
+  .vmg-econship-header .site-nav .submenu {
+    box-shadow: 0 12px 28px rgba(10,23,40,.14);
+  }
+  .vmg-econship-header .site-nav .submenu a:focus-visible {
+    outline: 2px solid #b87943;
+    outline-offset: -2px;
+  }
+}
+@media (max-width: 991px) {
+  .vmg-econship-header .site-nav > ul > li > a:focus-visible,
+  .vmg-econship-header .site-nav .submenu a:focus-visible,
+  .vmg-econship-header .nav-toggle:focus-visible {
+    outline: 2px solid #d3a378;
+    outline-offset: -3px;
+  }
+}
+
+/* Keep approved header emblem bounded independently of asset timing. */
+.site-header.vmg-econship-header .logo > img.vmg-updated-header-logo{max-width:48px!important;max-height:68px!important;object-fit:contain!important;flex-shrink:0!important}
+@media(max-width:991px){.site-header.vmg-econship-header .logo > img.vmg-updated-header-logo{max-width:30px!important;max-height:46px!important}}
+.site-header .vmg-social-link[aria-label*="whatsapp" i]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20role%3D%22img%22%20aria-label%3D%22WhatsApp%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%2325D366%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M17.3%2014.4c-.25-.12-1.47-.72-1.7-.8-.23-.08-.4-.12-.57.13-.17.24-.65.79-.8.95-.15.16-.3.18-.55.06-.25-.13-1.06-.39-2.02-1.23-.75-.65-1.26-1.46-1.41-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.28.38-.42.13-.14.17-.24.25-.4.08-.16.04-.3-.02-.42-.06-.12-.57-1.35-.78-1.84-.2-.49-.41-.42-.57-.43h-.48c-.17%200-.44.06-.67.3-.23.25-.88.85-.88%202.07%200%201.22.91%202.4%201.04%202.57.13.16%201.79%202.67%204.34%203.74.61.26%201.08.41%201.45.53.61.19%201.16.16%201.6.1.49-.07%201.47-.59%201.68-1.16.21-.57.21-1.06.15-1.16-.06-.1-.23-.16-.48-.28Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M12%203.3a8.7%208.7%200%200%200-7.5%2013.1L3.3%2020.7l4.4-1.15A8.7%208.7%200%201%200%2012%203.3Zm0%201.75a6.95%206.95%200%200%201%205.93%2010.58%206.95%206.95%200%200%201-9.88%202.22l-.42-.25-2.2.58.59-2.14-.27-.44A6.96%206.96%200%200%201%2012%205.05Z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E")!important}
+.site-header .vmg-social-link[aria-label*="facebook" i]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20role%3D%22img%22%20aria-label%3D%22Facebook%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%231877F2%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M13.5%2022v-9h3l.45-3.5H13.5V7.25c0-1.01.28-1.7%201.73-1.7H17V2.42c-.31-.04-1.37-.13-2.61-.13-2.58%200-4.35%201.58-4.35%204.48V9.5H7.12V13h2.92v9h3.46Z%22%2F%3E%3C%2Fsvg%3E")!important}
+.site-header .vmg-social-link[aria-label*="linkedin" i]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20role%3D%22img%22%20aria-label%3D%22LinkedIn%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%223.5%22%20fill%3D%22%230A66C2%22%2F%3E%3Ccircle%20cx%3D%226.1%22%20cy%3D%227%22%20r%3D%221.55%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M4.75%209.55h2.7V18h-2.7V9.55Zm4.5%200h2.59v1.16h.04c.36-.68%201.24-1.4%202.55-1.4%202.73%200%203.24%201.8%203.24%204.14V18h-2.7v-4.03c0-.96-.02-2.2-1.34-2.2-1.34%200-1.55%201.05-1.55%202.13V18h-2.7V9.55Z%22%2F%3E%3C%2Fsvg%3E")!important}
+.site-header .vmg-social-link[aria-label*="instagram" i]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20role%3D%22img%22%20aria-label%3D%22Instagram%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ig%22%20x1%3D%223%22%20y1%3D%2221%22%20x2%3D%2221%22%20y2%3D%223%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23FEDA75%22%2F%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23FA7E1E%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23D62976%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23962FBF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234F5BD5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225.2%22%20fill%3D%22url(%23ig)%22%2F%3E%3Crect%20x%3D%225.1%22%20y%3D%225.1%22%20width%3D%2213.8%22%20height%3D%2213.8%22%20rx%3D%224.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.25%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2217.05%22%20cy%3D%226.95%22%20r%3D%221.05%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")!important}

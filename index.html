@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Vashudevan Met Global LLP</title>
-    <meta name="description" content="Vashudevan Met Global LLP — Recycling your material around the world. Non-ferrous and ferrous scrap trade with global reach.">
-    <link rel="icon" href="assets/img/LOGO.png">
-    <link rel="stylesheet" href="assets/css/styles.css?v=7">
-    
+    <title>Recyclable Metal Supply &amp; Sourcing | Vashudevan MetGlobal LLP</title>
+    <meta name="description" content="VMG is a Surat, India-based recyclable-metal supply-chain partner supporting sourcing, supply, inspection, documentation and shipment coordination.">
+    <link rel="icon" href="/assets/img/LOGO.png">
+    <script src="/assets/js/vmg-home-intro.js?v=20260916a" async></script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261209-ticker-slim2">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CJ7X607D5"></script>
     <script>
@@ -17,16 +18,144 @@
 
       gtag('config', 'G-6CJ7X607D5');
     </script>
-  
+
     <link rel="stylesheet" href="/assets/css/vmg-trade-nav.css" data-vmg-trade-nav="true">
-    <link rel="stylesheet" href="/assets/css/vmg-nav-premium-overrides.css" data-vmg-nav-premium="true">
+    <link rel="stylesheet" href="/assets/css/vmg-nav-premium-overrides.css?v=20261206-shell2" data-vmg-nav-premium="true">
     <link rel="stylesheet" href="/assets/css/vmg-feedback.css" data-vmg-feedback-style="true">
     <link rel="stylesheet" href="/assets/css/vmg-footer.css" data-vmg-footer-style="true">
     <link rel="stylesheet" href="/assets/css/vmg-responsive-polish.css?v=20260821g" data-vmg-responsive-polish="true">
     <link rel="stylesheet" href="/assets/css/vmg-header-sticky-fix.css?v=20260822b" data-vmg-header-sticky-fix="true">
-  </head>
+    <link rel="preload" href="/assets/img/vmg-home-intro-poster.webp?v=20260916a" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="/assets/video/vmg-home-intro.mp4?v=20260916a" as="video" type="video/mp4">
+    <style>
+      .vmg-home-intro{position:fixed;inset:0;z-index:2147483000;background:#fff;overflow:hidden;opacity:1}
+      .vmg-home-intro-poster,.vmg-home-intro-media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+      .vmg-home-intro-poster{z-index:2;opacity:1;visibility:visible;transition:opacity 40ms linear 80ms}
+      .vmg-home-intro .vmg-home-intro-poster.is-hidden{opacity:0;pointer-events:none}
+      .vmg-home-intro-media{z-index:1;opacity:0;visibility:hidden;transition:opacity 90ms linear}
+      .vmg-home-intro-media.is-active{z-index:3;opacity:1;visibility:visible}
+      .vmg-home-intro-proxy{position:fixed;z-index:4;display:block;opacity:0;visibility:hidden;pointer-events:none;overflow:visible;transform-origin:0 0;will-change:transform,opacity;backface-visibility:hidden;contain:layout paint style}
+      .vmg-home-intro-proxy>img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;object-fit:fill!important;opacity:1!important;visibility:visible!important;transition:none!important;animation:none!important;transform:none!important;filter:none!important}
+      .vmg-home-intro-skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:5;min-width:44px;min-height:44px;border:1px solid rgba(16,24,40,.14);border-radius:999px;background:rgba(255,255,255,.9);color:#344054;padding:9px 14px;font:600 12px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em;box-shadow:0 4px 18px rgba(16,24,40,.08);cursor:pointer;backdrop-filter:blur(8px)}
+      .vmg-home-intro-skip:hover,.vmg-home-intro-skip:focus-visible{background:#fff;color:#101828;outline:2px solid rgba(10,23,40,.24);outline-offset:2px}
+      .vmg-home-intro-poster.vmg-emergency-motion{animation:vmgEmergencyIntro 4.9s cubic-bezier(.22,.61,.36,1) both}
+      @keyframes vmgEmergencyIntro{0%{transform:translate3d(-2%,0,0) scale(.985)}45%{transform:translate3d(1%,0,0) scale(1.01)}100%{transform:translate3d(0,0,0) scale(1)}}
+      @media(max-width:600px){.vmg-home-intro-skip{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));padding:8px 12px;font-size:11px}}
+    </style>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vashudevan MetGlobal LLP">
+    <meta property="og:title" content="Recyclable Metal Supply &amp; Sourcing | Vashudevan MetGlobal LLP">
+    <meta property="og:description" content="VMG is a Surat, India-based recyclable-metal supply-chain partner supporting sourcing, supply, inspection, documentation and shipment coordination.">
+    <meta property="og:image" content="https://vashudevan.com/assets/img/vmg-open-graph.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="2048">
+    <meta property="og:image:height" content="682">
+    <meta property="og:image:alt" content="Vashudevan MetGlobal LLP logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recyclable Metal Supply &amp; Sourcing | Vashudevan MetGlobal LLP">
+    <meta name="twitter:description" content="VMG is a Surat, India-based recyclable-metal supply-chain partner supporting sourcing, supply, inspection, documentation and shipment coordination.">
+    <meta name="twitter:image" content="https://vashudevan.com/assets/img/vmg-open-graph.png">
+      <meta property="og:url" content="https://vashudevan.com/">
+      <meta name="twitter:image:alt" content="Vashudevan MetGlobal LLP logo">
+      <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://vashudevan.com/">
+    <!-- VMG SEO SCHEMA START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://vashudevan.com/#organization",
+  "name": "Vashudevan MetGlobal LLP",
+  "alternateName": [
+    "VMG",
+    "Vashudevan Met Global LLP"
+  ],
+  "url": "https://vashudevan.com/",
+  "logo": "https://vashudevan.com/assets/img/vmg-combined-logo.png",
+  "description": "Global recyclable-metal supply-chain partner supporting sourcing, supply, inspection, documentation and shipment coordination.",
+  "telephone": "+919879208178",
+  "email": "exim@vashudevan.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Office No. 501, 5th Floor, Western Business Park, Vesu",
+    "addressLocality": "Surat",
+    "addressRegion": "Gujarat",
+    "postalCode": "395007",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/109161337/",
+    "https://www.facebook.com/profile.php?id=61577681908111",
+    "https://www.instagram.com/vashudevan_metglobal_llp/"
+  ],
+  "duns": "861572919",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "LLPIN",
+      "value": "AAP-2761"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "GSTIN",
+      "value": "24AARFV7153Q1Z7"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "D-U-N-S",
+      "value": "861572919"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "name": "Sujit Gupta",
+      "contactType": "Managing Director",
+      "telephone": "+919879208178"
+    },
+    {
+      "@type": "ContactPoint",
+      "name": "Shobhik Gupta",
+      "contactType": "Business Enquiries",
+      "telephone": "+919316571362"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://vashudevan.com/#website",
+  "name": "Vashudevan MetGlobal LLP",
+  "alternateName": "VMG",
+  "url": "https://vashudevan.com/",
+  "publisher": {
+    "@id": "https://vashudevan.com/#organization"
+  }
+}
+</script>
+    <!-- VMG SEO SCHEMA END -->
+    <link rel="stylesheet" href="/assets/css/vmg-premium-system.css?v=20261201-track-v2">
+  <link rel="stylesheet" href="/assets/css/vmg-mobile-search.css?v=20261204-hero-circle-fill-v9">
+<link rel="stylesheet" href="/assets/css/vmg-header-desk.css?v=20261206-shell2" data-vmg-header-desk-css="true">
+<link rel="stylesheet" href="/assets/css/vmg-catalogue-v2.css?v=20261209-ticker-slim2" data-vmg-catalogue-v2-css="true">
+<link rel="stylesheet" href="/assets/css/vmg-inset-mobile-nav.css?v=20261204k">
+<link rel="stylesheet" href="/assets/css/vmg-header-combined.css?v=20261206-shell2">
+<link rel="stylesheet" href="/assets/css/vmg-header-consistency.css?v=20261206-shell2">
+<link rel="stylesheet" href="/assets/css/vmg-header-first-paint.css?v=20261206-shell2">
+<script defer src="/assets/js/vmg-header-desk.js?v=20261206-shell2" data-vmg-header-desk-js="true"></script>
+<script defer src="/assets/js/vmg-feedback.js?v=20261210-turnstile" data-vmg-feedback-script="true"></script>
+    <script defer src="/assets/js/vmg-market-ticker.js?v=20261209-ticker-categories1"></script>
+<link rel="stylesheet" href="/assets/css/vmg-approach.css?v=20261210a" data-vmg-approach-style><script type="module" src="/assets/js/vmg-approach.js?v=20261210a"></script></head>
   <body class="home-view">
-    <header class="site-header vmg-econship-header" data-vmg-static-header="true">
+    <div class="vmg-home-intro" data-vmg-intro-shell="static">
+      <img class="vmg-home-intro-poster" src="/assets/img/vmg-home-intro-poster.webp?v=20260916a" alt="" aria-hidden="true" loading="eager" decoding="sync" fetchpriority="high">
+      <div class="vmg-home-intro-proxy" aria-hidden="true"><img src="/assets/img/vmg-combined-logo.png" alt="" loading="eager" decoding="async" fetchpriority="high"></div>
+      <button class="vmg-home-intro-skip" type="button" aria-label="Skip intro">Skip Intro</button>
+    </div>
+    <noscript><style>.vmg-home-intro{display:none!important}</style></noscript>
+    <header class="site-header vmg-econship-header" data-vmg-static-header="true" data-vmg-shell-v2="true">
   <div class="container header-inner">
     <div class="vmg-nav-brand-row">
       <div class="vmg-track-shipment">
@@ -37,21 +166,19 @@
         </form>
       </div>
 
-      <a class="logo" href="/index.html" aria-label="Vashudevan MetGlobal LLP home">
-        <img class="vmg-updated-header-logo" src="/assets/img/vmg-header-logo.svg" alt="Vashudevan MetGlobal LLP logo" width="48" height="64">
-        <span>Vashudevan MetGlobal LLP</span>
-      </a>
+      <a class="logo vmg-logo-combined" href="/" aria-label="Vashudevan MetGlobal LLP home"><img class="vmg-header-logo-combined" src="/assets/img/vmg-combined-logo.png" alt="Vashudevan MetGlobal LLP logo" width="1904" height="724" fetchpriority="high" loading="eager" style="width:216px;height:auto;max-width:100%;max-height:82px;object-fit:contain"></a>
 
       <div class="vmg-nav-socials">
         <button class="vmg-feedback-trigger vmg-feedback-trigger-desktop" type="button" aria-controls="vmg-feedback-drawer" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9h8M8 12h5"/></svg>
           <span>Give Feedback</span>
         </button>
+        <button type="button" class="vmg-header-desk" id="vmg-header-desk" aria-label="VMG Help Desk" aria-expanded="false" aria-controls="vmg-desk-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1zM21 13h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1zM21 18v1a3 3 0 0 1-3 3h-4"/></svg><span class="vmg-desk-trigger-label">Support</span><svg class="vmg-desk-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         <div class="vmg-nav-social-icons">
-          <a class="vmg-social-link" href="https://wa.me/919879208178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.56 2 2.1 6.42 2.1 11.86c0 1.74.46 3.43 1.34 4.92L2 22l5.39-1.41a9.98 9.98 0 0 0 4.65 1.18h.01c5.48 0 9.94-4.42 9.94-9.86C22 6.42 17.53 2 12.04 2Z"/></svg></a>
-          <a class="vmg-social-link" href="https://www.facebook.com/profile.php?id=61577681908111" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-9h3l.45-3.5H13.5V7.25c0-1.01.28-1.7 1.73-1.7H17V2.42c-.31-.04-1.37-.13-2.61-.13-2.58 0-4.35 1.58-4.35 4.48V9.5H7.12V13h2.92v9h3.46Z"/></svg></a>
-          <a class="vmg-social-link" href="https://www.linkedin.com/company/109161337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.4 7.9H2.2V22h3.2V7.9ZM3.8 2A1.9 1.9 0 1 0 3.8 5.8 1.9 1.9 0 0 0 3.8 2ZM22 13.9c0-4.25-2.27-6.23-5.3-6.23-2.45 0-3.54 1.34-4.15 2.28V7.9H9.36V22h3.19v-6.98c0-1.84.35-3.62 2.63-3.62 2.25 0 2.28 2.1 2.28 3.74V22H22v-8.1Z"/></svg></a>
-          <a class="vmg-social-link" href="https://www.instagram.com/vashudevan_metglobal_llp?igsh=NWJrZjQ3MTNqdTU4&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Z"/></svg></a>
+          <a class="vmg-social-link" href="https://wa.me/919879208178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+          <a class="vmg-social-link" href="https://www.facebook.com/profile.php?id=61577681908111" target="_blank" rel="noopener noreferrer" aria-label="Facebook"></a>
+          <a class="vmg-social-link" href="https://www.linkedin.com/company/109161337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"></a>
+          <a class="vmg-social-link" href="https://www.instagram.com/vashudevan_metglobal_llp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a>
         </div>
       </div>
 
@@ -61,314 +188,23 @@
     <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
       <ul>
         <li class="vmg-mobile-tracker-item"><div class="vmg-track-shipment"><span class="vmg-track-title">Track Shipment</span><form class="vmg-track-form" data-vmg-track-form="true" aria-label="Track shipment"><input class="vmg-track-input" type="text" autocomplete="off" placeholder="BL / Container / CTO No." aria-label="BL, container or CTO number"><button class="vmg-track-button" type="submit">Track</button></form></div></li>
-        <li><a href="/index.html" data-vmg-nav-path="home">Home</a></li>
-        <li class="has-submenu"><a href="javascript:void(0)" aria-haspopup="true" aria-expanded="false">About Us</a><ul class="submenu"><li><a href="/who-we-are.html">Who We Are</a></li><li><a href="/our-impact.html">Our Impact</a></li></ul></li>
-        <li><a href="/products.html" data-vmg-nav-path="products">Products</a></li>
-        <li><a href="/market-prices" data-vmg-nav-path="market">Market</a></li>
-        <li><a href="/resources.html" data-vmg-nav-path="resources">Resources</a></li>
-        <li><a href="/contact.html" data-vmg-nav-path="contact">Contact Us</a></li>
+        <li><a href="/" data-vmg-nav-path="home">Home</a></li>
+        <li class="has-submenu"><a href="javascript:void(0)" aria-haspopup="true" aria-expanded="false">About Us<svg class="vmg-c2-icon vmg-about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></a><ul class="submenu"><li><a href="/about/who-we-are/">Who We Are</a></li><li><a href="/about/our-impact/">Our Impact</a></li></ul></li>
+        <li class="vmg-c2-nav-parent"><a href="/products/" data-vmg-nav-path="products" class="vmg-c2-nav-link" aria-expanded="false">Products<svg class="vmg-c2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li class="vmg-c2-nav-parent"><a href="/market/" data-vmg-nav-path="market" class="vmg-c2-nav-link" aria-expanded="false">Market<svg class="vmg-c2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li class="vmg-c2-nav-parent"><a href="/resources/" data-vmg-nav-path="resources" class="vmg-c2-nav-link" aria-expanded="false">Resources<svg class="vmg-c2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="/contact-us/" data-vmg-nav-path="contact">Contact Us</a></li>
         <li class="vmg-mobile-feedback-item"><button class="vmg-feedback-trigger vmg-feedback-trigger-mobile" type="button" aria-controls="vmg-feedback-drawer" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9h8M8 12h5"/></svg><span>Give Feedback</span></button></li>
-        <li class="vmg-mobile-socials-item"><span class="vmg-mobile-socials-label">Follow VMG</span><div class="vmg-mobile-socials"><a class="vmg-social-link" href="https://wa.me/919879208178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a><a class="vmg-social-link" href="https://www.facebook.com/profile.php?id=61577681908111" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a class="vmg-social-link" href="https://www.linkedin.com/company/109161337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a class="vmg-social-link" href="https://www.instagram.com/vashudevan_metglobal_llp?igsh=NWJrZjQ3MTNqdTU4&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a></div></li>
-        <li class="vmg-mobile-bottom-links"><div class="vmg-mobile-bottom-links-row" aria-label="FAQ and legal links"><a href="/faq.html">FAQ</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/disclaimer.html">Disclaimer</a></div><a class="vmg-mobile-brochure-cta" href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener noreferrer" aria-label="View VMG brochure"><span>VMG BROCHURE</span><span class="vmg-mobile-brochure-arrow" aria-hidden="true">↗</span></a></li>
+        <li class="vmg-mobile-socials-item"><span class="vmg-mobile-socials-label">Follow VMG</span><div class="vmg-mobile-socials"><a class="vmg-social-link" href="https://wa.me/919879208178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a><a class="vmg-social-link" href="https://www.facebook.com/profile.php?id=61577681908111" target="_blank" rel="noopener noreferrer" aria-label="Facebook"></a><a class="vmg-social-link" href="https://www.linkedin.com/company/109161337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"></a><a class="vmg-social-link" href="https://www.instagram.com/vashudevan_metglobal_llp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a></div></li>
+        <li class="vmg-mobile-bottom-links"><div class="vmg-mobile-bottom-links-row" aria-label="FAQ and legal links"><a href="/faq/">FAQ</a><a href="/privacy-policy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a></div><a class="vmg-mobile-brochure-cta" href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener noreferrer" aria-label="View VMG brochure"><span>VMG BROCHURE</span><span class="vmg-mobile-brochure-arrow" aria-hidden="true">↗</span></a></li>
+        
       </ul>
     </nav>
   </div>
+  
 </header>
 
-    <main class="home-main">
-      <section class="hero-carousel home-hero" aria-label="Hero carousel">
-        <div class="carousel-container">
-          <div class="carousel-slide active" data-slide="1">
-            <img src="assets/img/home/hero/vmg-hero-global-supply.png"
-                 alt="Container ship, port crane and freight truck supporting global supply"
-                 loading="eager" fetchpriority="high">
-            <div class="hero-overlay">
-              <div class="overlay-inner home-hero-container">
-                <p class="hero-eyebrow">VASHUDEVAN METGLOBAL LLP</p>
-                <h1 class="hero-title">Global Metal Recycling &amp;<br>Supply-Chain Solutions</h1>
-                <p class="subline">Connecting recyclable-metal supply with buyers, suppliers and international shipment networks through disciplined coordination.</p>
-                <div class="overlay-ctas">
-                  <a class="hero-btn primary" href="products.html">Explore Products</a>
-                  <a class="hero-btn secondary" href="contact.html">Contact VMG Desk</a>
-                </div>
-              </div>
-            </div>
-            <div class="hero-freight hero-freight--subtle" aria-hidden="true">
-              <div class="freight-route"><span></span></div>
-              <div class="freight-vehicle">
-                <span class="freight-cab"></span>
-                <span class="freight-chassis"></span>
-                <span class="freight-container freight-container-a"></span>
-                <span class="freight-container freight-container-b"></span>
-                <span class="freight-container freight-container-c"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="carousel-slide" data-slide="2">
-            <img src="assets/img/home/hero/vmg-hero-logistics.png"
-                 alt="Container vessel and port cranes connected across international markets">
-            <div class="hero-overlay">
-              <div class="overlay-inner home-hero-container">
-                <p class="hero-eyebrow">GLOBAL RECYCLABLE-METAL NETWORK</p>
-                <h2 class="hero-title">Recyclable Metal Supply<br>Across Continents</h2>
-                <p class="subline">Supporting international material requirements, supply offers, documentation and container-based movement across key global markets.</p>
-                <div class="overlay-ctas">
-                  <a class="hero-btn primary" href="resources.html">Sell Scrap</a>
-                  <a class="hero-btn secondary" href="resources.html">Buy Scrap</a>
-                </div>
-              </div>
-            </div>
-            <div class="hero-freight hero-freight--strong" aria-hidden="true">
-              <div class="freight-route"><span></span></div>
-              <div class="freight-vehicle">
-                <span class="freight-cab"></span>
-                <span class="freight-chassis"></span>
-                <span class="freight-container freight-container-a"></span>
-                <span class="freight-container freight-container-b"></span>
-                <span class="freight-container freight-container-c"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="carousel-slide" data-slide="3">
-            <img src="assets/img/home/hero/vmg-hero-global-network.png"
-                 alt="Recyclable metals moving through an international port network">
-            <div class="hero-overlay">
-              <div class="overlay-inner home-hero-container">
-                <p class="hero-eyebrow">RESPONSIBLE RESOURCE CYCLES</p>
-                <h2 class="hero-title">Turning Scrap Into<br>Sustainable Industrial Value</h2>
-                <p class="subline">Helping recyclable metals return to productive use through responsible sourcing, reliable coordination and circular supply chains.</p>
-                <div class="overlay-ctas">
-                  <a class="hero-btn primary" href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">Preview VMG Brochure</a>
-                  <a class="hero-btn secondary" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download>Download PDF</a>
-                </div>
-              </div>
-            </div>
-            <div class="hero-freight hero-freight--faint" aria-hidden="true">
-              <div class="freight-route"><span></span></div>
-              <div class="freight-vehicle">
-                <span class="freight-cab"></span>
-                <span class="freight-chassis"></span>
-                <span class="freight-container freight-container-a"></span>
-                <span class="freight-container freight-container-b"></span>
-                <span class="freight-container freight-container-c"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-nav">
-          <button class="carousel-prev" aria-label="Previous slide">‹</button>
-          <button class="carousel-next" aria-label="Next slide">›</button>
-        </div>
-
-        <div class="hero-utility">
-          <div class="hero-progress" aria-label="Carousel progress">
-            <span class="hero-progress-count"><span class="current-slide">01</span> / <span class="total-slides">03</span></span>
-            <div class="carousel-indicators">
-              <button class="indicator active" data-slide="1" aria-label="Go to slide 1"></button>
-              <button class="indicator" data-slide="2" aria-label="Go to slide 2"></button>
-              <button class="indicator" data-slide="3" aria-label="Go to slide 3"></button>
-            </div>
-          </div>
-          <span class="hero-scroll-cue" aria-hidden="true">SCROLL <i></i></span>
-        </div>
-      </section>
-
-      <section class="market-ticker-strip" aria-label="Metal price ticker">
-        <div class="market-ticker-widget">
-          <div class="tradingview-widget-container market-ticker-tradingview">
-            <div class="tradingview-widget-container__widget">
-              <div class="market-ticker-fallback">Market data temporarily unavailable.</div>
-            </div>
-            <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/?utm_source=www.vashudevanmetglobal.com&amp;utm_medium=widget_new&amp;utm_campaign=ticker-tape" rel="noopener nofollow" target="_blank"><span class="blue-text">Ticker tape</span></a><span class="trademark"> by TradingView</span></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-            {
-              "symbols": [
-                {
-                  "description": "Aluminium",
-                  "proName": "CAPITALCOM:ALUMINUM"
-                },
-                {
-                  "description": "Copper",
-                  "proName": "CAPITALCOM:MCU3"
-                },
-                {
-                  "description": "Zinc",
-                  "proName": "PEPPERSTONE:ZINC"
-                },
-                {
-                  "description": "Lead",
-                  "proName": "CAPITALCOM:LEAD"
-                },
-                {
-                  "description": "Nickel",
-                  "proName": "PEPPERSTONE:NICKEL"
-                },
-                {
-                  "description": "Iron Ore",
-                  "proName": "CAPITALCOM:TSI"
-                },
-                {
-                  "description": "Gold",
-                  "proName": "CAPITALCOM:XAUUSD"
-                },
-                {
-                  "description": "Silver",
-                  "proName": "CAPITALCOM:XAGUSD"
-                },
-                {
-                  "description": "Platinum",
-                  "proName": "PEPPERSTONE:XPTUSD"
-                },
-                {
-                  "description": "USD/INR",
-                  "proName": "FX_IDC:USDINR"
-                },
-                {
-                  "description": "GBP/INR",
-                  "proName": "FX_IDC:GBPINR"
-                },
-                {
-                  "description": "EUR/INR",
-                  "proName": "FX_IDC:EURINR"
-                }
-              ],
-              "showSymbolLogo": false,
-              "colorTheme": "light",
-              "isTransparent": true,
-              "displayMode": "compact",
-              "locale": "en"
-            }
-            </script>
-          </div>
-          <a class="market-ticker-link" href="/market-prices" aria-label="View market prices">
-            <span class="market-ticker-link-full">View Market</span>
-            <span class="market-ticker-link-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="home-trust" aria-label="VMG supply-chain capabilities">
-        <div class="container home-container home-trust-grid">
-          <div class="home-trust-item"><span aria-hidden="true"></span>FERROUS &amp; NON-FERROUS</div>
-          <div class="home-trust-item"><span aria-hidden="true"></span>GLOBAL SUPPLY NETWORK</div>
-          <div class="home-trust-item"><span aria-hidden="true"></span>DOCUMENTATION SUPPORT</div>
-          <div class="home-trust-item"><span aria-hidden="true"></span>CONTAINER-BASED MOVEMENT</div>
-        </div>
-      </section>
-
-      <section class="home-section home-about" aria-labelledby="about-vmg-title">
-        <div class="container home-container home-about-grid">
-          <div class="home-about-intro">
-            <p class="section-eyebrow home-reveal">ABOUT VMG</p>
-            <h2 id="about-vmg-title" class="home-reveal" data-reveal-delay="70">Global Recyclable-Metal<br>Supply-Chain Partner</h2>
-            <span class="home-about-rule home-reveal home-reveal--rule" aria-hidden="true"></span>
-            <p class="home-about-lead home-reveal" data-reveal-delay="140">Vashudevan MetGlobal LLP supports the sourcing, supply and international movement of ferrous and non-ferrous recyclable metals. From material requirements and commercial coordination to documentation and shipment planning, VMG connects dependable supply with responsible global demand.</p>
-            <a class="home-text-link home-reveal" data-reveal-delay="210" href="who-we-are.html">Read More About Us <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="home-capabilities" aria-label="VMG capabilities">
-            <article class="home-capability home-reveal" data-reveal-delay="80"><span>01</span><div><h3>RESPONSIBLE SOURCING</h3><p>Material and supply coordination across established networks.</p></div></article>
-            <article class="home-capability home-reveal" data-reveal-delay="150"><span>02</span><div><h3>QUALITY COORDINATION</h3><p>Clear grade, quantity and specification review.</p></div></article>
-            <article class="home-capability home-reveal" data-reveal-delay="220"><span>03</span><div><h3>GLOBAL SHIPMENT SUPPORT</h3><p>Documentation, loading and shipment planning support.</p></div></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-profile" aria-labelledby="company-profile-title">
-        <div class="container home-container home-profile-inner home-reveal">
-          <div class="home-profile-copy">
-            <p class="section-eyebrow">COMPANY PROFILE</p>
-            <h2 id="company-profile-title">Company Profile</h2>
-            <p>Explore VMG’s recyclable-metal categories, global network and supply-chain capabilities.</p>
-            <div class="home-profile-actions">
-              <a class="home-button home-button--light" href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">Preview VMG Brochure</a>
-              <a class="home-text-link home-text-link--light" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <div class="home-profile-visual">
-            <img src="assets/img/iphone-vmg-pdf.jpg" alt="VMG Company Profile PDF displayed on an iPhone" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </section>
-
-      <section class="home-section home-trade-desk" aria-labelledby="work-with-vmg-title">
-        <div class="container home-container">
-          <div class="home-section-heading home-section-heading--light home-reveal">
-            <p class="section-eyebrow">VMG DESK</p>
-            <h2 id="work-with-vmg-title">WORK WITH VMG</h2>
-            <p>Clear routes for buying requirements, material offers and long-term business enquiries.</p>
-          </div>
-          <div class="home-trade-grid">
-            <article class="home-trade-item home-reveal" data-reveal-delay="70"><span class="home-panel-number">01</span><p class="home-trade-label">FOR SUPPLIERS</p><h3>Sell Scrap</h3><p>Share recyclable-metal availability, grade, quantity, origin and shipment readiness.</p><a href="resources.html">Submit Material Offer <span aria-hidden="true">→</span></a></article>
-            <article class="home-trade-item home-reveal" data-reveal-delay="150"><span class="home-panel-number">02</span><p class="home-trade-label">FOR BUYERS</p><h3>Buy Scrap</h3><p>Send your ferrous or non-ferrous material requirement, quantity and destination.</p><a href="resources.html">Send Buying Requirement <span aria-hidden="true">→</span></a></article>
-            <article class="home-trade-item home-reveal" data-reveal-delay="230"><span class="home-panel-number">03</span><p class="home-trade-label">BUSINESS NETWORK</p><h3>Partner With Us</h3><p>Connect regarding yards, logistics support, sourcing relationships and long-term business opportunities.</p><a href="contact.html">Start Partnership Enquiry <span aria-hidden="true">→</span></a></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-section home-process" aria-labelledby="home-process-title">
-        <div class="container home-container">
-          <div class="home-section-heading home-reveal"><p class="section-eyebrow">GLOBAL MOVEMENT</p><h2 id="home-process-title">How We Move Recyclable Metals Globally</h2><p>A structured coordination process from initial enquiry through shipment and ongoing communication.</p></div>
-          <div class="home-process-rail home-reveal" aria-label="Seven-step VMG coordination process">
-            <span class="home-process-track" aria-hidden="true"><i></i></span>
-            <ol>
-              <li class="home-process-step" style="--step:0"><span>01</span><p>Enquiry Received</p></li>
-              <li class="home-process-step" style="--step:1"><span>02</span><p>Material Grade &amp; Quantity Reviewed</p></li>
-              <li class="home-process-step" style="--step:2"><span>03</span><p>Supplier / Buyer Coordination</p></li>
-              <li class="home-process-step" style="--step:3"><span>04</span><p>Pricing &amp; Terms Discussion</p></li>
-              <li class="home-process-step" style="--step:4"><span>05</span><p>Documentation Support</p></li>
-              <li class="home-process-step" style="--step:5"><span>06</span><p>Container Loading &amp; Shipment Coordination</p></li>
-              <li class="home-process-step" style="--step:6"><span>07</span><p>Ongoing Trade Communication</p></li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-section home-products" aria-labelledby="home-products-title">
-        <div class="container home-container">
-          <div class="home-section-heading home-reveal"><p class="section-eyebrow">PRODUCT CATEGORIES</p><h2 id="home-products-title">Recyclable Metal Categories We Support</h2><p>Explore four high-demand recyclable-metal categories supported through VMG’s global supply network.</p></div>
-          <div class="home-products-grid">
-            <article class="home-product-tile home-reveal"><a href="product.html?slug=aluminum" aria-label="View Aluminium category"><figure><img src="assets/img/products/aluminum/old_sheet_taint_tabor.jpg" alt="Aluminium recyclable metal" referrerpolicy="no-referrer"><figcaption>ALUMINIUM</figcaption></figure><span class="product-card-cta">View Category</span></a></article>
-            <article class="home-product-tile home-reveal" data-reveal-delay="80"><a href="product.html?slug=copper" aria-label="View Copper category"><figure><img src="assets/img/products/copper/copper-bare-bright-wire.jpg" alt="Copper recyclable metal" referrerpolicy="no-referrer"><figcaption>COPPER</figcaption></figure><span class="product-card-cta">View Category</span></a></article>
-            <article class="home-product-tile home-reveal" data-reveal-delay="160"><a href="product.html?slug=brass" aria-label="View Brass category"><figure><img src="assets/img/products/BRASS/yellow_brass_honey.jpg" alt="Brass recyclable metal" referrerpolicy="no-referrer"><figcaption>BRASS</figcaption></figure><span class="product-card-cta">View Category</span></a></article>
-            <article class="home-product-tile home-reveal" data-reveal-delay="240"><a href="product.html?slug=zinc" aria-label="View Zinc category"><figure><img src="assets/img/products/Zinc/zinc_die_cast_saves.jpg" alt="Zinc recyclable metal" referrerpolicy="no-referrer"><figcaption>ZINC</figcaption></figure><span class="product-card-cta">View Category</span></a></article>
-          </div>
-          <div class="home-products-cta home-reveal"><a class="home-text-link" href="products.html">View More Products <span aria-hidden="true">→</span></a></div>
-        </div>
-      </section>
-
-      <section class="home-section home-impact" aria-labelledby="home-impact-title">
-        <div class="container home-container home-impact-grid">
-          <div class="home-impact-statement home-reveal"><p class="section-eyebrow">SUSTAINABILITY / IMPACT</p><h2 id="home-impact-title">Recycle.<br>Resource.<br>Responsibly.</h2></div>
-          <div class="home-impact-copy home-reveal" data-reveal-delay="120"><div class="home-impact-loop" aria-hidden="true"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="52"></circle><path d="M105 31l12 2-3 12"></path><path d="M35 109l-12-2 3-12"></path></svg></div><p>Recyclable metals support circular industrial supply chains by returning secondary raw materials to productive use and reducing dependence on primary extraction. VMG supports responsible sourcing and reliable movement across these resource cycles.</p><a class="home-text-link" href="our-impact.html">View Our Impact <span aria-hidden="true">→</span></a></div>
-        </div>
-      </section>
-
-      <section class="home-section home-utilities" aria-labelledby="home-utilities-title">
-        <div class="container home-container">
-          <div class="home-section-heading home-reveal"><p class="section-eyebrow">TRADE TOOLS</p><h2 id="home-utilities-title">Trade Intelligence &amp; Resources</h2></div>
-          <div class="home-utilities-grid">
-            <article class="home-utility home-utility--market home-reveal"><h3>Track Market References</h3><p>View indicative metal and FX market references used by global buyers, suppliers and recyclable-metal supply chains.</p><a class="home-text-link" href="/market-prices/">View Market Prices <span aria-hidden="true">→</span></a><small>Market references are indicative and not firm purchase or selling quotations.</small></article>
-            <article class="home-utility home-utility--resources home-reveal" data-reveal-delay="100"><h3>Resources For Buyers &amp; Suppliers</h3><ul><li><a href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">Company Profile</a></li><li><a href="resources.html">Scrap Buying Checklist</a></li><li><a href="resources.html">Supplier Onboarding</a></li><li><a href="resources.html">FAQ</a></li></ul><a class="home-text-link" href="resources.html">Visit Resources <span aria-hidden="true">→</span></a></article>
-          </div>
-        </div>
-      </section>
-
-      <section id="locations" class="locations">
-        <div class="container">
-          <h2>LOCATIONS</h2>
-          <p>Our network spans multiple regions, enabling seamless purchase, sale, and shipment worldwide.</p>
-          <div class="world-map-wrap" aria-label="World map with pinned locations">
-            <img class="world-map-img" alt="World map" src="assets/img/world map with locations.png">
-            <!-- Pins removed per request; map already includes markers -->
-          </div>
-          <!-- Infinite country ticker — JS clones items for seamless loop -->
-          <div class="country-ticker-wrap">
-            <div class="country-ticker">
-              <div class="country-ticker-track" id="country-ticker-track">
-                <div class="country-ticker-group">
+    <main class="home-main"><div class="vmg-location-rail"><a class="vmg-location-label" href="/about/who-we-are/#global-network">Global Network ↗</a><div class="country-ticker-wrap"><div class="country-ticker"><div class="country-ticker-track" id="country-ticker-track"><div class="country-ticker-group" data-vmg-markets>
                   <span>USA</span>
                   <span>Canada</span>
                   <span>Mexico</span>
@@ -388,17 +224,196 @@
                   <span>Middle East</span>
                   <span>Mauritius</span>
                   <span>Georgia</span>
-                </div>
+                </div></div></div></div><a class="vmg-location-key" href="/about/who-we-are/#global-network">Listed &amp; prospective markets</a></div>
+      <section class="hero-carousel home-hero vmg-discovery-hero" aria-label="Hero carousel">
+        <div class="vmg-hero-fixed">
+          <div class="vmg-hero-fixed-inner">
+            <p class="vmg-hero-brandline">VASHUDEVAN METGLOBAL LLP</p>
+            <h1 class="vmg-hero-main-title"><span class="vmg-hero-title-top">A Global Enterprise</span><br><span class="vmg-hero-title-bottom">in Recyclable Metals, Minerals &amp; Industrial Supply</span></h1>
+            <div class="vmg-hero-search-slot"></div>
+            <nav class="vmg-hero-shortcuts" aria-label="Browse popular material categories">
+              <a href="/products/aluminium/"><img src="/assets/img/products/aluminum/old_sheet_taint_tabor.jpg" alt="">Aluminium</a>
+              <a href="/products/copper/"><img src="/assets/img/products/copper/copper-bare-bright-wire.jpg" alt="">Copper</a>
+              <a href="/products/ferrous/"><img src="/assets/img/products/Ferrous/cast_rotors_drums.jpg" alt="">Ferrous</a>
+              <a href="/products/zinc/"><img src="/assets/img/products/Zinc/zinc_die_cast_saves.jpg" alt="">Zinc</a>
+              <a href="/products/">All Products <span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
+        </div>
+        <div class="carousel-container">
+          <div class="carousel-slide active" data-slide="1">
+            <img src="/assets/img/home/hero/vmg-hero-global-supply.png"
+                 alt="Container ship, port crane and freight truck supporting global supply"
+                 loading="eager" fetchpriority="high">
+            <div class="hero-overlay">
+              <div class="overlay-inner home-hero-container">
+                <p class="hero-eyebrow">VASHUDEVAN METGLOBAL LLP</p>
+                <h2 class="hero-title">Global Metal Recycling &amp;<br>Supply-Chain Solutions</h2>
+                <p class="subline">Connecting recyclable-metal supply with buyers, suppliers and international shipment networks through disciplined coordination.</p>
+                
               </div>
             </div>
+          </div>
+
+          <div class="carousel-slide" data-slide="2">
+            <img src="/assets/img/home/hero/vmg-hero-logistics.png"
+                 alt="Container vessel and port cranes connected across international markets">
+            <div class="hero-overlay">
+              <div class="overlay-inner home-hero-container">
+                <p class="hero-eyebrow">GLOBAL RECYCLABLE-METAL NETWORK</p>
+                <h2 class="hero-title">Recyclable Metal Supply<br>Across Continents</h2>
+                <p class="subline">Supporting international material requirements, supply offers, documentation and container-based movement across key global markets.</p>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide" data-slide="3">
+            <img src="/assets/img/home/hero/vmg-hero-global-network.png"
+                 alt="Recyclable metals moving through an international port network">
+            <div class="hero-overlay">
+              <div class="overlay-inner home-hero-container">
+                <p class="hero-eyebrow">RESPONSIBLE RESOURCE CYCLES</p>
+                <h2 class="hero-title">Turning Scrap Into<br>Sustainable Industrial Value</h2>
+                <p class="subline">Helping recyclable metals return to productive use through responsible sourcing, reliable coordination and circular supply chains.</p>
+                
+              </div>
+            </div>
+          </div>
+
+        <div class="carousel-nav">
+          <button class="carousel-prev" aria-label="Previous slide">‹</button>
+          <button class="carousel-next" aria-label="Next slide">›</button>
+        </div>
+
+        <div class="hero-utility">
+          <div class="hero-progress" aria-label="Carousel progress">
+            <span class="hero-progress-count"><span class="current-slide">01</span> / <span class="total-slides">03</span></span>
+            <div class="carousel-indicators">
+              <button class="indicator active" data-slide="1" aria-label="Go to slide 1"></button>
+              <button class="indicator" data-slide="2" aria-label="Go to slide 2"></button>
+              <button class="indicator" data-slide="3" aria-label="Go to slide 3"></button>
+            </div>
+          </div>
+          
+        </div>
+        </div>
+      <div class="vmg-hero-action-zone" aria-label="Current slide actions">
+          <div class="vmg-hero-action-pair" data-action-slide="1">
+                  <a class="vmg-hero-action vmg-hero-action--primary" href="/products/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg><span>Explore Products</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                  <a class="vmg-hero-action vmg-hero-action--secondary" href="/contact-us/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0116 0v2M4 12h3v6H4zM17 12h3v6h-3zM20 18c0 3-3 4-6 4"/></svg><span>Contact VMG Desk</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                </div>
+          <div class="vmg-hero-action-pair" data-action-slide="2" hidden>
+                  <a class="vmg-hero-action vmg-hero-action--primary" href="/contact-us/?type=seller#contact-form"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6M4 5v14"/></svg><span>Sell To Us</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                  <a class="vmg-hero-action vmg-hero-action--secondary" href="/contact-us/?type=buyer#contact-form"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6M20 5v14"/></svg><span>Buy From Us</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                </div>
+          <div class="vmg-hero-action-pair" data-action-slide="3" hidden>
+                  <a class="vmg-hero-action vmg-hero-action--primary" href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7c2 0 2 2 2 2s0-2 2-2h7v15h-7c-2 0-2 2-2 2s0-2-2-2H3zM12 6v15"/></svg><span>Preview VMG Brochure</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                  <a class="vmg-hero-action vmg-hero-action--secondary" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Download PDF</span><span class="vmg-hero-action-arrow" aria-hidden="true">→</span></a>
+                </div>
+        </div>
+      </section>
+
+      <section class="market-ticker-strip" aria-label="Metal price ticker" data-vmg-market-ticker><div class="market-ticker-widget"></div></section>
+
+      <section class="home-trust" data-vmg-stats aria-label="VMG at a glance">
+        <div class="container home-container home-trust-grid">
+          <div class="home-trust-item" data-stat-value="105" data-stat-source="catalogue"><strong class="home-stat-number" aria-hidden="true">105+</strong><span class="home-stat-label">Products &amp; Grades</span><span class="home-stat-accessible" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">105+</span></div>
+          <div class="home-trust-item" data-stat-value="2000"><strong class="home-stat-number" aria-hidden="true">2,000+</strong><span class="home-stat-label">Clients Served</span><span class="home-stat-accessible" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">2,000+</span></div>
+          <div class="home-trust-item" data-stat-value="50"><strong class="home-stat-number" aria-hidden="true">50+</strong><span class="home-stat-label">Countries Served</span><span class="home-stat-accessible" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">50+</span></div>
+          <div class="home-trust-item" data-stat-value="1000000"><strong class="home-stat-number" aria-hidden="true">10,00,000+</strong><span class="home-stat-label">Metric Tonnes Supplied</span><span class="home-stat-accessible" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">10,00,000+</span></div>
+        </div>
+      </section>
+
+      
+
+      <section class="home-section home-products" aria-labelledby="home-products-title">
+        <div class="container home-container">
+          <div class="home-section-heading home-reveal"><p class="section-eyebrow">PRODUCT DIRECTORY</p><h2 id="home-products-title">Explore Metals &amp; Minerals</h2><p>Discover material categories and popular trade grades across our global supply network.</p></div>
+          <div class="vmg-home-product-tabs" role="tablist" aria-label="Explore metals and minerals"><button type="button" id="vmg-home-categories-tab" role="tab" aria-controls="vmg-home-category-panel" aria-selected="true">Material Categories</button><button type="button" id="vmg-home-popular-tab" role="tab" aria-controls="vmg-home-popular-panel" aria-selected="false" tabindex="-1">Popular Products</button></div>
+          <div class="home-products-grid" id="vmg-home-category-panel" role="tabpanel" aria-labelledby="vmg-home-categories-tab">
+            <article class="home-product-tile home-reveal"><a href="/products/aluminium/" aria-label="View Aluminium category"><figure><img src="/assets/img/products/aluminum/old_sheet_taint_tabor.jpg" alt="Aluminium recyclable metal" referrerpolicy="no-referrer"><figcaption>ALUMINIUM</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
+            <article class="home-product-tile home-reveal" data-reveal-delay="80"><a href="/products/copper/" aria-label="View Copper category"><figure><img src="/assets/img/products/copper/copper-bare-bright-wire.jpg" alt="Copper recyclable metal" referrerpolicy="no-referrer"><figcaption>COPPER</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
+            <article class="home-product-tile home-reveal" data-reveal-delay="160"><a href="/products/brass/" aria-label="View Brass category"><figure><img src="/assets/img/products/BRASS/yellow_brass_honey.jpg" alt="Brass recyclable metal" referrerpolicy="no-referrer"><figcaption>BRASS</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
+            <article class="home-product-tile home-reveal" data-reveal-delay="240"><a href="/products/zinc/" aria-label="View Zinc category"><figure><img src="/assets/img/products/Zinc/zinc_die_cast_saves.jpg" alt="Zinc recyclable metal" referrerpolicy="no-referrer"><figcaption>ZINC</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
+          </div>
+          <div id="vmg-home-popular-panel" role="tabpanel" aria-labelledby="vmg-home-popular-tab" hidden></div>
+          <div class="home-products-cta home-reveal"><a class="vmg-precision vmg-precision--navy" href="/products/?view=catalogue"><span>Explore All Products</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="home-section home-trade-desk" aria-labelledby="work-with-vmg-title">
+        <div class="container home-container">
+          <div class="home-section-heading home-section-heading--light home-reveal">
+            <p class="section-eyebrow">VMG DESK</p>
+            <h2 id="work-with-vmg-title">Work With VMG</h2>
+            <p>Clear routes for buying requirements, material offers and long-term business enquiries.</p>
+          </div>
+          <div class="home-trade-grid">
+            <article class="home-trade-item home-reveal" data-reveal-delay="70"><span class="home-panel-number">01</span><p class="home-trade-label">FOR SUPPLIERS</p><h3>Sell To Us</h3><p>Share material availability, grade, quantity, origin and shipment readiness.</p><a class="vmg-precision vmg-precision--copper" href="/contact-us/?type=seller#contact-form"><span>Submit Material Offer</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></article>
+            <article class="home-trade-item home-reveal" data-reveal-delay="150"><span class="home-panel-number">02</span><p class="home-trade-label">FOR BUYERS</p><h3>Buy From Us</h3><p>Send your metal or mineral requirement, quantity and destination.</p><a class="vmg-precision vmg-precision--copper" href="/contact-us/?type=buyer#contact-form"><span>Send Buying Requirement</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></article>
+            <article class="home-trade-item home-reveal" data-reveal-delay="230"><span class="home-panel-number">03</span><p class="home-trade-label">BUSINESS NETWORK</p><h3>Partner With Us</h3><p>Connect regarding yards, logistics support, sourcing relationships and long-term business opportunities.</p><a class="vmg-precision vmg-precision--copper" href="/contact-us/"><span>Start Partnership Enquiry</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></article>
           </div>
         </div>
       </section>
 
+      <section class="home-section vmg-approach" data-vmg-approach aria-labelledby="vmg-approach-title"><div class="container home-container"><div class="vmg-approach-shell"><header class="vmg-approach-head"><p class="section-eyebrow">THE VASHUDEVAN DIFFERENCE</p><h2 id="vmg-approach-title">The VMG Approach.</h2><p>Connecting resources, industries and markets.</p></header><div class="vmg-approach-tabs" role="tablist" aria-label="The VMG Approach"><button type="button" role="tab" id="vmg-approach-tab-0" aria-controls="vmg-approach-panel-0" aria-selected="true" tabindex="0"><span>01</span>Who We Are</button><button type="button" role="tab" id="vmg-approach-tab-1" aria-controls="vmg-approach-panel-1" aria-selected="false" tabindex="-1"><span>02</span>How We Work</button><button type="button" role="tab" id="vmg-approach-tab-2" aria-controls="vmg-approach-panel-2" aria-selected="false" tabindex="-1"><span>03</span>Our Impact</button><button type="button" role="tab" id="vmg-approach-tab-3" aria-controls="vmg-approach-panel-3" aria-selected="false" tabindex="-1"><span>04</span>Global Network</button></div><div class="vmg-approach-panels"><section class="home-about vmg-approach-panel" id="vmg-approach-panel-0" role="tabpanel" aria-labelledby="vmg-approach-tab-0">
+        <div class="home-about-grid">
+          <div class="home-about-intro">
+            <p class="section-eyebrow home-reveal">ABOUT VMG</p>
+            <h2 id="about-vmg-title" class="home-reveal" data-reveal-delay="70">Global Recyclable-Metal<br>Supply-Chain Partner</h2>
+            <span class="home-about-rule home-reveal home-reveal--rule" aria-hidden="true"></span>
+            <p class="home-about-lead home-reveal" data-reveal-delay="140">Vashudevan MetGlobal LLP is a global recyclable-metal supply-chain partner. VMG supports the sourcing, supply and international movement of ferrous and non-ferrous recyclable metals, coordinating material requirements, inspection, documentation and shipment planning for buyers, suppliers, import/export counterparties and business partners.</p>
+            <a class="vmg-precision vmg-precision--white" href="/about/who-we-are/"><span>Discover Vashudevan</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="vmg-approach-visual"><img src="/assets/img/home/hero/vmg-hero-logistics.png" alt="Industrial logistics" loading="lazy"><div class="home-capabilities" aria-label="VMG capabilities">
+            <article class="home-capability home-reveal" data-reveal-delay="80"><span>01</span><div><h3>Responsible Sourcing</h3><p>Material and supply coordination across established networks.</p></div></article>
+            <article class="home-capability home-reveal" data-reveal-delay="150"><span>02</span><div><h3>Quality Coordination</h3><p>Clear grade, quantity and specification review.</p></div></article>
+            <article class="home-capability home-reveal" data-reveal-delay="220"><span>03</span><div><h3>Global Shipment Support</h3><p>Documentation, loading and shipment planning support.</p></div></article>
+          </div></div></div></section><section class="home-process vmg-approach-panel" id="vmg-approach-panel-1" role="tabpanel" aria-labelledby="vmg-approach-tab-1" hidden inert>
+        <div class="vmg-approach-process-inner">
+          <div class="home-section-heading home-reveal"><p class="section-eyebrow">GLOBAL MOVEMENT</p><h2 id="home-process-title">How We Move Recyclable Metals Globally</h2><p>A structured coordination process from initial enquiry through shipment and ongoing communication.</p></div>
+          <div class="home-process-rail home-reveal" aria-label="Seven-step VMG coordination process">
+            <span class="home-process-track" aria-hidden="true"><i></i></span>
+            <ol>
+              <li class="home-process-step" style="--step:0"><span>01</span><p>Enquiry Received</p></li>
+              <li class="home-process-step" style="--step:1"><span>02</span><p>Material Grade &amp; Quantity Reviewed</p></li>
+              <li class="home-process-step" style="--step:2"><span>03</span><p>Supplier / Buyer Coordination</p></li>
+              <li class="home-process-step" style="--step:3"><span>04</span><p>Pricing &amp; Terms Discussion</p></li>
+              <li class="home-process-step" style="--step:4"><span>05</span><p>Documentation Support</p></li>
+              <li class="home-process-step" style="--step:5"><span>06</span><p>Container Loading &amp; Shipment Coordination</p></li>
+              <li class="home-process-step" style="--step:6"><span>07</span><p>Ongoing Trade Communication</p></li>
+            </ol>
+          </div>
+        <div class="vmg-approach-process-cta"><a class="vmg-precision vmg-precision--white" href="/contact-us/"><span>Connect With VMG</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></div></div></section><section class="home-impact vmg-approach-panel" id="vmg-approach-panel-2" role="tabpanel" aria-labelledby="vmg-approach-tab-2" hidden inert>
+        <div class="home-impact-grid">
+          <div class="home-impact-statement home-reveal"><p class="section-eyebrow">SUSTAINABILITY / IMPACT</p><h2 id="home-impact-title">Recycle.<br>Resource.<br>Responsibly.</h2></div>
+          <div class="home-impact-copy home-reveal" data-reveal-delay="120"><div class="home-impact-loop" aria-hidden="true"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="52"></circle><path d="M105 31l12 2-3 12"></path><path d="M35 109l-12-2 3-12"></path></svg></div><p>Recyclable metals support circular industrial supply chains by returning secondary raw materials to productive use and reducing dependence on primary extraction. VMG supports responsible sourcing and reliable movement across these resource cycles.</p><a class="vmg-precision vmg-precision--white" href="/about/our-impact/"><span>Explore Our Impact</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></div>
+        </div>
+      </section><section class="vmg-approach-panel" id="vmg-approach-panel-3" role="tabpanel" aria-labelledby="vmg-approach-tab-3" hidden inert><div id="locations" class="vmg-network-grid"><div class="vmg-network-copy"><p class="section-eyebrow">INTERNATIONAL PRESENCE</p><h2>Across Borders.<br>Beyond Boundaries.</h2><span class="vmg-network-rule"></span><p>Connecting global material supply with industrial demand through our international trade network.</p><a class="vmg-precision vmg-precision--white" href="/about/who-we-are/#global-network"><span>Explore Our Network</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></div><div class="vmg-network-globe" data-vmg-globe><div class="vmg-globe-frame"><img class="vmg-globe-fallback" src="/assets/img/world%20map%20with%20locations.png" alt="VMG listed trade regions" loading="lazy"><canvas class="vmg-globe-canvas" aria-label="Interactive trade geography globe"></canvas></div><div class="vmg-globe-controls"><label>Focus market <select disabled aria-label="Focus market"><option>India</option></select></label><button type="button" disabled>Pause</button></div><div class="vmg-globe-legend"><span>Existing listed markets</span><span>Prospective markets</span></div><p class="vmg-globe-status" data-globe-status aria-live="polite">Drag to rotate · Select a market to focus</p></div></div></section></div><div class="vmg-approach-controls"><span data-progress aria-live="polite">01 / 04</span><div><button type="button" data-prev aria-label="Previous slide">←</button><button type="button" data-next aria-label="Next slide">→</button></div></div></div></div></section>
+
+      
+
+      
+
+      <section class="home-section home-utilities" aria-labelledby="home-utilities-title">
+        <div class="container home-container">
+          <div class="home-section-heading home-reveal"><p class="section-eyebrow">TRADE TOOLS</p><h2 id="home-utilities-title">Trade Intelligence &amp; Resources</h2></div>
+          <div class="home-utilities-grid">
+            <article class="home-utility home-utility--market home-reveal"><h3>Track Market References</h3><p>View indicative metal and FX market references used by global buyers, suppliers and recyclable-metal supply chains.</p><a class="vmg-precision vmg-precision--white" href="/market/"><span>View Market Prices</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a><small>Market references are indicative and not firm purchase or selling quotations.</small></article>
+            <article class="home-utility home-utility--resources home-reveal" data-reveal-delay="100"><h3>Resources For Buyers &amp; Suppliers</h3><ul><li><a href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">Company Profile</a></li><li><a href="/resources/">Scrap Buying Checklist</a></li><li><a href="/resources/">Supplier Onboarding</a></li><li><a href="/resources/">FAQ</a></li></ul><a class="vmg-precision vmg-precision--navy" href="/resources/"><span>Visit Resources</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></article>
+          </div>
+        </div>
+      </section>
+
+      
+
+      
+
       <section class="home-final-cta" aria-labelledby="home-final-cta-title">
         <div class="container home-container home-final-cta-inner">
           <div class="home-final-copy home-reveal"><span class="home-final-rule" aria-hidden="true"></span><h2 id="home-final-cta-title">Looking To Buy Or Sell Recyclable Metal?</h2><p>Connect with our VMG Desk for sourcing, supply, documentation and shipment coordination.</p></div>
-          <div class="home-final-actions home-reveal" data-reveal-delay="100"><a class="home-button home-button--copper" href="contact.html">Contact VMG Desk</a><a class="home-text-link home-text-link--light" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download>Download VMG Brochure <span aria-hidden="true">↓</span></a></div>
+          <div class="home-final-actions home-reveal" data-reveal-delay="100"><a class="vmg-precision vmg-precision--copper" href="/contact-us/"><span>Contact VMG Desk</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a><a class="home-text-link home-text-link--light" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download>Download VMG Brochure <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
     </main>
@@ -428,30 +443,18 @@
   </div>
   <div class="vmg-footer-main">
     <div class="vmg-footer-wrap vmg-footer-main-inner">
-      <ul class="vmg-footer-mini-links"><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">VMG Brochure</a></li><li><a href="/contact.html">Contact Us</a></li></ul>
+      <ul class="vmg-footer-mini-links"><li><a href="/faq/">FAQ</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">VMG Brochure</a></li><li><a href="/contact-us/">Contact Us</a></li></ul>
       <div class="vmg-footer-subscribe-row"><div class="vmg-footer-subscribe-copy"><strong>VMG Trade Updates</strong><span>Occasional recyclable-metal market updates.</span></div><form class="vmg-footer-subscribe-form" data-vmg-subscribe-form novalidate><div class="vmg-footer-subscribe-controls"><input class="vmg-footer-subscribe-input" type="email" name="email" placeholder="Business email address" required><button class="vmg-footer-subscribe-button" type="submit">Subscribe</button></div><p class="vmg-footer-subscribe-status" role="status" aria-live="polite"></p></form></div>
-      <div class="vmg-footer-bottom"><a class="vmg-footer-brand-lockup" href="/index.html"><strong>Vashudevan MetGlobal LLP</strong></a><span class="vmg-footer-copyright">© 2026 Vashudevan MetGlobal LLP. All rights reserved.</span><div class="vmg-footer-socials"><a href="https://wa.me/919879208178" aria-label="WhatsApp">◉</a><a href="https://www.facebook.com/profile.php?id=61577681908111" aria-label="Facebook">f</a><a href="https://www.linkedin.com/company/109161337/" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/vashudevan_metglobal_llp?igsh=NWJrZjQ3MTNqdTU4&utm_source=qr" aria-label="Instagram">◎</a></div></div>
+      <div class="vmg-footer-bottom"><a class="vmg-footer-brand-lockup" href="/"><strong>Vashudevan MetGlobal LLP</strong></a><span class="vmg-footer-copyright">© 2026 Vashudevan MetGlobal LLP. All rights reserved.</span><div class="vmg-footer-socials"><a href="https://wa.me/919879208178" aria-label="WhatsApp">◉</a><a href="https://www.facebook.com/profile.php?id=61577681908111" aria-label="Facebook">f</a><a href="https://www.linkedin.com/company/109161337/" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/vashudevan_metglobal_llp/" aria-label="Instagram">◎</a></div></div>
     </div>
   </div>
 </footer>
 
-    <script src="/assets/js/config.js?v=20260822b"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/products.render.simple.js"></script>
+    <script src="/assets/js/config.js?v=20261209-ticker-slim2"></script>
+    <script src="/assets/js/main.js?v=20261207-stats1"></script>
+    <script src="/assets/js/products.render.simple.js"></script>
 
-    <script>
-      // ── Infinite Country Ticker ──
-      (function () {
-        var track = document.getElementById('country-ticker-track');
-        if (!track) return;
-
-        var originalGroup = track.querySelector('.country-ticker-group');
-        if (!originalGroup || track.querySelector('.country-ticker-group[aria-hidden="true"]')) return;
-
-        var clone = originalGroup.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        track.appendChild(clone);
-      })();
-    </script>
-  </body>
+    
+    <script src="/assets/js/vmg-mobile-search.js?v=20261207-carousel5" defer></script>
+</body>
   </html>

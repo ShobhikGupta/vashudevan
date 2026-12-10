@@ -10,5 +10,83 @@
 /assets/css/vmg-header-layout-fix.css
   Cache-Control: no-cache, no-store, must-revalidate
 
+/assets/js/skeleton-loader.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/css/skeleton-loader.css
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/css/production-hotfix.css
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /*.html
   Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/js/main.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-catalogue-v2.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-popup-premium.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-feedback.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-catalogue-v2.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-inset-mobile-nav.css
+  Cache-Control: no-cache, must-revalidate
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/about/*
+  Cache-Control: no-cache, must-revalidate
+
+/products/*
+  Cache-Control: no-cache, must-revalidate
+
+/market/
+  Cache-Control: no-cache, must-revalidate
+
+/resources/*
+  Cache-Control: no-cache, must-revalidate
+
+/contact-us/
+  Cache-Control: no-cache, must-revalidate
+
+/faq/
+  Cache-Control: no-cache, must-revalidate
+
+/privacy-policy/
+  Cache-Control: no-cache, must-revalidate
+
+/disclaimer/
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-header-desk.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-desk.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-mobile-search.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-combined.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-consistency.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-header-first-paint.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-feedback.css
+  Cache-Control: no-cache, must-revalidate
+
+/assets/data/products.json
+  Cache-Control: no-cache, must-revalidate

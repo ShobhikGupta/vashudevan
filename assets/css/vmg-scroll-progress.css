@@ -1,0 +1,136 @@
+/* Viewport scroll position, not a loading or carousel timer. */
+.vmg-page-scroll-progress{
+ position:fixed;inset:0 0 auto;z-index:2200;height:3px;
+ pointer-events:none;overflow:hidden;background:transparent;
+}
+.vmg-page-scroll-progress[hidden]{display:none!important}
+.vmg-page-scroll-progress > span{
+ display:block;width:100%;height:100%;background:#2f80ed;
+ transform:scaleX(0);transform-origin:left center;
+}
+
+/* Slightly deeper shadows only on the rotating desktop slide copy. */
+@media(min-width:992px){
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .hero-title{
+  text-shadow:0 1px 2px rgba(0,0,0,.60),0 3px 10px rgba(3,12,22,.76),0 0 19px rgba(3,12,22,.34)!important;
+ }
+ .home-view .home-main .vmg-discovery-hero .carousel-slide[data-slide] .hero-overlay .subline{
+  text-shadow:0 1px 2px rgba(0,0,0,.70),0 2px 8px rgba(3,12,22,.70)!important;
+ }
+}
+
+/* Center the three strokes as a single group within the mobile brand row.
+   Keep the existing button position; center the artwork within its touch area. */
+@media(max-width:991px){
+ .site-header.vmg-econship-header > .header-inner{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+  margin-inline:0!important;padding-inline:0!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row{
+  position:relative!important;width:100%!important;max-width:none!important;
+  box-sizing:border-box!important;margin-inline:0!important;padding-inline:16px 72px!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle{
+  position:absolute!important;inset:0 16px 0 auto!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  max-width:44px!important;box-sizing:border-box!important;
+  margin:auto 0!important;padding:0!important;transform:none!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:6px!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle > span{
+  display:block!important;position:relative!important;inset:auto!important;
+  flex:0 0 2px!important;width:24px!important;height:2px!important;
+  margin:0!important;padding:0!important;align-self:center!important;
+  transform-origin:center!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle.open > span:nth-child(1){
+  transform:translateY(8px) rotate(45deg)!important;
+ }
+ .site-header.vmg-econship-header > .header-inner > .vmg-nav-brand-row > button.nav-toggle.open > span:nth-child(3){
+  transform:translateY(-8px) rotate(-45deg)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .vmg-page-scroll-progress > span{transition:none!important}
+}
+
+/* Slightly smaller rotating examples in hero, docked and desktop search.
+   Match the stationary prefix to the animated name; leave the actual
+   input and submit button alone. */
+.vmg-global-search-trigger .vmg-global-search-example,
+.vmg-mobile-search-dialog .vmg-search-input-prompt,
+.vmg-mobile-search-field .vmg-search-input-prompt{
+ font-size:12px!important;
+}
+.vmg-global-search-example .vmg-search-prefix,
+.vmg-global-search-example .vmg-search-name,
+.vmg-search-input-prompt .vmg-search-prefix,
+.vmg-search-input-prompt .vmg-search-name{
+ font-size:inherit!important;
+}
+@media(max-width:991px){
+ .vmg-global-search-trigger .vmg-global-search-example{font-size:11.5px!important}
+ .vmg-mobile-search-dialog .vmg-search-input-prompt,
+ .vmg-mobile-search-field .vmg-search-input-prompt{font-size:13px!important}
+}
+
+/* A single vertical text roll for the six desktop navigation links.
+   Keep the existing link box, copper underline and submenu chevron intact. */
+.vmg-nav-roll-window,.vmg-nav-roll-track{display:inline-block}
+@media(min-width:992px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .site-header.vmg-econship-header .site-nav > ul > li > a .vmg-nav-roll-window{
+  overflow:hidden;vertical-align:middle;line-height:1.35;
+ }
+ .site-header.vmg-econship-header .site-nav > ul > li > a .vmg-nav-roll-track{
+  display:block;position:relative;line-height:1.35;
+  transform:translateY(0);transition:transform 280ms cubic-bezier(.22,.75,.25,1);
+ }
+ .site-header.vmg-econship-header .site-nav > ul > li > a .vmg-nav-roll-track::after{
+  content:attr(data-roll-label);position:absolute;top:100%;left:0;right:0;
+  white-space:nowrap;color:inherit;line-height:inherit;
+ }
+ .site-header.vmg-econship-header .site-nav > ul > li > a:hover .vmg-nav-roll-track,
+ .site-header.vmg-econship-header .site-nav > ul > li > a:focus-visible .vmg-nav-roll-track{
+  transform:translateY(-100%);
+ }
+}
+/* The search dialog's accessible title remains Search VMG. The decorative
+   logo and repeated text do not alter its accessible name. */
+.vmg-search-heading-logo,.vmg-search-heading-repeat{display:none}
+@media(max-width:991px){
+ .vmg-mobile-search-dialog .vmg-mobile-search-head{
+  padding-top:max(4px,env(safe-area-inset-top))!important;
+ }
+ .vmg-mobile-search-dialog .vmg-mobile-search-topline{
+  margin-bottom:4px!important;
+ }
+ .vmg-mobile-search-dialog .vmg-mobile-search-topline #vmg-mobile-search-title{
+  --vmg-search-heading-height:60px;
+  --vmg-search-brand-width:156px;
+  --vmg-search-brand-height:60px;
+  display:block;flex:1;min-width:0;height:var(--vmg-search-heading-height);
+  overflow:hidden;line-height:1.3;
+ }
+ .vmg-search-heading-track{display:block;width:100%}
+ .vmg-search-heading-label,.vmg-search-heading-logo{
+  display:flex;align-items:center;height:var(--vmg-search-heading-height);
+  min-width:0;white-space:nowrap;
+ }
+ .vmg-search-heading-logo img{
+  display:block;width:var(--vmg-search-brand-width);height:var(--vmg-search-brand-height);
+  max-width:100%;object-fit:contain;object-position:left center;
+ }
+ .vmg-mobile-search-dialog:not([hidden]) .vmg-search-heading-track{
+  animation:vmgSearchTitleRoll 5.06s cubic-bezier(.22,.75,.25,1) infinite;
+ }
+ @keyframes vmgSearchTitleRoll{
+  0%,59.2885%{transform:translateY(0)}
+  64.8221%,94.4664%{transform:translateY(calc(-1 * var(--vmg-search-heading-height)))}
+  100%{transform:translateY(calc(-2 * var(--vmg-search-heading-height)))}
+ }
+}
+@media(max-width:991px) and (prefers-reduced-motion:reduce){
+ .vmg-mobile-search-dialog:not([hidden]) .vmg-search-heading-track{animation:none!important}
+ .vmg-search-heading-logo,.vmg-search-heading-repeat{display:none!important}
+}

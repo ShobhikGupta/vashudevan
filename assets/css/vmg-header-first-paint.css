@@ -1,0 +1,12 @@
+/* Initial search geometry: JS attaches behavior to the existing controls. */
+@media(min-width:992px){
+ .site-header[data-vmg-shell-v2] .vmg-global-search-dock{display:none!important}
+ .site-header[data-vmg-shell-v2]:not(.vmg-search-in-nav):not(.vmg-search-docked) .site-nav>ul:has(.vmg-global-search-slot [data-vmg-static-search]){grid-template-columns:repeat(6,minmax(0,1fr)) minmax(200px,290px)!important;align-items:center;min-height:54px;gap:0;width:calc(100% - 96px)!important;max-width:1440px!important;margin-inline:auto!important;padding:0!important}
+ .site-header[data-vmg-shell-v2] .site-nav>ul>li.vmg-global-search-slot:has([data-vmg-static-search]){grid-column:7;grid-row:1;padding:5px 0!important}
+}
+@media(min-width:992px) and (max-width:1199px){.site-header[data-vmg-shell-v2]:not(.vmg-search-in-nav):not(.vmg-search-docked) .site-nav>ul:has(.vmg-global-search-slot [data-vmg-static-search]){grid-template-columns:repeat(6,minmax(0,1fr)) minmax(180px,230px)!important}}
+@media(max-width:991px){
+ body:not(.home-view):has(.site-header[data-vmg-shell-v2] .vmg-global-search-dock [data-vmg-static-search]){padding-top:122px!important}
+ .site-header[data-vmg-shell-v2] .vmg-global-search-dock:has([data-vmg-static-search]){display:block;padding-inline:16px!important}
+ .site-header[data-vmg-shell-v2].vmg-menu-open .vmg-global-search-dock{display:none!important}
+}
