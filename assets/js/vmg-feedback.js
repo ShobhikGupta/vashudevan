@@ -22,7 +22,7 @@
   }
 
   ensureStyle('/assets/css/vmg-submit-state.css?v=20260905a','data-vmg-submit-state-style');
-  ensureScript('/assets/js/vmg-popup-security.js?v=20261210-turnstile','data-vmg-popup-security');
+  ensureScript('/assets/js/vmg-popup-security.js?v=20261210-turnstile2','data-vmg-popup-security');
   ensureScript('/assets/js/vmg-submit-state.js?v=20261210-turnstile','data-vmg-submit-state-script');
   ensureStyle('/assets/css/vmg-footer.css','data-vmg-footer-style');
   ensureScript('/assets/js/vmg-footer.js?v=20261210-turnstile','data-vmg-footer-script');

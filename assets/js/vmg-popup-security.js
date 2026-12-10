@@ -27,11 +27,9 @@
       script.async = true;
       script.onerror = fail;
       script.onload = function () {
-        if (!window.turnstile || typeof window.turnstile.ready !== 'function') { fail(); return; }
-        window.turnstile.ready(function () {
-          window.clearTimeout(timer);
-          resolve(window.turnstile);
-        });
+        if (!window.turnstile || typeof window.turnstile.render !== 'function') { fail(); return; }
+        window.clearTimeout(timer);
+        resolve(window.turnstile);
       };
       document.head.appendChild(script);
     }).catch(function (error) {
