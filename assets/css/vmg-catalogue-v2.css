@@ -929,3 +929,36 @@ body.vmg-products-page.vmg-c2-clean-browsing .vmg-products-directory{padding-bot
  from{--vmg-menu-sweep-angle:0deg}
  to{--vmg-menu-sweep-angle:360deg}
 }
+
+
+/* Industry discovery uses the same catalogue toolbar, native select and drawer;
+   existing grid tracks, card sizes and sticky offsets remain unchanged. */
+.vmg-c2-industry-control[hidden]{display:none!important}
+.vmg-c2-industry-control{display:flex;align-items:center;flex:0 1 auto;gap:6px;min-width:0;max-width:176px;position:relative;margin-left:auto}
+.vmg-c2-industry-prefix{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vmg-c2-industry-select{appearance:auto;box-sizing:border-box;width:100%;min-width:115px;max-width:176px;height:34px;padding:0 7px;border:1px solid #dfe4e9;border-radius:6px;background:#fff;color:#0a1728;font:650 12px Manrope,Arial,sans-serif;cursor:pointer}
+.vmg-c2-industry-control.is-filtered .vmg-c2-industry-select{border-color:#b87943;background:#faf4ed;color:#89572f}
+.vmg-c2-industry-select:focus-visible{outline:2px solid #a36939;outline-offset:2px}
+body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.vmg-c2-views{margin-left:0}
+.vmg-c2-industry-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto;min-height:34px;padding:5px 10px;border:1px solid #b87943;background:#faf4ed;color:#89572f;border-radius:20px;font:650 12px Manrope,Arial,sans-serif;cursor:pointer}
+.vmg-c2-industry-chip svg{width:13px;height:13px}
+.vmg-c2-drawer-panel>.vmg-c2-industry-control{width:100%;max-width:none;display:flex;gap:8px;box-sizing:border-box;margin:0;padding:10px 16px;border-bottom:1px solid #e4e8eb}
+.vmg-c2-drawer-panel>.vmg-c2-industry-control .vmg-c2-industry-prefix{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font:700 13px Manrope,Arial,sans-serif}
+.vmg-c2-drawer-panel>.vmg-c2-industry-control .vmg-c2-industry-select{max-width:none;min-height:42px;flex:1}
+.vmg-c2-industry-note{font:500 12px/1.4 Manrope,Arial,sans-serif;color:#647386;margin:0 0 10px}
+.vmg-c2-industry-empty{padding:24px 0;text-align:center;color:#526174}
+.vmg-c2-industry-empty .vmg-c2-pill{cursor:pointer;margin-top:8px}
+@media(min-width:992px) and (max-width:1199px){
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-toolbar:has(.vmg-c2-industry-control:not([hidden])){gap:8px}
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-toolbar:has(.vmg-c2-industry-control:not([hidden])) .vmg-c2-tabs{gap:6px}
+}
+@media(max-width:991px){
+ /* Grid has no Categories drawer by design, so the same selector occupies a
+    compact second toolbar row only in mobile Grid. */
+ body.vmg-c2-explorer #vmg-catalogue-v2:not(.vmg-c2-explorer-catalogue) .vmg-c2-toolbar:has(.vmg-c2-industry-control:not([hidden])){flex-wrap:wrap;gap:4px}
+ body.vmg-c2-explorer #vmg-catalogue-v2:not(.vmg-c2-explorer-catalogue) .vmg-c2-toolbar .vmg-c2-industry-control:not([hidden]){order:3;flex:0 0 100%;max-width:none;justify-content:flex-end;margin:0 0 3px}
+ body.vmg-c2-explorer #vmg-catalogue-v2:not(.vmg-c2-explorer-catalogue) .vmg-c2-toolbar .vmg-c2-industry-select{width:auto;max-width:65%;min-width:130px}
+}
+.home-view .home-main .vmg-home-carousel-track .home-industry-tile figcaption{font-size:clamp(.7rem,.86vw,.86rem);line-height:1.15;padding:4px 5px}
+
+@media(min-width:992px){.vmg-c2-industry-chip{display:none!important}}

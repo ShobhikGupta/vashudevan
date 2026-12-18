@@ -8,117 +8,211 @@
         {
           "slug": "6061-truck-wheels-troma",
           "name": "6061 Truck Wheels (TROMA)",
-          "image": "/assets/img/products/aluminum/6061_truck_wheels_troma.jpg"
+          "image": "/assets/img/products/aluminum/6061_truck_wheels_troma.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "6063-extrusions-toto",
           "name": "6063 Extrusions (TOTO)",
-          "image": "/assets/img/products/aluminum/6063_extrusions_toto.jpg"
+          "image": "/assets/img/products/aluminum/6063_extrusions_toto.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "acsr-wire-trill",
           "name": "ACSR Wire (TRILL)",
-          "image": "/assets/img/products/aluminum/acsr_wire_trill.jpg"
+          "image": "/assets/img/products/aluminum/acsr_wire_trill.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "al-cu-radiators-talk",
           "name": "Al - Cu Radiators (TALK)",
-          "image": "/assets/img/products/aluminum/al_cu_radiators_talk.jpg"
+          "image": "/assets/img/products/aluminum/al_cu_radiators_talk.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "aluminum-extrusions-tata",
           "name": "Aluminum Extrusions (TATA)",
-          "image": "/assets/img/products/aluminum/aluminum_extrusions_tata.jpg"
+          "image": "/assets/img/products/aluminum/aluminum_extrusions_tata.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "aluminum-pistons-tarry",
           "name": "Aluminum Pistons (TARRY)",
-          "image": "/assets/img/products/aluminum/aluminum_pistons_tarry.jpg"
+          "image": "/assets/img/products/aluminum/aluminum_pistons_tarry.jpg",
+          "industries": [
+            "automotive",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "auto-castings-trump",
           "name": "Auto Castings (TRUMP)",
-          "image": "/assets/img/products/aluminum/auto_castings_trump.jpg"
+          "image": "/assets/img/products/aluminum/auto_castings_trump.jpg",
+          "industries": [
+            "automotive",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "bare-wheels-troma",
           "name": "Bare Wheels (TROMA)",
-          "image": "/assets/img/products/aluminum/bare_wheels_troma.jpg"
+          "image": "/assets/img/products/aluminum/bare_wheels_troma.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "cast-aluminum-tense",
           "name": "Cast Aluminum (TENSE)",
-          "image": "/assets/img/products/aluminum/cast_aluminum_tense.jpg"
+          "image": "/assets/img/products/aluminum/cast_aluminum_tense.jpg",
+          "industries": [
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "chrome-wheels-troma",
           "name": "Chrome Wheels (TROMA)",
-          "image": "/assets/img/products/aluminum/chrome_wheels_troma.jpg"
+          "image": "/assets/img/products/aluminum/chrome_wheels_troma.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "clean-al-radiators-tally-clean",
           "name": "Clean Al Radiators (TALLY - CLEAN)",
-          "image": "/assets/img/products/aluminum/clean_al_radiators_tally_clean.jpg"
+          "image": "/assets/img/products/aluminum/clean_al_radiators_tally_clean.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "coffee-pods",
           "name": "Coffee Pods",
-          "image": "/assets/img/products/aluminum/coffee_pods.jpg"
+          "image": "/assets/img/products/aluminum/coffee_pods.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "dirty-al-radiators-tally-dirty",
           "name": "Dirty Al Radiators (TALLY - DIRTY)",
-          "image": "/assets/img/products/aluminum/dirty_al_radiators_tally_dirty.jpg"
+          "image": "/assets/img/products/aluminum/dirty_al_radiators_tally_dirty.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "ec-wire-talon",
           "name": "EC Wire (TALON)",
-          "image": "/assets/img/products/aluminum/ec_wire_talon.jpg"
+          "image": "/assets/img/products/aluminum/ec_wire_talon.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "irony-ext-6063-95-5-tutu",
           "name": "Irony Ext 6063 (95-5) (TUTU)",
-          "image": "/assets/img/products/aluminum/irony_ext_6063_95_5_tutu.jpg"
+          "image": "/assets/img/products/aluminum/irony_ext_6063_95_5_tutu.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "license-plates",
           "name": "License Plates",
-          "image": "/assets/img/products/aluminum/license_plates.jpg"
+          "image": "/assets/img/products/aluminum/license_plates.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "litho-sheets-tablet",
           "name": "Litho Sheets (TABLET)",
-          "image": "/assets/img/products/aluminum/litho_sheets_tablet.jpg"
+          "image": "/assets/img/products/aluminum/litho_sheets_tablet.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "new-pro-mlc-tough-taboo",
           "name": "New Pro MLC (TOUGH TABOO)",
-          "image": "/assets/img/products/aluminum/new_pro_mlc_tough_taboo.png"
+          "image": "/assets/img/products/aluminum/new_pro_mlc_tough_taboo.png",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "new-pro-thermal-ext",
           "name": "New Pro Thermal Ext",
-          "image": "/assets/img/products/aluminum/new_pro_thermal_ext.jpg"
+          "image": "/assets/img/products/aluminum/new_pro_thermal_ext.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "old-sheet-taint-tabor",
           "name": "Old Sheet (TAINT / TABOR)",
-          "image": "/assets/img/products/aluminum/old_sheet_taint_tabor.jpg"
+          "image": "/assets/img/products/aluminum/old_sheet_taint_tabor.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "sheets-plates-clips-6061-spc",
           "name": "Sheets - Plates - Clips (6061 SPC)",
-          "image": "/assets/img/products/aluminum/sheets_plates_clips_6061_spc.jpg"
+          "image": "/assets/img/products/aluminum/sheets_plates_clips_6061_spc.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "shredded-auto-castings-trump",
           "name": "Shredded Auto Castings (TRUMP)",
-          "image": "/assets/img/products/aluminum/shredded_auto_castings_trump.jpg"
+          "image": "/assets/img/products/aluminum/shredded_auto_castings_trump.jpg",
+          "industries": [
+            "automotive",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "used-beverage-cans-taldon-ubc",
           "name": "Used Beverage Cans (TALDON) (UBC)",
-          "image": "/assets/img/products/aluminum/used_beverage_cans_taldon_ubc.jpg"
+          "image": "/assets/img/products/aluminum/used_beverage_cans_taldon_ubc.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -132,67 +226,126 @@
         {
           "slug": "ac-compressors",
           "name": "AC Compressors",
-          "image": "/assets/img/products/auto_scrap/ac_compressors.jpg"
+          "image": "/assets/img/products/auto_scrap/ac_compressors.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "alternators",
           "name": "Alternators",
-          "image": "/assets/img/products/auto_scrap/Alternators.jpg"
+          "image": "/assets/img/products/auto_scrap/Alternators.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "aluminum-body-engines",
           "name": "Aluminum Body Engines",
-          "image": "/assets/img/products/auto_scrap/aluminum_body_engines.jpg"
+          "image": "/assets/img/products/auto_scrap/aluminum_body_engines.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "armatures-from-starters",
           "name": "Armatures from Starters",
-          "image": "/assets/img/products/auto_scrap/armatures_from_starters.jpg"
+          "image": "/assets/img/products/auto_scrap/armatures_from_starters.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "electronic-control-modules-ecm",
           "name": "Electronic Control Modules (ECM)",
-          "image": "/assets/img/products/auto_scrap/electronic_control_modules_ecm.jpg"
+          "image": "/assets/img/products/auto_scrap/electronic_control_modules_ecm.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "field-coils-from-starters",
           "name": "Field Coils from Starters",
-          "image": "/assets/img/products/auto_scrap/field_coils_from_starters.jpg"
+          "image": "/assets/img/products/auto_scrap/field_coils_from_starters.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "rotors-from-alternators",
           "name": "Rotors from  Alternators",
-          "image": "/assets/img/products/auto_scrap/rotors_from_alternators.jpg"
+          "image": "/assets/img/products/auto_scrap/rotors_from_alternators.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "solenoids-from-starters",
           "name": "Solenoids from Starters",
-          "image": "/assets/img/products/auto_scrap/solenoids_from_starters.jpg"
+          "image": "/assets/img/products/auto_scrap/solenoids_from_starters.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "starters-al-nose",
           "name": "Starters Al Nose",
-          "image": "/assets/img/products/auto_scrap/starters_al_nose.jpg"
+          "image": "/assets/img/products/auto_scrap/starters_al_nose.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "starters-fe-nose",
           "name": "Starters Fe Nose",
-          "image": "/assets/img/products/auto_scrap/starters_fe_nose.jpg"
+          "image": "/assets/img/products/auto_scrap/starters_fe_nose.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "stators-from-alternators",
           "name": "Stators from Alternators",
-          "image": "/assets/img/products/auto_scrap/stators_from_alternators.jpg"
+          "image": "/assets/img/products/auto_scrap/stators_from_alternators.jpg",
+          "industries": [
+            "automotive",
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "steel-body-engines",
           "name": "Steel Body Engines",
-          "image": "/assets/img/products/auto_scrap/steel_body_engines.jpg"
+          "image": "/assets/img/products/auto_scrap/steel_body_engines.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "transmissions",
           "name": "Transmissions",
-          "image": "/assets/img/products/auto_scrap/Transmissions.jpg"
+          "image": "/assets/img/products/auto_scrap/Transmissions.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -206,57 +359,101 @@
         {
           "slug": "pallu",
           "name": "(PALLU)",
-          "image": "/assets/img/products/BRASS/pallu.jpg"
+          "image": "/assets/img/products/BRASS/pallu.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "admiralty-brass-tubes-pales",
           "name": "Admiralty Brass Tubes (PALES)",
-          "image": "/assets/img/products/BRASS/admiralty_brass_tubes_pales.jpg"
+          "image": "/assets/img/products/BRASS/admiralty_brass_tubes_pales.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "alum-bronze-solids",
           "name": "Alum  Bronze Solids",
-          "image": "/assets/img/products/BRASS/alum_bronze_solids.jpg"
+          "image": "/assets/img/products/BRASS/alum_bronze_solids.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "alum-bronze-turnings",
           "name": "Alum Bronze Turnings",
-          "image": "/assets/img/products/BRASS/alum_bronze_turnings.jpg"
+          "image": "/assets/img/products/BRASS/alum_bronze_turnings.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "brass-auto-radiators-ocean",
           "name": "Brass Auto Radiators (OCEAN)",
-          "image": "/assets/img/products/BRASS/brass_auto_radiators_ocean.jpg"
+          "image": "/assets/img/products/BRASS/brass_auto_radiators_ocean.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "clean-water-meter-shells",
           "name": "Clean Water Meter Shells",
-          "image": "/assets/img/products/BRASS/clean_water_meter_shells.jpg"
+          "image": "/assets/img/products/BRASS/clean_water_meter_shells.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "mn-bronze-solids",
           "name": "Mn Bronze Solids",
-          "image": "/assets/img/products/BRASS/mn_bronze_solids.jpg"
+          "image": "/assets/img/products/BRASS/mn_bronze_solids.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "propeller-scrap",
           "name": "Propeller Scrap",
-          "image": "/assets/img/products/BRASS/propeller_scrap.jpg"
+          "image": "/assets/img/products/BRASS/propeller_scrap.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "pump-barrel-brass",
           "name": "Pump Barrel Brass",
-          "image": "/assets/img/products/BRASS/pump_barrel_brass.jpg"
+          "image": "/assets/img/products/BRASS/pump_barrel_brass.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "red-brass-ebony",
           "name": "Red Brass (EBONY)",
-          "image": "/assets/img/products/BRASS/red_brass_ebony.jpg"
+          "image": "/assets/img/products/BRASS/red_brass_ebony.jpg",
+          "industries": [
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "yellow-brass-honey",
           "name": "Yellow Brass (HONEY)",
-          "image": "/assets/img/products/BRASS/yellow_brass_honey.jpg"
+          "image": "/assets/img/products/BRASS/yellow_brass_honey.jpg",
+          "industries": [
+            "foundries",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -270,17 +467,29 @@
         {
           "slug": "1-copper-berry-candy",
           "name": "#1 Copper (BERRY/CANDY)",
-          "image": "/assets/img/products/copper/copper-berry-candy.jpg"
+          "image": "/assets/img/products/copper/copper-berry-candy.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "2-copper-birch-cliff",
           "name": "#2 Copper (BIRCH/CLIFF)",
-          "image": "/assets/img/products/copper/copper-birch-cliff.jpg"
+          "image": "/assets/img/products/copper/copper-birch-cliff.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "bare-bright-wire-barley",
           "name": "Bare Bright Wire (BARLEY)",
-          "image": "/assets/img/products/copper/copper-bare-bright-wire.jpg"
+          "image": "/assets/img/products/copper/copper-bare-bright-wire.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -294,42 +503,74 @@
         {
           "slug": "copper-ballasts-darth",
           "name": "Copper Ballasts (DARTH)",
-          "image": "/assets/img/products/copper_bearing/copper_ballasts_darth.jpg"
+          "image": "/assets/img/products/copper_bearing/copper_ballasts_darth.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "cu-transformers-large",
           "name": "Cu Transformers - Large",
-          "image": "/assets/img/products/copper_bearing/cu_transformers_large.jpg"
+          "image": "/assets/img/products/copper_bearing/cu_transformers_large.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "cu-transformers-medium",
           "name": "Cu Transformers - Medium",
-          "image": "/assets/img/products/copper_bearing/cu_transformers_medium.jpg"
+          "image": "/assets/img/products/copper_bearing/cu_transformers_medium.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "cu-transformers-small",
           "name": "Cu Transformers - Small",
-          "image": "/assets/img/products/copper_bearing/cu_transformers_small.jpg"
+          "image": "/assets/img/products/copper_bearing/cu_transformers_small.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "large-motors-elmo",
           "name": "Large Motors (ELMO)",
-          "image": "/assets/img/products/copper_bearing/large_motors_elmo.jpg"
+          "image": "/assets/img/products/copper_bearing/large_motors_elmo.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "mixed-motors-elmo",
           "name": "Mixed Motors (ELMO)",
-          "image": "/assets/img/products/copper_bearing/mixed_motors_elmo.jpg"
+          "image": "/assets/img/products/copper_bearing/mixed_motors_elmo.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "sealed-units-vader",
           "name": "Sealed Units (VADER)",
-          "image": "/assets/img/products/copper_bearing/sealed_units_vader.jpg"
+          "image": "/assets/img/products/copper_bearing/sealed_units_vader.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "small-motors-elmo",
           "name": "Small Motors (ELMO)",
-          "image": "/assets/img/products/copper_bearing/small_motors_elmo.jpg"
+          "image": "/assets/img/products/copper_bearing/small_motors_elmo.jpg",
+          "industries": [
+            "electrical-electronics",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -343,47 +584,88 @@
         {
           "slug": "cast-rotors-drums",
           "name": "Cast Rotors & Drums",
-          "image": "/assets/img/products/Ferrous/cast_rotors_drums.jpg"
+          "image": "/assets/img/products/Ferrous/cast_rotors_drums.jpg",
+          "industries": [
+            "automotive",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "h13-solids",
           "name": "H13 Solids",
-          "image": "/assets/img/products/Ferrous/h13_solids.jpg"
+          "image": "/assets/img/products/Ferrous/h13_solids.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "hms-1-2",
           "name": "HMS 1 & 2",
-          "image": "/assets/img/products/Ferrous/hms_1_2.jpg"
+          "image": "/assets/img/products/Ferrous/hms_1_2.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "lms-bales",
           "name": "LMS Bales",
-          "image": "/assets/img/products/Ferrous/lms_bales.jpg"
+          "image": "/assets/img/products/Ferrous/lms_bales.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "moon-cut-pipes",
           "name": "Moon Cut Pipes",
-          "image": "/assets/img/products/Ferrous/moon_cut_pipes.jpg"
+          "image": "/assets/img/products/Ferrous/moon_cut_pipes.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "pns",
           "name": "PNS",
-          "image": "/assets/img/products/Ferrous/PNS.jpg"
+          "image": "/assets/img/products/Ferrous/PNS.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "rail-scrap",
           "name": "Rail Scrap",
-          "image": "/assets/img/products/Ferrous/rail_scrap.jpg"
+          "image": "/assets/img/products/Ferrous/rail_scrap.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "re-rolling-scrap",
           "name": "Re-Rolling Scrap",
-          "image": "/assets/img/products/Ferrous/re_rolling_scrap.jpg"
+          "image": "/assets/img/products/Ferrous/re_rolling_scrap.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "steel-turnings",
           "name": "Steel Turnings",
-          "image": "/assets/img/products/Ferrous/steel_turnings.jpg"
+          "image": "/assets/img/products/Ferrous/steel_turnings.jpg",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -399,56 +681,98 @@
           "name": "Aluminium Alloy Ingots",
           "image": "/assets/img/products/ingots/aluminium-alloy-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "automotive",
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "aluminium-ingots",
           "name": "Aluminium Ingots",
           "image": "/assets/img/products/ingots/aluminium-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "electrical-electronics",
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "brass-ingots",
           "name": "Brass Ingots",
           "image": "/assets/img/products/ingots/brass-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "bronze-ingots",
           "name": "Bronze Ingots",
           "image": "/assets/img/products/ingots/bronze-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "copper-ingots",
           "name": "Copper Ingots",
           "image": "/assets/img/products/ingots/copper-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "electrical-electronics",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "lead-ingots",
           "name": "Lead Ingots",
           "image": "/assets/img/products/ingots/lead-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "battery-recycling",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "stainless-steel-ingots",
           "name": "Stainless Steel Ingots",
           "image": "/assets/img/products/ingots/stainless-steel-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "zinc-ingots",
           "name": "Zinc Ingots",
           "image": "/assets/img/products/ingots/zinc-ingots.png",
           "specification": "Specifications on request",
-          "imageType": "Approved representative reference photograph"
+          "imageType": "Approved representative reference photograph",
+          "industries": [
+            "engineering-fabrication",
+            "foundries",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -462,17 +786,30 @@
         {
           "slug": "clean-lead-scrap-radio",
           "name": "Clean Lead Scrap (RADIO)",
-          "image": "/assets/img/products/LEAD/clean_lead_scrap_radio.jpg"
+          "image": "/assets/img/products/LEAD/clean_lead_scrap_radio.jpg",
+          "industries": [
+            "battery-recycling",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "drained-lead-acid-batteries-rains",
           "name": "Drained Lead Acid Batteries (RAINS)",
-          "image": "/assets/img/products/LEAD/drained_lead_acid_batteries_rains.jpg"
+          "image": "/assets/img/products/LEAD/drained_lead_acid_batteries_rains.jpg",
+          "industries": [
+            "automotive",
+            "battery-recycling",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "lead-wheel-weights-ropes",
           "name": "Lead Wheel Weights (ROPES)",
-          "image": "/assets/img/products/LEAD/lead_wheel_weights_ropes.jpg"
+          "image": "/assets/img/products/LEAD/lead_wheel_weights_ropes.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -486,32 +823,51 @@
         {
           "slug": "heavies-zebra",
           "name": "Heavies (ZEBRA)",
-          "image": "/assets/img/products/shredder_scrap/heavies_zebra.jpg"
+          "image": "/assets/img/products/shredder_scrap/heavies_zebra.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "shredded-aluminum",
           "name": "Shredded Aluminum",
-          "image": "/assets/img/products/shredder_scrap/shredded_aluminum.jpg"
+          "image": "/assets/img/products/shredder_scrap/shredded_aluminum.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "shredded-wheels",
           "name": "Shredded Wheels",
-          "image": "/assets/img/products/shredder_scrap/shredded_wheels.jpg"
+          "image": "/assets/img/products/shredder_scrap/shredded_wheels.jpg",
+          "industries": [
+            "automotive",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "shredder-pickings-meatballs-shelmo",
           "name": "Shredder Pickings / Meatballs (SHELMO)",
-          "image": "/assets/img/products/shredder_scrap/shredder_pickings_meatballs_shelmo.jpg"
+          "image": "/assets/img/products/shredder_scrap/shredder_pickings_meatballs_shelmo.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "zorba",
           "name": "ZORBA",
-          "image": "/assets/img/products/shredder_scrap/ZORBA.jpg"
+          "image": "/assets/img/products/shredder_scrap/ZORBA.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "zurik",
           "name": "ZURIK",
-          "image": "/assets/img/products/shredder_scrap/ZURIK.jpg"
+          "image": "/assets/img/products/shredder_scrap/ZURIK.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -525,22 +881,42 @@
         {
           "slug": "304-solids-sabot",
           "name": "304 Solids (SABOT)",
-          "image": "/assets/img/products/stainless_steel/304_solids_sabot.jpg"
+          "image": "/assets/img/products/stainless_steel/304_solids_sabot.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "304-turnings-ultra",
           "name": "304 Turnings (ULTRA)",
-          "image": "/assets/img/products/stainless_steel/304_turnings_ultra.jpg"
+          "image": "/assets/img/products/stainless_steel/304_turnings_ultra.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "316-solids",
           "name": "316 Solids",
-          "image": "/assets/img/products/stainless_steel/316_solids.jpg"
+          "image": "/assets/img/products/stainless_steel/316_solids.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "316-turnings",
           "name": "316 Turnings",
-          "image": "/assets/img/products/stainless_steel/316_turnings.jpg"
+          "image": "/assets/img/products/stainless_steel/316_turnings.jpg",
+          "industries": [
+            "construction-infrastructure",
+            "engineering-fabrication",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -554,22 +930,36 @@
         {
           "slug": "kirksite",
           "name": "Kirksite",
-          "image": "/assets/img/products/Zinc/Kirksite.jpg"
+          "image": "/assets/img/products/Zinc/Kirksite.jpg",
+          "industries": [
+            "foundries",
+            "metals-recycling"
+          ]
         },
         {
           "slug": "shredded-zinc",
           "name": "Shredded Zinc",
-          "image": "/assets/img/products/Zinc/shredded_zinc.jpg"
+          "image": "/assets/img/products/Zinc/shredded_zinc.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "zinc-anodes",
           "name": "Zinc Anodes",
-          "image": "/assets/img/products/Zinc/zinc_anodes.jpg"
+          "image": "/assets/img/products/Zinc/zinc_anodes.jpg",
+          "industries": [
+            "metals-recycling"
+          ]
         },
         {
           "slug": "zinc-die-cast-saves",
           "name": "Zinc Die Cast (SAVES)",
-          "image": "/assets/img/products/Zinc/zinc_die_cast_saves.jpg"
+          "image": "/assets/img/products/Zinc/zinc_die_cast_saves.jpg",
+          "industries": [
+            "foundries",
+            "metals-recycling"
+          ]
         }
       ],
       "division": "metals",
@@ -588,7 +978,10 @@
           "image": "/assets/img/products/minerals/ball-clay.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/ball-clay.svg"
+          "fallbackImage": "/assets/img/products/minerals/ball-clay.svg",
+          "industries": [
+            "ceramics-tiles"
+          ]
         }
       ]
     },
@@ -605,7 +998,11 @@
           "image": "/assets/img/products/minerals/calcined-kaolin.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/calcined-kaolin.svg"
+          "fallbackImage": "/assets/img/products/minerals/calcined-kaolin.svg",
+          "industries": [
+            "ceramics-tiles",
+            "paints-coatings-fillers"
+          ]
         },
         {
           "slug": "china-clay-kutch",
@@ -613,7 +1010,11 @@
           "image": "/assets/img/products/minerals/china-clay-kutch.png",
           "specification": "Kutch specification; technical data on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/china-clay-kutch.svg"
+          "fallbackImage": "/assets/img/products/minerals/china-clay-kutch.svg",
+          "industries": [
+            "ceramics-tiles",
+            "paints-coatings-fillers"
+          ]
         },
         {
           "slug": "hydrous-kaolin",
@@ -621,7 +1022,11 @@
           "image": "/assets/img/products/minerals/hydrous-kaolin.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/hydrous-kaolin.svg"
+          "fallbackImage": "/assets/img/products/minerals/hydrous-kaolin.svg",
+          "industries": [
+            "ceramics-tiles",
+            "paints-coatings-fillers"
+          ]
         }
       ]
     },
@@ -638,7 +1043,10 @@
           "image": "/assets/img/products/minerals/m-sand.png",
           "specification": "Grading and specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/m-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/m-sand.svg",
+          "industries": [
+            "construction-infrastructure"
+          ]
         }
       ]
     },
@@ -655,7 +1063,11 @@
           "image": "/assets/img/products/minerals/quartz-sand.png",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/quartz-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/quartz-sand.svg",
+          "industries": [
+            "ceramics-tiles",
+            "glass-manufacturing"
+          ]
         },
         {
           "slug": "silica-flour",
@@ -663,7 +1075,11 @@
           "image": "/assets/img/products/minerals/silica-flour.png",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/silica-flour.svg"
+          "fallbackImage": "/assets/img/products/minerals/silica-flour.svg",
+          "industries": [
+            "ceramics-tiles",
+            "paints-coatings-fillers"
+          ]
         }
       ]
     },
@@ -680,7 +1096,10 @@
           "image": "/assets/img/products/minerals/construction-sand.png",
           "specification": "Construction grade; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/construction-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/construction-sand.svg",
+          "industries": [
+            "construction-infrastructure"
+          ]
         },
         {
           "slug": "dry-silica-sand",
@@ -688,7 +1107,8 @@
           "image": "/assets/img/products/minerals/dry-silica-sand.png",
           "specification": "Dry supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/dry-silica-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/dry-silica-sand.svg",
+          "industries": []
         },
         {
           "slug": "foundry-grade-sand",
@@ -696,7 +1116,10 @@
           "image": "/assets/img/products/minerals/foundry-grade-sand.png",
           "specification": "35–80 mesh",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/foundry-grade-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/foundry-grade-sand.svg",
+          "industries": [
+            "foundries"
+          ]
         },
         {
           "slug": "glass-grade-sand",
@@ -704,7 +1127,10 @@
           "image": "/assets/img/products/minerals/glass-grade-sand.png",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/glass-grade-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/glass-grade-sand.svg",
+          "industries": [
+            "glass-manufacturing"
+          ]
         },
         {
           "slug": "washed-silica-sand",
@@ -712,7 +1138,8 @@
           "image": "/assets/img/products/minerals/washed-silica-sand.png",
           "specification": "Washed supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/washed-silica-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/washed-silica-sand.svg",
+          "industries": []
         },
         {
           "slug": "wet-silica-sand",
@@ -720,7 +1147,8 @@
           "image": "/assets/img/products/minerals/wet-silica-sand.png",
           "specification": "Moisture specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
-          "fallbackImage": "/assets/img/products/minerals/wet-silica-sand.svg"
+          "fallbackImage": "/assets/img/products/minerals/wet-silica-sand.svg",
+          "industries": []
         }
       ]
     }
@@ -735,6 +1163,68 @@
       "slug": "minerals",
       "name": "Minerals",
       "url": "/products/minerals/"
+    }
+  ],
+  "industries": [
+    {
+      "slug": "automotive",
+      "name": "Automotive",
+      "image": "/assets/img/industries/automotive.webp",
+      "imageDescription": "Illustrative automotive industry scene"
+    },
+    {
+      "slug": "battery-recycling",
+      "name": "Battery Recycling",
+      "image": "/assets/img/industries/battery-recycling.webp",
+      "imageDescription": "Illustrative battery recycling industry scene"
+    },
+    {
+      "slug": "ceramics-tiles",
+      "name": "Ceramics & Tiles",
+      "image": "/assets/img/industries/ceramics-tiles.webp",
+      "imageDescription": "Illustrative ceramics & tiles industry scene"
+    },
+    {
+      "slug": "construction-infrastructure",
+      "name": "Construction & Infrastructure",
+      "image": "/assets/img/industries/construction-infrastructure.webp",
+      "imageDescription": "Illustrative construction & infrastructure industry scene"
+    },
+    {
+      "slug": "electrical-electronics",
+      "name": "Electrical & Electronics",
+      "image": "/assets/img/industries/electrical-electronics.webp",
+      "imageDescription": "Illustrative electrical & electronics industry scene"
+    },
+    {
+      "slug": "engineering-fabrication",
+      "name": "Engineering & Fabrication",
+      "image": "/assets/img/industries/engineering-fabrication.webp",
+      "imageDescription": "Illustrative engineering & fabrication industry scene"
+    },
+    {
+      "slug": "foundries",
+      "name": "Foundries",
+      "image": "/assets/img/industries/foundries.webp",
+      "imageDescription": "Illustrative foundries industry scene"
+    },
+    {
+      "slug": "glass-manufacturing",
+      "name": "Glass Manufacturing",
+      "image": "/assets/img/industries/glass-manufacturing.webp",
+      "imageDescription": "Illustrative glass manufacturing industry scene"
+    },
+    {
+      "slug": "metals-recycling",
+      "name": "Metals & Recycling",
+      "image": "/assets/img/industries/metals-recycling.webp",
+      "imageDescription": "Illustrative metals & recycling industry scene"
+    },
+    {
+      "slug": "paints-coatings-fillers",
+      "name": "Paints, Coatings & Fillers",
+      "image": "/assets/img/industries/paints-coatings-fillers.webp",
+      "imageDescription": "Illustrative paints, coatings & fillers industry scene"
     }
   ]
 }

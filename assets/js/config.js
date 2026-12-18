@@ -14,8 +14,16 @@ window.VMGSearchCore=(function coreFactory(){
   return Math.min(direct,combined+.5,categoryRank(p,q)+3);
  }
  const materialURL=(p,s)=>'/products/?division='+encodeURIComponent(p.division)+'&view=catalogue#'+encodeURIComponent('material-'+p.slug+'-'+s.slug);
- let cache=null,pending=null;
- function loadProducts(){if(cache)return Promise.resolve(cache);if(pending)return pending;pending=fetch('/assets/data/products.json?v=20261207-catalogue5',{credentials:'same-origin',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(d=>{if(!Array.isArray(d.products)||!d.products.length)throw Error('Invalid catalogue');return cache=d.products;}).catch(e=>{pending=null;throw e});return pending;}
+ let cache=null,pending=null,industries=[];
+ function loadProducts(){if(cache)return Promise.resolve(cache);if(pending)return pending;pending=fetch('/assets/data/products.json?v=20261218-industry1',{credentials:'same-origin',cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(d=>{if(!Array.isArray(d.products)||!d.products.length)throw Error('Invalid catalogue');industries=Array.isArray(d.industries)?d.industries:[];return cache=d.products;}).catch(e=>{pending=null;throw e});return pending;}
+ // One catalogue source: industry tags are discovery associations, not specifications.
+ const industryList=()=>industries;
+ const industryBySlug=slug=>industries.find(item=>item.slug===slug);
+ const industryURL=slug=>'/products/?view=catalogue&industry='+encodeURIComponent(slug);
+ function filterIndustry(products,slug){
+  if(!industryBySlug(slug))return products;
+  return products.map(p=>({...p,subproducts:p.subproducts.filter(s=>s.industries?.includes(slug))})).filter(p=>p.subproducts.length);
+ }
  const metals=['6063 Extrusions (TOTO)','6061 Truck Wheels (TROMA)','Used Beverage Cans (TALDON) (UBC)','Aluminum Extrusions (TATA)','#1 Copper (BERRY/CANDY)','Bare Bright Wire (BARLEY)','HMS 1 & 2','304 Solids (SABOT)','Yellow Brass (HONEY)','ZORBA'];
  const minerals=['Foundry Grade Silica Sand','Glass Grade Silica Sand','China Clay (Kaolin)','M-Sand','Quartz Sand','Washed Silica Sand'];
  const examples={metals,minerals,all:[metals[0],metals[1],minerals[0],metals[4],minerals[1],metals[2],metals[3],minerals[2],...metals.slice(5),...minerals.slice(3)]};
@@ -58,7 +66,7 @@ window.VMGSearchCore=(function coreFactory(){
   if(suggestion&&onSuggestion)box.append(action('Did you mean “'+suggestion+'”?','vmg-recovery-suggestion',()=>onSuggestion(suggestion)));
   const actions=make('div','vmg-recovery-actions');actions.append(action('View all products →','vmg-recovery-primary',browse),action('Clear search','vmg-recovery-secondary',clear));box.append(actions,make('p','vmg-recovery-help','Can’t find the material you need?'),action('Ask VMG Bot →','vmg-recovery-bot',askAction));return box;
  }
- return{normalize,rank,categoryRank,materialRank,materialURL,loadProducts,examples,highlight,suggest,prompt,recovery,ask};
+ return{normalize,rank,categoryRank,materialRank,materialURL,loadProducts,industryList,industryBySlug,industryURL,filterIndustry,examples,highlight,suggest,prompt,recovery,ask};
 })();
 
 // VMG static-site client configuration. Header/footer markup is hardcoded in HTML.
@@ -131,8 +139,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261209-ticker-slim2', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261209-ticker-slim2', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261218-industry1', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261218-industry1', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261210a'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
@@ -929,3 +937,4 @@ window.VMGSearchCore=(function coreFactory(){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
