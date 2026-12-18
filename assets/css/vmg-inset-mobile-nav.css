@@ -358,3 +358,56 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:
  .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts img{width:15px!important;height:15px!important}
  .home-view .home-main .vmg-discovery-hero .vmg-hero-shortcuts a:last-child{padding-inline:6px!important}
 }
+
+
+/* VMG menu motion: retain measured circular mask, fixed viewport and existing
+   navigation state. Reveal ONLY text inside the shared label windows, never
+   translate list rows or change control geometry. */
+@media(max-width:991px) and (prefers-reduced-motion:no-preference){
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal="opening"]{
+  transition:clip-path 500ms cubic-bezier(.24,.78,.22,1)!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal="closing"]{
+  transition:clip-path 380ms cubic-bezier(.4,0,.35,1)!important;
+ }
+ html body .site-header.vmg-econship-header>.header-inner>.vmg-nav-brand-row>button.nav-toggle>span{
+  transition:transform 360ms cubic-bezier(.22,.8,.24,1),opacity 180ms ease!important;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]>ul>li>a .vmg-nav-roll-window{
+  display:inline-block;overflow:hidden;vertical-align:middle;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]>ul>li>a .vmg-nav-roll-track{
+  display:inline-block;transform:translateY(110%);opacity:0;
+  transition:transform 180ms cubic-bezier(.4,0,.5,1),opacity 120ms ease;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav:is([data-vmg-reveal="opening"],[data-vmg-reveal="open"])>ul>li>a .vmg-nav-roll-track{
+  transform:translateY(0);opacity:1;
+  transition:transform 430ms cubic-bezier(.22,.78,.23,1),opacity 200ms ease;
+  transition-delay:min(calc(55ms + var(--vmg-menu-order,0) * 42ms),290ms);
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav:is([data-vmg-reveal="opening"],[data-vmg-reveal="open"])>ul>li>a:focus-visible .vmg-nav-roll-track{
+  transition-delay:0ms;transform:none;opacity:1;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal] .vmg-fullscreen-menu-footer{
+  opacity:0;transition:opacity 160ms ease;
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav:is([data-vmg-reveal="opening"],[data-vmg-reveal="open"]) .vmg-fullscreen-menu-footer{
+  opacity:1;transition:opacity 260ms ease 180ms;
+ }
+}
+/* The existing homepage headline retains its type, line breaks and gutter.
+   Mask each editorial line and play once after the brand intro hands off. */
+.home-view .home-main .vmg-discovery-hero .vmg-hero-main-title.vmg-hero-line-reveal>br{display:none}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-main-title.vmg-hero-line-reveal>:is(.vmg-hero-title-top,.vmg-hero-title-bottom){
+ display:block;overflow:hidden;
+}
+.home-view .home-main .vmg-discovery-hero .vmg-hero-main-title .vmg-hero-rise-text{
+ display:block;color:inherit!important;font:inherit;letter-spacing:inherit;line-height:inherit;
+}
+@media(prefers-reduced-motion:no-preference){
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-main-title.vmg-hero-line-reveal.is-revealing .vmg-hero-rise-text{
+  animation:vmgHeadlineRise 620ms cubic-bezier(.22,.78,.23,1) backwards;
+ }
+ .home-view .home-main .vmg-discovery-hero .vmg-hero-main-title.vmg-hero-line-reveal.is-revealing .vmg-hero-title-bottom .vmg-hero-rise-text{animation-delay:100ms}
+ @keyframes vmgHeadlineRise{from{transform:translateY(105%);opacity:.35}to{transform:translateY(0);opacity:1}}
+}

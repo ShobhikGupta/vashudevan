@@ -731,7 +731,9 @@ window.VMGSearchCore=(function coreFactory(){
  'use strict';
  // Reuse the pre-rendered stylesheet; older pages may still need the fallback.
  var style=document.querySelector('link[href*="vmg-inset-mobile-nav.css"]');
- if(!style){style=document.createElement('link');style.rel='stylesheet';style.href='/assets/css/vmg-inset-mobile-nav.css?v=20261204k';document.head.appendChild(style);}
+ var menuStyleHref='/assets/css/vmg-inset-mobile-nav.css?v=20261218-menu-motion2';
+ if(!style){style=document.createElement('link');style.rel='stylesheet';style.href=menuStyleHref;document.head.appendChild(style);}
+ else if(style.getAttribute('href')!==menuStyleHref){style.href=menuStyleHref;}
  function init(){
   var nav=document.getElementById('site-nav'),header=document.querySelector('.site-header.vmg-econship-header'),toggle=header&&header.querySelector('.nav-toggle'),brand=header&&header.querySelector('.vmg-nav-brand-row');
   if(!nav||!toggle||!brand)return;
@@ -826,7 +828,7 @@ window.VMGSearchCore=(function coreFactory(){
    if(open&&previous==='closed')list.scrollTop=0;
    state(open?'opening':'closing');
    if(reduced.matches){finish();return;}
-   fallback=setTimeout(finish,440);
+   fallback=setTimeout(finish,open?580:460);
   }
   nav.addEventListener('transitionend',function(e){
    if(e.target===nav&&e.propertyName==='clip-path'&&(phase==='opening'||phase==='closing'))finish();
@@ -938,3 +940,18 @@ window.VMGSearchCore=(function coreFactory(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
+
+
+/* One-time homepage headline reveal; leave the search and hero layout in place. */
+(function(){
+ function init(){
+  var title=document.querySelector('.home-view .vmg-hero-main-title.vmg-hero-line-reveal');
+  if(!title||title.dataset.vmgLineReady)return;
+  title.dataset.vmgLineReady='true';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function reveal(){if(reduce.matches)return;title.classList.add('is-revealing');}
+  if(window.__vmgHomeIntroComplete||!document.querySelector('.vmg-home-intro'))reveal();
+  else document.addEventListener('vmg:home-intro-complete',reveal,{once:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
