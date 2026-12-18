@@ -962,3 +962,18 @@ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.v
 .home-view .home-main .vmg-home-carousel-track .home-industry-tile figcaption{font-size:clamp(.7rem,.86vw,.86rem);line-height:1.15;padding:4px 5px}
 
 @media(min-width:992px){.vmg-c2-industry-chip{display:none!important}}
+
+/* Keep the existing mobile Categories trigger visible while its pills scroll.
+   Preserve the sticky toolbar, touch targets and common catalogue grid. */
+@media(max-width:991px){
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-category-pills{
+  scroll-padding-inline-start:46px;
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-category-pills>.vmg-c2-browse{
+  position:sticky;left:0;z-index:2;background:#fff;
+  box-shadow:4px 0 0 #fff,10px 0 10px -6px rgba(10,23,40,.28);
+ }
+ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-views .vmg-c2-view>.vmg-c2-icon{
+  width:12px;height:12px;flex-basis:12px;
+ }
+}

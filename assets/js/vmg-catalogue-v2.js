@@ -199,8 +199,11 @@ function initCatalogue(all){
  function alignPill(instant=false){
   const b=pills.querySelector('[aria-pressed=true]');if(!b||!pills.clientWidth)return;
   const br=b.getBoundingClientRect(),pr=pills.getBoundingClientRect();
-  const left=pills.scrollLeft+br.left-pr.left-(pills.clientWidth-br.width)/2;
-  pills.scrollTo({left:Math.max(0,left),behavior:instant||reduced()?'auto':'smooth'});
+  const browse=pills.querySelector('.vmg-c2-browse');
+  const reserved=mobile.matches&&browse?browse.offsetWidth+12:0;
+  const available=Math.max(0,pills.clientWidth-reserved);
+  const left=pills.scrollLeft+br.left-pr.left-reserved-Math.max(0,(available-br.width)/2);
+  pills.scrollTo({left:Math.max(0,left),behavior:instant||reduced()?'instant':'smooth'});
  }
  function revealIn(host,target,center=false){
   if(!host||!target||!host.clientHeight)return;

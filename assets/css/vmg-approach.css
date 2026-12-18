@@ -149,3 +149,49 @@ html body .vmg-hero-action--secondary .vmg-hero-action-arrow{background:#a66b39;
  .home-view .home-main .home-trade-item>p:not(.home-trade-label){margin-bottom:14px!important}
 }
 @media(prefers-reduced-motion:reduce){.vmg-approach-controls button{transition:none}}
+
+
+/* Editorial motion: quicker one-time entrance, never pin or hijack scrolling. */
+@media(prefers-reduced-motion:no-preference){
+ .home-view .home-main.home-motion-ready .home-reveal:not(.home-reveal--rule):not(.home-process-rail){
+  transform:translateY(8px);
+  transition-duration:340ms;
+  transition-delay:min(var(--home-reveal-delay,0ms),100ms);
+  transition-timing-function:cubic-bezier(.22,1,.36,1);
+ }
+ .home-view .home-main.home-motion-ready .home-reveal.is-visible:not(.home-reveal--rule):not(.home-process-rail){transform:none}
+ .home-view .home-main.home-motion-ready .home-reveal--rule{transition-duration:400ms;transition-delay:0ms}
+}
+.home-view .home-main .vmg-approach .home-process-rail.vmg-process-scroll{
+ opacity:1!important;transform:none!important;transition:none!important;
+}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-step{
+ opacity:1;transform:none;transition:none;
+}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-step::after{display:none}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-track{
+ display:block;top:var(--vmg-process-top,35px);left:var(--vmg-process-left,17px);
+ right:auto;width:var(--vmg-process-length,100%);height:2px;background:#dfe4e9;
+}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-track i{
+ transform:scaleX(var(--vmg-process-progress,0));transform-origin:left;
+ transition:none;background:#a66b39;height:100%;
+}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-step>span{
+ transition:background-color .2s,border-color .2s,color .2s;
+}
+.home-view .home-main .vmg-approach .vmg-process-scroll .home-process-step.is-reached>span{
+ background:#a66b39;border-color:#a66b39;color:#fff;
+}
+@media(max-width:991px){
+ .home-view .home-main .vmg-approach .vmg-process-scroll .home-process-track{
+  width:2px;height:var(--vmg-process-length,100%);margin-left:-1px;
+ }
+ .home-view .home-main .vmg-approach .vmg-process-scroll .home-process-track i{
+  transform:scaleY(var(--vmg-process-progress,0));transform-origin:top;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .home-view .home-main .vmg-approach .vmg-process-scroll .home-process-track i{transform:none!important}
+ .home-view .home-main .vmg-approach .vmg-process-scroll .home-process-step>span{transition:none}
+}
