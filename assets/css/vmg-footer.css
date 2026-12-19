@@ -382,3 +382,27 @@
   body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts,.vmg-footer-emblem-wrap::before{transition:none}
   .vmg-footer-wordmark.is-revealed{animation:none}
 }
+
+/* Membership and verification headings: slim copper-fade dividers. */
+.vmg-global-footer .vmg-footer-section-title {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.vmg-global-footer .vmg-footer-section-title::before,
+.vmg-global-footer .vmg-footer-section-title::after {
+  content:"";
+  flex:0 1 42px;
+  min-width:16px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#b37b49);
+}
+.vmg-global-footer .vmg-footer-section-title::after {
+  background:linear-gradient(90deg,#b37b49,transparent);
+}
+@media(max-width:720px){
+  .vmg-global-footer .vmg-footer-section-title {gap:8px;}
+  .vmg-global-footer .vmg-footer-section-title::before,
+  .vmg-global-footer .vmg-footer-section-title::after {flex-basis:26px;}
+}
