@@ -171,7 +171,7 @@
     var wordmark=document.createElement('div');
     wordmark.className='vmg-footer-wordmark';
     wordmark.setAttribute('aria-hidden','true');
-    wordmark.innerHTML='<img class="vmg-footer-emblem" src="/assets/img/vmg-footer-emblem.webp" alt="" width="274" height="420" loading="lazy" decoding="async"><span class="vmg-footer-wordmark-full">VASHUDEVAN</span><span class="vmg-footer-wordmark-short">VMG</span>';
+    wordmark.innerHTML='<div class="vmg-footer-emblem-wrap"><img class="vmg-footer-emblem" src="/assets/img/vmg-footer-emblem.webp" alt="" width="274" height="420" loading="lazy" decoding="async"></div><span class="vmg-footer-wordmark-full">VASHUDEVAN</span><span class="vmg-footer-wordmark-short">VMG</span>';
     bottom.parentNode.insertBefore(wordmark,bottom);
     // A pointer-following highlight only on precise pointing devices.
     wordmark.addEventListener('pointermove',function(event){
@@ -179,6 +179,7 @@
       var text=wordmark.querySelector(window.matchMedia('(max-width:720px)').matches?'.vmg-footer-wordmark-short':'.vmg-footer-wordmark-full');
       var rect=text.getBoundingClientRect();
       if(rect.width)text.style.setProperty('--vmg-wordmark-light',Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))+'%');
+      if(rect.height)text.style.setProperty('--vmg-wordmark-light-y',Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))+'%');
     },{passive:true});
     // One gentle, non-blocking entrance on phones. Never hide the logo while waiting for JS.
     if(typeof IntersectionObserver==='function'){

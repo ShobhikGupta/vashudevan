@@ -1,7 +1,7 @@
 /* Slim premium VMG footer */
 .vmg-global-footer{margin:0;background:#081321;color:#d8e0e8;border-top:1px solid rgba(10,23,40,.1)}
 .vmg-global-footer,.vmg-global-footer *{box-sizing:border-box}
-.vmg-footer-wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto;min-width:0}
+.vmg-footer-wrap{width:min(var(--vmg-container-max,1180px),calc(100% - 2 * var(--vmg-gutter-desktop,32px)));margin-inline:auto;min-width:0}
 
 /* Compact light trust section */
 .vmg-footer-trust-zone{padding:8px 0;background:#f6f4ef;color:#0a1728;border-top:1px solid #e1e2df}
@@ -69,6 +69,7 @@
 .vmg-footer-legal-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* Desktop retains existing layout; tablet has a compact three-up membership row. */
+@media(max-width:991px){.vmg-footer-wrap{width:min(var(--vmg-container-max,1180px),calc(100% - 2 * var(--vmg-gutter-tablet,24px)))}}
 @media(max-width:960px){.vmg-footer-verify-grid{max-width:492px}}
 
 @media(min-width:721px) and (max-width:820px){
@@ -79,7 +80,7 @@
 
 /* Mobile/tablet: slim cards, predictable grids and readable credentials. */
 @media(max-width:720px){
-  .vmg-footer-wrap{width:min(100% - 40px,1180px)}
+  .vmg-footer-wrap{width:min(var(--vmg-container-max,1180px),calc(100% - 2 * var(--vmg-gutter-mobile,20px)))}
   .vmg-footer-trust-zone{padding:9px 0}
   .vmg-footer-section-title{margin-bottom:5px}
   .vmg-footer-verified-title{margin-top:8px}
@@ -167,8 +168,6 @@
     height:34px!important;
   }
   .vmg-footer-verify-grid>.vmg-footer-trust-card{min-height:64px}
-  .vmg-footer-subscribe-controls{grid-template-columns:1fr}
-  .vmg-footer-subscribe-button{border-left:0;border-top:1px solid rgba(184,121,67,.18)}
 }
 
 /* Extremely narrow viewports: avoid squeezing registered numbers or logos. */
@@ -193,17 +192,36 @@
   gap:clamp(10px,1.8vw,24px);
   text-align:center;
   overflow:hidden;
+  isolation:isolate;
   user-select:none;
+}
+/* The glow sits behind the original artwork, not over its colours. */
+.vmg-footer-emblem-wrap{
+  position:relative;
+  isolation:isolate;
+  flex:0 0 auto;
+  height:clamp(70px,12cqi,140px);
+  max-width:20%;
+  aspect-ratio:274/420;
+}
+.vmg-footer-emblem-wrap::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-18% -50%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(36,170,91,.46) 0%,rgba(20,130,67,.25) 34%,rgba(13,101,57,.10) 56%,transparent 74%);
+  opacity:.72;
+  transform:scale(.93);
+  transition:opacity 360ms ease,transform 360ms var(--vmg-motion-ease,cubic-bezier(.22,1,.36,1));
 }
 .vmg-footer-emblem{
   display:block;
-  flex:0 0 auto;
-  width:auto;
-  height:clamp(70px,12cqi,140px);
-  max-width:20%;
+  width:100%;
+  height:100%;
   object-fit:contain;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));
-  transition:filter .24s ease;
 }
 .vmg-footer-wordmark span{
   display:block;
@@ -217,13 +235,14 @@
 }
 .vmg-footer-wordmark .vmg-footer-wordmark-short{display:none}
 @media(hover:hover) and (pointer:fine){
-  .vmg-footer-wordmark:hover .vmg-footer-emblem{
-    filter:drop-shadow(0 0 10px rgba(211,163,120,.35));
+  .vmg-footer-wordmark:hover .vmg-footer-emblem-wrap::before{
+    opacity:1;
+    transform:scale(1.16);
   }
   .vmg-footer-wordmark:hover span{color:#405775}
   @supports(background-clip:text){
     .vmg-footer-wordmark:hover span{
-      background:radial-gradient(ellipse 180px 100px at var(--vmg-wordmark-light,50%) 50%,#8fa9c6 0%,#526d8c 33%,#253448 100%);
+      background:radial-gradient(ellipse 215px 105px at var(--vmg-wordmark-light,50%) var(--vmg-wordmark-light-y,50%),#a7c9b6 0%,#527d71 35%,#253448 100%);
       background-clip:text;
       color:transparent;
     }
@@ -231,45 +250,50 @@
 }
 .vmg-footer-shortcuts{display:none}
 
+/* One continuous capsule across desktop and mobile. Scope these overrides
+   to the newsletter so the shared form system stays untouched elsewhere. */
+.vmg-global-footer .vmg-footer-subscribe-row{gap:clamp(12px,2vw,20px)!important;min-height:62px}
+.vmg-global-footer .vmg-footer-subscribe-form{padding-bottom:0}
+.vmg-global-footer .vmg-footer-subscribe-controls{
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:3px;
+  padding:3px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:999px!important;
+  background:#fff;
+}
+.vmg-global-footer .vmg-footer-subscribe-input{
+  min-width:0;
+  width:100%;
+  height:40px;
+  min-height:40px!important;
+  padding-inline:14px 4px;
+  border:0!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+}
+.vmg-global-footer .vmg-footer-subscribe-input:focus{box-shadow:none!important}
+.vmg-global-footer .vmg-footer-subscribe-button{
+  width:auto!important;
+  min-width:0!important;
+  height:40px;
+  min-height:40px!important;
+  padding-inline:18px;
+  border:0!important;
+  border-radius:999px!important;
+  white-space:nowrap;
+  font-size:.78rem!important;
+}
+.vmg-global-footer .vmg-footer-subscribe-button:focus-visible{outline:2px solid #0a1728;outline-offset:-3px}
+.vmg-global-footer .vmg-footer-subscribe-status{position:static;line-height:1.4;margin-top:5px;white-space:normal}
 @media(max-width:720px){
-  /* Retain the original form and security widget; only reflow the controls. */
   .vmg-global-footer .vmg-footer-subscribe-row{gap:8px!important}
-  .vmg-global-footer .vmg-footer-subscribe-controls{
-    grid-template-columns:minmax(0,1fr) auto;
-    align-items:center;
-    gap:3px;
-    padding:3px;
-    border-radius:999px!important;
-  }
-  .vmg-global-footer .vmg-footer-subscribe-input{
-    min-width:0;
-    width:100%;
-    height:44px;
-    min-height:44px!important;
-    padding-inline:10px 4px;
-    border:0!important;
-    border-radius:999px!important;
-    box-shadow:none!important;
-    font-size:16px!important;
-  }
+  .vmg-global-footer .vmg-footer-subscribe-input{height:44px;min-height:44px!important;padding-inline:10px 4px;font-size:16px!important}
   .vmg-global-footer .vmg-footer-subscribe-input::placeholder{font-size:clamp(11px,3.3vw,14px)}
-  .vmg-global-footer .vmg-footer-subscribe-input:focus{box-shadow:none!important}
-  .vmg-global-footer .vmg-footer-subscribe-button{
-    width:auto!important;
-    min-width:0!important;
-    height:44px;
-    min-height:44px!important;
-    padding-inline:clamp(10px,3.6vw,16px);
-    border:0!important;
-    border-radius:999px!important;
-    white-space:nowrap;
-    font-size:.78rem!important;
-  }
-  .vmg-global-footer .vmg-footer-subscribe-button:focus-visible{outline:2px solid #0a1728;outline-offset:-3px}
-  .vmg-global-footer .vmg-footer-subscribe-form{padding-bottom:0}
-  .vmg-global-footer .vmg-footer-subscribe-status{position:static;line-height:1.4;margin-top:5px;white-space:normal}
+  .vmg-global-footer .vmg-footer-subscribe-button{height:44px;min-height:44px!important;padding-inline:clamp(10px,3.6vw,16px)}
   .vmg-footer-wordmark{padding:10px 0 5px;gap:10px}
-  .vmg-footer-emblem{height:clamp(56px,28cqi,98px);max-width:23%}
+  .vmg-footer-emblem-wrap{height:clamp(56px,28cqi,98px);max-width:23%}
   @media(prefers-reduced-motion:no-preference){
     .vmg-footer-wordmark.is-revealed{animation:vmgFooterBrandReveal .5s cubic-bezier(.22,1,.36,1) both}
     @keyframes vmgFooterBrandReveal{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -308,13 +332,12 @@
     font-family:Manrope,system-ui,sans-serif;
     visibility:hidden;
     pointer-events:none;
-    opacity:0;
-    transform:translateY(100%);
-    transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s linear .24s;
+    transform:translate3d(0,100%,0);
+    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease,visibility 0s linear 360ms;
   }
   body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts{
-    visibility:visible;pointer-events:auto;opacity:1;transform:none;
-    transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s;
+    visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);
+    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease,visibility 0s;
   }
   .vmg-footer-shortcuts a{
     min-width:0;
@@ -356,6 +379,6 @@
   .vmg-footer-shortcuts a{font-size:.65rem}
 }
 @media(prefers-reduced-motion:reduce){
-  body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts,.vmg-footer-emblem{transition:none}
+  body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts,.vmg-footer-emblem-wrap::before{transition:none}
   .vmg-footer-wordmark.is-revealed{animation:none}
 }
