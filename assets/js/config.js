@@ -106,7 +106,7 @@ window.VMGSearchCore=(function coreFactory(){
   }
   if (!document.querySelector('script[data-vmg-analytics-script]')) {
     var analyticsScript = document.createElement('script');
-    analyticsScript.src = '/assets/js/analytics.js?v=20260822b';
+    analyticsScript.src = '/assets/js/analytics.js?v=20261220-review3';
     analyticsScript.defer = true;
     analyticsScript.setAttribute('data-vmg-analytics-script', 'true');
     document.head.appendChild(analyticsScript);
@@ -137,17 +137,17 @@ window.VMGSearchCore=(function coreFactory(){
     script.setAttribute(marker, 'true');
     document.head.appendChild(script);
   }
-  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
-  loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261219-whatsapp2', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261219-whatsapp2', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-header-desk.css?v=20261220-review3','data-vmg-header-desk-css');
+  loadScript('/assets/js/vmg-header-desk.js?v=20261220-review3','data-vmg-header-desk-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261220-bot4', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261220-bot4', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
-  loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
-  if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261218-motion1'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
+  loadStylesheet('/assets/css/vmg-chatbot.css?v=20261220-bot4', 'data-vmg-chatbot-styles');
+  if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-bot4'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261210-turnstile', 'data-vmg-feedback-script');
-  loadScript('/assets/js/vmg-help.js?v=20261204-nav-fix', 'data-vmg-help-script');
-  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261204-minerals', 'data-vmg-chatbot-controller-script');
+  loadScript('/assets/js/vmg-help.js?v=20261220-bot4', 'data-vmg-help-script');
+  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261220-bot4', 'data-vmg-chatbot-controller-script');
 })();
 
 (function () {
@@ -535,7 +535,7 @@ window.VMGSearchCore=(function coreFactory(){
       header.classList.toggle('vmg-menu-open', menuOpen);
       document.body.classList.toggle('vmg-footer-visible', footerVisible);
       document.body.classList.toggle('vmg-header-retreated', retreat);
-      // Go To Top is controlled by vmg-help.js's hero sentinel.
+      // Go To Top is controlled by vmg-help.js?v=20261220-bot4's hero sentinel.
     }
 
     function requestState() {

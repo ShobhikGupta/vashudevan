@@ -47,7 +47,7 @@ body.vmg-desk-installed #vmg-call-float,body.vmg-desk-installed #whatsapp-float{
 }
 @media(prefers-reduced-motion:reduce){.vmg-desk-panel,.vmg-desk-dialog::backdrop,.vmg-desk-dialog.is-closing .vmg-desk-panel,.vmg-desk-dialog.is-closing::backdrop{animation:none!important}.vmg-header-desk{transition:none!important}}
 
-/* Desktop utility disclosure: no modal backdrop or page scroll lock. */
+/* Desktop utility disclosure: shared navigation backdrop, no page scroll lock. */
 .vmg-desk-dropdown[hidden]{display:none!important}
 .vmg-desk-trigger-label,.vmg-desk-trigger-chevron,.vmg-desk-row-detail,.vmg-desk-group-label{display:none!important}
 .vmg-desk-row-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}

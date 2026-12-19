@@ -558,6 +558,7 @@ html body .vmg-search-recovery .vmg-recovery-suggestion,html body .vmg-search-re
 @media(min-width:992px){
  body>.vmg-c2-desktop-shade{position:fixed;inset:0;background:var(--vmg-overlay-tint, rgba(4, 12, 23, .58));opacity:0;visibility:hidden;pointer-events:none;z-index:1199;transition:opacity 200ms ease,visibility 0s linear 200ms}
  body.vmg-c2-desktop-open>.vmg-c2-desktop-shade,
+ body.vmg-desk-open>.vmg-c2-desktop-shade,
  body:has(.site-nav .has-submenu:is(:hover,:focus-within)>.submenu)>.vmg-c2-desktop-shade{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 200ms ease,visibility 0s}
  body>.vmg-c2-mega.vmg-c2-desktop-closing,body>.vmg-c2-small-menu.vmg-c2-desktop-closing{animation:vmgC2DesktopOut 200ms ease both;pointer-events:none}
  @keyframes vmgC2DesktopOut{from{opacity:1}to{opacity:0}}
@@ -1028,3 +1029,14 @@ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.v
 }
 @keyframes vmg-wa-sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.vmg-wa-dialog[open]{animation:none}.vmg-wa-trigger{transition:none}}
+/* Shimmer the text alone, preserving the existing row, arrow and destination. */
+.vmg-c2-overview-shimmer{display:inline-block;white-space:nowrap;color:#81532d}
+@media(prefers-reduced-motion:no-preference){@supports(background-clip:text){
+.vmg-c2-overview-shimmer{background:linear-gradient(105deg,#81532d 15%,#81532d 35%,#e2b982 50%,#81532d 65%,#81532d 85%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:vmg-browse-shimmer 2.5s ease-in-out infinite alternate}
+@keyframes vmg-browse-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+}}
+@media(max-width:720px){
+ .vmg-c2-quote-dialog:not(.vmg-wa-dialog){width:100%;max-width:none;max-height:calc(100dvh - 28px);margin:auto 0 0;padding:16px;border-radius:14px 14px 0 0}
+ .vmg-c2-quote-dialog:not(.vmg-wa-dialog)[open]{animation:vmg-wa-sheet-in 360ms cubic-bezier(.22,1,.36,1) both}
+}
+@media(prefers-reduced-motion:reduce){.vmg-c2-quote-dialog[open]{animation:none!important}}

@@ -1912,10 +1912,20 @@ img, button, input, textarea, select {
 }
 
 @media (max-width: 640px) {
-  .market-ticker-strip { --market-ticker-rail: 84px; --market-ticker-credit: 28px; }
-  .market-ticker-link { font-size: 0.72rem; gap: 2px; }
+  /* TradingView replaces its placeholder with a direct iframe after loading.
+     Keep the natural iframe height and reserve two full attribution lines. */
+  .market-ticker-strip { --market-ticker-rail: 96px; --market-ticker-credit: 28px; }
+  .market-ticker-widget, .market-ticker-tradingview { min-height: 72px; }
+  .market-ticker-tradingview > iframe {
+    grid-column: 1; grid-row: 1; min-width: 0; width: 100%; align-self: center;
+  }
+  .market-ticker-tradingview .tradingview-widget-copyright > a,
+  .market-ticker-tradingview .tradingview-widget-copyright > .trademark {
+    display: block; white-space: nowrap; line-height: 12px !important;
+  }
+  .market-ticker-link { font-size: 0.72rem; gap: 2px; min-height: 44px; }
   .market-ticker-link-full { white-space: normal; text-align: center; }
-  .market-ticker-fallback { justify-content: flex-start; }
+  .market-ticker-fallback { justify-content: flex-start; font-size: 0.78rem; line-height: 1.4; }
 
   .market-page-hero {
     padding: 22px 0 16px;
@@ -2000,7 +2010,7 @@ img, button, input, textarea, select {
 }
 
 @media (max-width: 380px) {
-  .market-ticker-strip { --market-ticker-rail: 78px; }
+  .market-ticker-strip { --market-ticker-rail: 94px; }
   .market-ticker-link { font-size: 0.68rem; }
 }
 
@@ -8677,3 +8687,6 @@ button:active,
 @media(prefers-reduced-motion:reduce){.home-main .vmg-home-carousel-arrow{transition:none}}
 
 .home-main .vmg-home-carousel-arrow:disabled{display:none}
+@media(max-width:768px){
+ .home-view .home-main .vmg-home-carousel-track .home-product-tile figcaption{height:34px!important;min-height:34px!important;max-height:34px!important;flex:0 0 34px!important;padding:2px 3px!important;font-size:clamp(10px,2.7vw,12px)!important;line-height:1.12!important;box-sizing:border-box}
+}

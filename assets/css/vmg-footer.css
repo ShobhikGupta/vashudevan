@@ -406,3 +406,7 @@
   .vmg-global-footer .vmg-footer-section-title::before,
   .vmg-global-footer .vmg-footer-section-title::after {flex-basis:26px;}
 }
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){@supports(background-clip:text){
+ .vmg-footer-wordmark:not(:hover) .vmg-footer-wordmark-full{background:linear-gradient(105deg,#253448 0%,#253448 40%,#527d71 47%,#a7c9b6 50%,#527d71 53%,#253448 60%,#253448 100%);background-size:250% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;color:transparent;animation:vmg-wordmark-auto-sweep 6s linear infinite}
+ @keyframes vmg-wordmark-auto-sweep{0%{background-position:100% 0}33.33%,100%{background-position:0 0}}
+}}

@@ -24,6 +24,10 @@
     const section=cp.closest('.home-products'),motion=matchMedia('(prefers-reduced-motion: reduce)');
     let active=cp,visible=false,paused=false,hovered=false,interacting=false,focusInside=false,timer=0,resumeTimer=0,products=null,loading=null;
     const views=new Map();
+    const mobile=matchMedia('(max-width:768px)'),host=document.querySelector('[data-mobile-industries-host]'),industrySection=host?.closest('section'),desktopParent=pp.parentElement,desktopNext=pp.nextElementSibling;
+    let desktopIndustry=false;
+    function layout(){if(!host)return;if(mobile.matches){industrySection.hidden=false;host.append(pp);pp.removeAttribute('role');pp.removeAttribute('aria-labelledby');pp.setAttribute('aria-label','Industries We Serve');select(false,false);pp.hidden=false;section.classList.add('vmg-mobile-separated');}else{desktopParent.insertBefore(pp,desktopNext);pp.setAttribute('role','tabpanel');pp.setAttribute('aria-labelledby',pop.id);pp.removeAttribute('aria-label');industrySection.hidden=true;section.classList.remove('vmg-mobile-separated');select(desktopIndustry,false);}requestAnimationFrame(()=>{prepare(views.get(cp));prepare(views.get(pp))});}
+    mobile.addEventListener('change',layout);
     const title=p=>p.slug==='aluminum'?'Aluminium':p.name===p.name.toUpperCase()?p.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):p.name;
     function card(p,sub,industry){
       if(industry){
@@ -43,7 +47,7 @@
     }
     function stop(){clearTimeout(timer);timer=0;}
     function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
-    function schedule(){stop();const view=views.get(active);if(eligible()&&view?.ready&&view.scrollable)timer=setTimeout(()=>{step(view,1);schedule();},1600);}
+    function schedule(){stop();const list=(mobile.matches?[views.get(cp),views.get(pp)]:[views.get(active)]).filter(v=>v?.ready&&v.scrollable);if(eligible()&&list.length&&!Array.from(views.values()).some(v=>v.dragging))timer=setTimeout(()=>{list.forEach(v=>step(v,1));schedule();},1600);}
     function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},2200);}
     // A short presentation-only buffer at each end lets the strip move in
     // either direction across its seam. The canonical catalogue is unchanged.
@@ -132,7 +136,7 @@
     function build(panel,entries){
       const shell=el('div','vmg-home-carousel'),track=el('div','vmg-home-carousel-track'),controls=el('div','vmg-home-carousel-controls'),dots=el('div','vmg-home-carousel-dots');
       const prev=el('button','vmg-home-carousel-arrow vmg-home-carousel-prev','‹'),next=el('button','vmg-home-carousel-arrow vmg-home-carousel-next','›'),play=el('button','vmg-home-carousel-play',paused?'Play':'Pause');
-      prev.type=next.type=play.type='button';prev.setAttribute('aria-label','Previous product');next.setAttribute('aria-label','Next product');play.setAttribute('aria-label',paused?'Play automatic sliding':'Pause automatic sliding');
+      prev.type=next.type=play.type='button';if(panel===pp)play.classList.add('vmg-industries-auto');prev.setAttribute('aria-label','Previous product');next.setAttribute('aria-label','Next product');play.setAttribute('aria-label',paused?'Play automatic sliding':'Pause automatic sliding');
       track.tabIndex=0;track.setAttribute('aria-label',panel===cp?'Material categories carousel':'Industries carousel');
       const count=entries.length;
       function makeTile(entry,isBuffer){
@@ -174,10 +178,10 @@
       }).catch(()=>{loading=null;const retry=el('button','vmg-home-carousel-retry','Retry loading catalogue');retry.type='button';retry.onclick=()=>{retry.remove();load();};active.append(retry);});
       return loading;
     }
-    function select(isPop){
+    function select(isPop,remember=true){
       active=isPop?pp:cp;cats.setAttribute('aria-selected',String(!isPop));pop.setAttribute('aria-selected',String(isPop));
-      cats.tabIndex=isPop?-1:0;pop.tabIndex=isPop?0:-1;cp.hidden=isPop;pp.hidden=!isPop;
-      try{sessionStorage.setItem('vmg-home-product-tab',isPop?'industries':'categories');}catch(_){}
+      cats.tabIndex=isPop?-1:0;pop.tabIndex=isPop?0:-1;cp.hidden=isPop;pp.hidden=mobile.matches&&host?false:!isPop;
+      if(remember){desktopIndustry=isPop;try{sessionStorage.setItem('vmg-home-product-tab',isPop?'industries':'categories');}catch(_){}}
       if(products){requestAnimationFrame(()=>prepare(views.get(active)));schedule();}else load();
     }
     cats.onclick=()=>select(false);pop.onclick=()=>select(true);
@@ -187,9 +191,9 @@
     section.addEventListener('focusin',()=>{focusInside=!!section.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
     section.addEventListener('focusout',e=>{if(!section.contains(e.relatedTarget)){focusInside=false;schedule();}});
     document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);
-    if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.25);schedule();},{threshold:[0,.25]}).observe(section);
+    if('IntersectionObserver'in window){const states=new Map();const observer=new IntersectionObserver(entries=>{entries.forEach(e=>states.set(e.target,e.isIntersecting&&e.intersectionRatio>=.25));visible=!!states.get(section)||(mobile.matches&&!!states.get(industrySection));schedule();},{threshold:[0,.25]});observer.observe(section);if(industrySection)observer.observe(industrySection);}else visible=true;
     // Keep static content usable until the canonical catalogue resolves.
-    try{select(sessionStorage.getItem('vmg-home-product-tab')==='industries');}catch(_){select(false);}
+    try{desktopIndustry=sessionStorage.getItem('vmg-home-product-tab')==='industries';}catch(_){} layout();if(!host)select(desktopIndustry);
   }
   function highlight(node,value,query){core.highlight(node,value,query);}
   var quick=['Silica Sand','China Clay','UBC','6063','HMS 1 & 2','Copper Berry','304 Solids','316 Solids','ZORBA','ZURIK'];

@@ -739,7 +739,7 @@
     if(!strip||strip.dataset.statsReady)return;
     strip.dataset.statsReady='true';
     const items=Array.from(strip.querySelectorAll('[data-stat-value]'));
-    const format=new Intl.NumberFormat('en-IN');
+    const format=new Intl.NumberFormat('en-US');
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     let frame=0,inside=false,ready=false;
     function render(progress,final){
@@ -787,6 +787,60 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomepageStats,{once:true});
   else initHomepageStats();
+
+  // Mobile location strip: preserve the slow marquee until the visitor
+  // interacts, then leave the native horizontal scroll entirely in their control.
+  function initHomepageNetworkScroll(){
+    const viewport=document.querySelector('.home-main .vmg-location-rail .country-ticker');
+    const track=viewport?.querySelector('.country-ticker-track');
+    if(!track||viewport.dataset.nativeScrollReady)return;
+    viewport.dataset.nativeScrollReady='true';
+    const mobile=matchMedia('(max-width:768px)');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let frame=0,last=0,position=0,visible=true,manual=false;
+    function stop(){
+      if(frame)cancelAnimationFrame(frame);
+      frame=0;last=0;
+    }
+    function allowed(){
+      return mobile.matches&&!reduced.matches&&!manual&&!document.hidden&&visible&&
+        track.children.length>1&&viewport.scrollWidth>viewport.clientWidth;
+    }
+    function tick(now){
+      frame=0;
+      if(!allowed()){last=0;return;}
+      const width=track.firstElementChild.getBoundingClientRect().width;
+      if(width<=0){last=0;return;}
+      const dt=last?Math.min(now-last,50):0;
+      last=now;position=(position+width*dt/59600)%width;
+      viewport.scrollLeft=position;
+      frame=requestAnimationFrame(tick);
+    }
+    function reconcile(){
+      if(!mobile.matches){
+        stop();viewport.scrollLeft=0;viewport.removeAttribute('tabindex');
+        viewport.removeAttribute('role');viewport.removeAttribute('aria-label');return;
+      }
+      viewport.tabIndex=0;viewport.setAttribute('role','region');
+      viewport.setAttribute('aria-label','Scroll import and export markets');
+      if(!allowed()){stop();return;}
+      if(!frame){position=viewport.scrollLeft;last=0;frame=requestAnimationFrame(tick);}
+    }
+    function takeControl(){manual=true;stop();}
+    for(const name of ['pointerdown','touchstart','wheel','keydown','focusin']){
+      viewport.addEventListener(name,takeControl,{passive:true});
+    }
+    mobile.addEventListener?.('change',reconcile);
+    reduced.addEventListener?.('change',reconcile);
+    document.addEventListener('visibilitychange',reconcile);
+    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;reconcile();
+    }).observe(viewport);
+    if('MutationObserver' in window)new MutationObserver(reconcile).observe(track,{childList:true});
+    reconcile();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomepageNetworkScroll,{once:true});
+  else initHomepageNetworkScroll();
 
   // Homepage-only, one-time editorial reveal system.
   function initHomepageReveals() {

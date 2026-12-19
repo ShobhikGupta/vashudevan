@@ -139,7 +139,7 @@
     if (!brochureCta) {
       brochureCta = document.createElement('a');
       brochureCta.className = 'vmg-mobile-brochure-cta';
-      brochureCta.href = '/Vashudevan-MetGlobal-Company-Profile.pdf';
+      brochureCta.href = '/Vashudevan-MetGlobal-Brochure.pdf';
       brochureCta.target = '_blank';
       brochureCta.rel = 'noopener noreferrer';
       brochureCta.setAttribute('aria-label', 'View VMG brochure');
@@ -159,7 +159,7 @@
       '<li><a href="/faq/">FAQ</a></li>',
       '<li><a href="/privacy-policy/">Privacy Policy</a></li>',
       '<li><a href="/disclaimer/">Disclaimer</a></li>',
-      '<li><a href="/Vashudevan-MetGlobal-Company-Profile.pdf" target="_blank" rel="noopener">VMG Brochure</a></li>',
+      '<li><a href="/Vashudevan-MetGlobal-Brochure.pdf" target="_blank" rel="noopener">VMG Brochure</a></li>',
       '<li><a href="/contact-us/">Contact Us</a></li>'
     ].join('');
   }
@@ -209,7 +209,7 @@
     document.body.classList.add('vmg-help-open');
     trigger.setAttribute('aria-expanded', 'true');
     root.querySelector('.vmg-help-menu').setAttribute('aria-hidden', 'false');
-    window.setTimeout(function () { var first = root.querySelector('.vmg-help-menu a'); if (first) first.focus(); }, 20);
+    window.setTimeout(function () { var first = (matchMedia('(max-width:900px)').matches && root.querySelector('.vmg-chatbot-close')) || root.querySelector('.vmg-help-menu a'); if (first) first.focus(); }, 20);
   }
 
   function resolveHero() {
@@ -358,7 +358,7 @@
         '<a role="menuitem" href="/contact-us/?type=seller#contact-form">Submit Material Offer</a>',
         '<a role="menuitem" href="/contact-us/?type=buyer#contact-form">Send Buying Requirement</a>',
         '<a role="menuitem" href="mailto:exim@vashudevan.com">Email Us</a>',
-        '<a role="menuitem" href="/Vashudevan-MetGlobal-Company-Profile.pdf" download="Vashudevan-MetGlobal-Company-Profile.pdf">Download VMG Brochure</a>',
+        '<a role="menuitem" href="/Vashudevan-MetGlobal-Brochure.pdf" download="Vashudevan-MetGlobal-Brochure.pdf">Download VMG Brochure</a>',
       '</div>',
       '<button class="vmg-help-trigger" type="button" aria-controls="vmg-help-menu" aria-expanded="false">',
         helpIcon,

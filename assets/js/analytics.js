@@ -333,11 +333,11 @@
       markEvent(link, 'about_cta_click', { section: 'About Preview' });
     });
 
-    scope.querySelectorAll('a[href*="Vashudevan-MetGlobal-Company-Profile.pdf"]').forEach(function (link) {
+    scope.querySelectorAll('a[href*="Vashudevan-MetGlobal-Brochure.pdf"]').forEach(function (link) {
       var isDownload = link.hasAttribute('download') || /download/i.test(elementText(link));
       markEvent(link, isDownload ? 'company_profile_download' : 'company_profile_preview', {
         section: nearestSectionName(link) || 'Company Profile',
-        'file-name': 'Vashudevan-MetGlobal-Company-Profile.pdf'
+        'file-name': 'Vashudevan-MetGlobal-Brochure.pdf'
       });
     });
 
@@ -505,20 +505,20 @@
   }
 
   function trackPdfAction(clickEvent, target) {
-    var link = target.closest('a[href*="Vashudevan-MetGlobal-Company-Profile.pdf"]');
+    var link = target.closest('a[href*="Vashudevan-MetGlobal-Brochure.pdf"]');
     if (!link) return;
 
     var isDownload = link.hasAttribute('download') || /download/i.test(elementText(link));
     var eventName = isDownload ? 'company_profile_download' : 'company_profile_preview';
     emitClickEvent(clickEvent, eventName, {
       cta_location: ctaLocation(link),
-      file_name: 'Vashudevan-MetGlobal-Company-Profile.pdf'
+      file_name: 'Vashudevan-MetGlobal-Brochure.pdf'
     });
 
     if (PAGE_PATH.indexOf('/market/') === 0 && isDownload) {
       emitClickEvent(clickEvent, 'market_profile_download', {
         cta_location: ctaLocation(link),
-        file_name: 'Vashudevan-MetGlobal-Company-Profile.pdf'
+        file_name: 'Vashudevan-MetGlobal-Brochure.pdf'
       });
     }
   }

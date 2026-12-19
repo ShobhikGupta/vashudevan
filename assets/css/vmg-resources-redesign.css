@@ -586,3 +586,13 @@ body.resources-view .resources-page .res-section .res-btn.secondary:focus-visibl
   outline:3px solid rgba(184,121,67,.32)!important;
   outline-offset:2px!important;
 }
+
+/* Keep only the partner-grid row equal: other resource cards remain compact. */
+@media(min-width:701px){
+ .resources-view .resources-page #resource-hub .hub-grid.partner-grid{align-items:stretch}
+ .resources-view .resources-page #resource-hub .hub-grid.partner-grid>.hub-card{align-self:stretch;height:auto}
+ .resources-view .resources-page #resource-hub .hub-grid.partner-grid>.hub-card .card-link,
+ .resources-view .resources-page #resource-hub .hub-grid.partner-grid>.hub-card .card-note{margin-top:auto}
+}
+.resources-view .resources-page #documentation-support>.res-container{position:relative}
+.resources-view .resources-page #documentation-support>.res-container::before{content:"";display:block;height:1px;background:#dfe4e9;width:100%;margin:0 0 clamp(24px,3vw,40px)}

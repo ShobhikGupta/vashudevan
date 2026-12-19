@@ -35,6 +35,9 @@
    });list.append(group);
   });
   panel.append(list);dialog.append(panel);document.body.append(dialog,dropdown);
+  // Share the same desktop shade as Market and Resources, including while
+  // the catalogue data is still loading.
+  if(!document.querySelector('body>.vmg-c2-desktop-shade')){const shade=node('div','vmg-c2-desktop-shade');shade.setAttribute('aria-hidden','true');document.body.append(shade);}
   let pending=false,closing=false,timer=0,observer=null,returnFocus=null,hoverTimer=0,leaveTimer=0,desktopOpen=false,pinned=false;
   const canHover=matchMedia('(hover:hover) and (pointer:fine)');
   function blocked(){return !!document.querySelector('.opening-popup-overlay, .vmg-c2-mega:not([hidden]), .vmg-c2-small-menu:not([hidden])')||nav.classList.contains('open')||document.body.classList.contains('vmg-reveal-hold');}
@@ -48,7 +51,7 @@
    clearHover();if(!desktopOpen)return;desktopOpen=false;pinned=false;dropdown.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.remove('vmg-desk-open');if(restore)trigger.focus({preventScroll:true});
   }
   function showDesktop(focus=false){
-   if(mobile.matches||blocked())return;clearHover();
+   if(mobile.matches)return;document.dispatchEvent(new Event('vmg:desktop-nav-close'));if(blocked())return;clearHover();
    if(panel.parentNode!==dropdown)dropdown.append(panel);positionDropdown();
    dropdown.hidden=false;desktopOpen=true;document.body.classList.add('vmg-desk-open');trigger.setAttribute('aria-expanded','true');
    if(focus)list.querySelector('a')?.focus({preventScroll:true});
@@ -79,9 +82,10 @@
    }else show();
   }
   function scheduleLeave(){clearTimeout(leaveTimer);leaveTimer=setTimeout(()=>{if(!pinned&&!dropdown.matches(':hover')&&!trigger.matches(':hover')&&!dropdown.contains(document.activeElement))hideDesktop();},250);}
-  trigger.addEventListener('pointerenter',e=>{if(mobile.matches||!canHover.matches||e.pointerType!=='mouse')return;clearHover();hoverTimer=setTimeout(()=>showDesktop(),80);});
+  trigger.addEventListener('pointerenter',e=>{if(mobile.matches||e.pointerType==='touch')return;clearHover();hoverTimer=setTimeout(()=>showDesktop(),80);});
   trigger.addEventListener('pointerleave',()=>{clearTimeout(hoverTimer);if(!mobile.matches)scheduleLeave();});
   dropdown.addEventListener('pointerenter',()=>clearTimeout(leaveTimer));dropdown.addEventListener('pointerleave',scheduleLeave);
+  document.addEventListener('vmg:desktop-support-close',()=>hideDesktop());
   trigger.addEventListener('click',request);
   trigger.addEventListener('keydown',e=>{if(!mobile.matches&&e.key==='ArrowDown'){e.preventDefault();pinned=true;showDesktop(true);}});
   document.addEventListener('pointerdown',e=>{if(desktopOpen&&!trigger.contains(e.target)&&!dropdown.contains(e.target))hideDesktop();},true);

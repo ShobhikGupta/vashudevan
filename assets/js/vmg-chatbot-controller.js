@@ -1,5 +1,5 @@
 /* VMG Bot preview integration. All Strobi animation assets remain unmodified.
- * Requires the existing /assets/js/vmg-help.js menu and /assets/vendor/strobi/avatar.js.
+ * Requires the existing /assets/js/vmg-help.js?v=20261220-bot4 menu and /assets/vendor/strobi/avatar.js.
  * No conversational AI, new data service, or form interception is introduced.
  */
 (function () {
@@ -141,7 +141,7 @@
     avatarHost.setAttribute('aria-hidden', 'true');
     trigger.insertBefore(avatarHost, trigger.firstChild);
     const triggerLabel = trigger.querySelector('span:not(.vmg-chatbot-avatar)');
-    if (triggerLabel) triggerLabel.textContent = 'VMG Bot';
+    if (triggerLabel) triggerLabel.innerHTML = 'VMG Bot <small class="vmg-bot-beta">Beta</small>';
     trigger.setAttribute('aria-label', 'Open VMG Bot help options');
 
     const backdrop = document.createElement('div');
@@ -562,15 +562,15 @@
       window.scrollTo(x, y);
       htmlStyle.scrollBehavior = before;
     };
+    const mobileSheet = matchMedia('(max-width: 900px)');
     function syncModal() {
-      // Compact popup: no backdrop or focus trap. Only the menu can scroll
-      // when opened at mobile/tablet widths; desktop is never locked.
-      root.classList.remove('vmg-chatbot-sheet');
-      menu.removeAttribute('aria-modal');
-      document.body.classList.remove('vmg-chatbot-sheet-open');
-      backdrop.classList.remove('is-visible');
-      if (isOpen() && window.matchMedia('(max-width: 900px)').matches) lockPageScroll();
-      else unlockPageScroll();
+      const sheet = isOpen() && mobileSheet.matches;
+      root.classList.toggle('vmg-chatbot-sheet', sheet);
+      document.body.classList.toggle('vmg-chatbot-sheet-open', sheet);
+      backdrop.classList.toggle('is-visible', sheet);
+      header.querySelector('strong').textContent = mobileSheet.matches ? 'VMG Chatbot' : 'VMG Bot';
+      if (sheet) { menu.setAttribute('aria-modal','true'); lockPageScroll(); }
+      else { menu.removeAttribute('aria-modal'); unlockPageScroll(); }
     }
     function onMenuState() {
       if (disposed) return;
@@ -617,8 +617,18 @@
       document.body.classList.remove('vmg-help-open');
       trigger.setAttribute('aria-expanded', 'false');
       menu.setAttribute('aria-hidden', 'true');
-      if (restore) trigger.focus();
+      syncModal();
+      if (restore) requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
     };
+    import('/assets/js/vmg-bot-search.js?v=20261220-bot4').then(({mountBotSearch})=>{
+      mountBotSearch(menu,()=>{actionClosing=true;closeHelp(false);},trigger);
+    }).catch(err=>console.warn('VMG Bot search',err));
+    listen(menu,'keydown',e=>{
+      if(e.key!=='Tab'||!mobileSheet.matches||!isOpen())return;
+      const nodes=[...menu.querySelectorAll('a[href],button,input')].filter(n=>n.getClientRects().length&&!n.disabled);
+      if(nodes.length&&e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}
+      else if(nodes.length&&!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}
+    });
     listen(closeButton, 'click', () => closeHelp(true));
     listen(backdrop, 'pointerdown', () => closeHelp(true));
     listen(window, 'resize', syncModal, {passive:true});
