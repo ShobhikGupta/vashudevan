@@ -148,7 +148,7 @@
   .vmg-footer-subscribe-copy{text-align:center}
   .vmg-footer-bottom{grid-template-columns:1fr;justify-items:center;gap:7px;min-height:0;padding-top:10px;text-align:center}
   .vmg-footer-brand-lockup,.vmg-footer-socials{justify-self:center}
-  .vmg-footer-copyright{grid-column:auto;grid-row:auto;text-align:center;white-space:normal}
+  .vmg-footer-copyright{grid-column:auto;grid-row:auto;text-align:center;white-space:normal;max-width:calc(100% - 100px);overflow-wrap:anywhere}
 }
 
 /* Phones: MRAI/BIR together, RecycleInMe full width; verification remains 2x2. */
@@ -302,7 +302,7 @@
   .vmg-footer-wordmark .vmg-footer-wordmark-short{
     display:block;
     font-size:clamp(48px,22vw,128px);
-    font-size:clamp(48px,26cqi,128px);
+    font-size:clamp(48px,23cqi,128px);
     letter-spacing:-.06em;
   }
 
@@ -333,11 +333,11 @@
     visibility:hidden;
     pointer-events:none;
     transform:translate3d(0,100%,0);
-    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease,visibility 0s linear 360ms;
+    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease,visibility 0s linear 360ms;
   }
   body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts{
     visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);
-    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 240ms ease,visibility 0s;
+    transition:transform 360ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease,visibility 0s;
   }
   .vmg-footer-shortcuts a{
     min-width:0;
