@@ -181,3 +181,141 @@
   .vmg-footer-trust-card,.vmg-footer-mini-links a,.vmg-footer-mini-links button,.vmg-footer-subscribe-form,.vmg-footer-subscribe-button,.vmg-footer-socials a,.vmg-footer-legal-toast{transition:none}
   .vmg-footer-trust-card[href]:hover,.vmg-footer-trust-card[href]:focus-visible,.vmg-footer-socials a:hover,.vmg-footer-socials a:focus-visible{transform:none}
 }
+
+/* Branded footer extension: existing content and shared grid remain intact. */
+.vmg-footer-wordmark{
+  container-type:inline-size;
+  padding:13px 0 11px;
+  color:#253448;
+  text-align:center;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+.vmg-footer-wordmark span{
+  display:block;
+  font-family:inherit;
+  font-size:clamp(40px,11vw,152px);
+  font-size:clamp(40px,13.8cqi,152px);
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.92;
+  white-space:nowrap;
+}
+.vmg-footer-wordmark .vmg-footer-wordmark-short{display:none}
+.vmg-footer-shortcuts{display:none}
+
+@media(max-width:720px){
+  /* Retain the original form and security widget; only reflow the controls. */
+  .vmg-global-footer .vmg-footer-subscribe-row{gap:8px!important}
+  .vmg-global-footer .vmg-footer-subscribe-controls{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:3px;
+    padding:3px;
+    border-radius:999px!important;
+  }
+  .vmg-global-footer .vmg-footer-subscribe-input{
+    min-width:0;
+    width:100%;
+    height:44px;
+    min-height:44px!important;
+    padding-inline:10px 4px;
+    border:0!important;
+    border-radius:999px!important;
+    box-shadow:none!important;
+    font-size:16px!important;
+  }
+  .vmg-global-footer .vmg-footer-subscribe-input::placeholder{font-size:clamp(11px,3.3vw,14px)}
+  .vmg-global-footer .vmg-footer-subscribe-input:focus{box-shadow:none!important}
+  .vmg-global-footer .vmg-footer-subscribe-button{
+    width:auto!important;
+    min-width:0!important;
+    height:44px;
+    min-height:44px!important;
+    padding-inline:clamp(10px,3.6vw,16px);
+    border:0!important;
+    border-radius:999px!important;
+    white-space:nowrap;
+    font-size:.78rem!important;
+  }
+  .vmg-global-footer .vmg-footer-subscribe-button:focus-visible{outline:2px solid #0a1728;outline-offset:-3px}
+  .vmg-global-footer .vmg-footer-subscribe-form{padding-bottom:0}
+  .vmg-global-footer .vmg-footer-subscribe-status{position:static;line-height:1.4;margin-top:5px;white-space:normal}
+  .vmg-footer-wordmark{padding:9px 0 4px}
+  .vmg-footer-wordmark .vmg-footer-wordmark-full{display:none}
+  .vmg-footer-wordmark .vmg-footer-wordmark-short{
+    display:block;
+    font-size:clamp(56px,25vw,132px);
+    font-size:clamp(56px,29cqi,132px);
+    letter-spacing:-.06em;
+  }
+
+  /* The rail is mobile-only and only appears with the navy footer in view. */
+  body{--vmg-footer-rail-height:58px}
+  .vmg-footer-has-shortcuts .vmg-footer-main{
+    padding-bottom:calc(var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px));
+  }
+  body .vmg-footer-shortcuts{
+    position:fixed;
+    inset:auto 0 0;
+    z-index:1200;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+    box-sizing:border-box;
+    min-height:calc(var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px));
+    padding:2px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));
+    border-top:1px solid #e2e6eb;
+    background:#fff;
+    color:#0a1728;
+    box-shadow:0 -5px 22px rgba(10,23,40,.13);
+    font-family:Manrope,system-ui,sans-serif;
+    visibility:hidden;
+    pointer-events:none;
+    opacity:0;
+    transform:translateY(100%);
+    transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s linear .24s;
+  }
+  body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts{
+    visibility:visible;pointer-events:auto;opacity:1;transform:none;
+    transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s;
+  }
+  .vmg-footer-shortcuts a{
+    min-width:0;
+    min-height:54px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    justify-content:center;
+    align-items:center;
+    color:inherit;
+    font-size:.7rem;
+    font-weight:650;
+    line-height:1.2;
+    text-decoration:none;
+    text-align:center;
+    border-radius:7px;
+  }
+  .vmg-footer-shortcuts a svg{display:block;width:20px;height:20px;flex:none}
+  .vmg-footer-shortcuts a[aria-current="page"]{background:#f1f3f5;color:#0a1728;font-weight:800}
+  .vmg-footer-shortcuts a.vmg-footer-shortcuts-enquire{color:#93602f}
+  .vmg-footer-shortcuts a:focus-visible{outline:2px solid #a46937;outline-offset:-3px}
+  /* Lift the original floating action stack; suppress only its automatic hint
+     here so the footer links, newsletter and rail remain available. */
+  body.vmg-footer-shortcuts-visible .vmg-floating-actions{
+    bottom:calc(var(--vmg-float-base,11px) + var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px))!important;
+  }
+  html body.vmg-footer-shortcuts-visible #vmg-help>.vmg-bot-greeting{display:none!important}
+  body.vmg-footer-shortcuts-visible .vmg-footer-legal-toast{
+    bottom:calc(24px + var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px));
+  }
+}
+@media(max-width:319px){
+  .vmg-global-footer .vmg-footer-subscribe-input{padding-inline:7px 2px}
+  .vmg-global-footer .vmg-footer-subscribe-button{padding-inline:8px}
+  .vmg-footer-shortcuts a{font-size:.65rem}
+}
+@media(prefers-reduced-motion:reduce){
+  body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts{transition:none}
+}

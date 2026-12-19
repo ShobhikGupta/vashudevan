@@ -90,3 +90,9 @@
 
 /assets/data/products.json
   Cache-Control: no-cache, must-revalidate
+
+/assets/js/vmg-footer.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/vmg-footer.css
+  Cache-Control: no-cache, must-revalidate

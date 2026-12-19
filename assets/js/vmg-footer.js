@@ -161,14 +161,104 @@
     });
   }
 
+  // Extend the existing footer in place, including pages with static markup.
+  function enhanceFooter(footer){
+    var main=footer.querySelector('.vmg-footer-main');
+    var bottom=footer.querySelector('.vmg-footer-bottom');
+    if(!main || !bottom || footer.dataset.vmgFooterEnhanced==='true')return;
+    footer.dataset.vmgFooterEnhanced='true';
+
+    var wordmark=document.createElement('div');
+    wordmark.className='vmg-footer-wordmark';
+    wordmark.setAttribute('aria-hidden','true');
+    wordmark.innerHTML='<span class="vmg-footer-wordmark-full">VASHUDEVAN</span><span class="vmg-footer-wordmark-short">VMG</span>';
+    bottom.parentNode.insertBefore(wordmark,bottom);
+
+    var input=footer.querySelector('.vmg-footer-subscribe-input');
+    if(input && !input.hasAttribute('aria-label'))input.setAttribute('aria-label','Business email address');
+
+    // Use the same established page routes as the principal navigation.
+    var links=[
+      ['/','Home','<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
+      ['/products/','Products','<rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/><rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/>'],
+      ['/market/','Market','<path d="M3 20h18M5 17v-5m5 5V9m5 8v-5m5 5V5M3 9l6-5 5 3 6-5m-4 0h4v4"/>'],
+      ['/contact-us/','Enquire','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']
+    ];
+    var nav=document.createElement('nav');
+    nav.className='vmg-footer-shortcuts';
+    nav.setAttribute('aria-label','Quick navigation');
+    nav.setAttribute('aria-hidden','true');
+    nav.setAttribute('inert','');
+    var current=window.location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'') || '/';
+    links.forEach(function(item){
+      var link=document.createElement('a');
+      link.href=item[0];
+      var route=item[0].replace(/\/+$/,'') || '/';
+      if(current===route || (route!=='/' && current.indexOf(route+'/')===0))link.setAttribute('aria-current','page');
+      if(item[1]==='Enquire')link.className='vmg-footer-shortcuts-enquire';
+      link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item[2]+'</svg><span>'+item[1]+'</span>';
+      nav.appendChild(link);
+    });
+    // A body-level fixed rail avoids inheriting footer transforms or clipping.
+    document.body.appendChild(nav);
+    footer.classList.add('vmg-footer-has-shortcuts');
+
+    var mobile=window.matchMedia('(max-width: 720px)');
+    var visible=false, frame=0, intersects=false;
+    var observing=typeof IntersectionObserver==='function';
+    var blockers=['menu-open','vmg-menu-page-lock','vmg-reveal-hold','vmg-desk-open','vmg-help-open','vmg-bot-scroll-lock','vmg-feedback-open','vmg-mobile-search-open','vmg-global-search-open','vmg-c2-drawer-open','vmg-c2-sheet-open','vmg-c2-quote-open'];
+    function sync(){
+      frame=0;
+      if(!observing){
+        var rect=main.getBoundingClientRect();
+        intersects=rect.top<window.innerHeight-58 && rect.bottom>0;
+      }
+      var active=document.activeElement;
+      var editing=active && active.matches('input:not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
+      var blocked=blockers.some(function(name){return document.body.classList.contains(name);}) || !!document.querySelector('.opening-popup-overlay, dialog[open]');
+      var next=mobile.matches && intersects && !blocked && !editing;
+      if(next===visible)return;
+      visible=next;
+      if(!visible && nav.contains(active))active.blur();
+      nav.toggleAttribute('inert',!visible);
+      nav.setAttribute('aria-hidden',String(!visible));
+      document.body.classList.toggle('vmg-footer-shortcuts-visible',visible);
+    }
+    function schedule(){if(!frame)frame=window.requestAnimationFrame(sync);}
+    if(observing){
+      var observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.target===main)intersects=entry.isIntersecting;
+        });
+        schedule();
+      },{rootMargin:'0px 0px -58px 0px',threshold:0});
+      observer.observe(main);
+    }else window.addEventListener('scroll',schedule,{passive:true});
+    if(mobile.addEventListener)mobile.addEventListener('change',schedule);
+    else mobile.addListener(schedule);
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('pageshow',schedule);
+    document.addEventListener('focusin',schedule);
+    document.addEventListener('focusout',schedule);
+    if(typeof MutationObserver==='function'){
+      new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class','style'],childList:true});
+    }
+    schedule();
+  }
+
   function init(){
     var existing=document.querySelector('footer.site-footer');
-    if(existing && existing.getAttribute('data-vmg-static-footer') === 'true'){ bindSubscribe(existing); return; }
+    if(existing && existing.getAttribute('data-vmg-static-footer') === 'true'){
+      bindSubscribe(existing);
+      enhanceFooter(existing);
+      return;
+    }
     var footer=createFooter();
     if(existing){existing.replaceWith(footer);}else{document.body.appendChild(footer);}
     document.querySelectorAll('footer.site-footer').forEach(function(node,index){if(index>0)node.remove();});
     bindLegalPending(footer);
     bindSubscribe(footer);
+    enhanceFooter(footer);
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
