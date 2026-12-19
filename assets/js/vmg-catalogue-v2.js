@@ -685,7 +685,7 @@ function initQuoteIntent(){
    submit.addEventListener('click',()=>{
     const invalid=Object.values(inputs).find(input=>!input.checkValidity());if(invalid){basic.open=true;invalid.reportValidity();return;}
     // Use the existing public VMG WhatsApp business link, shared by the header/footer.
-    const contact=document.querySelector('.vmg-footer-socials a[aria-label="WhatsApp"], .vmg-social-link[aria-label="WhatsApp"]');
+    const contact=document.querySelector('.vmg-footer-socials a[href^="https://wa.me/"], .vmg-social-link[href^="https://wa.me/"]');
     let recipient;try{recipient=new URL(contact?.href);}catch(_){}
     if(!recipient||recipient.protocol!=='https:'||recipient.hostname!=='wa.me'||!/^\/91[6-9]\d{9}$/.test(recipient.pathname)){note.textContent='WhatsApp is unavailable. Please use Get Quote.';return;}
     const values=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
