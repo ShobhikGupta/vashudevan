@@ -18,7 +18,7 @@ let promise;
 function data(){return core.loadProducts();}
 function picture(p,s){const im=el('img');const candidates=[s?.image,s?.fallbackImage,p.icon,...(p.subproducts||[]).flatMap(x=>[x.image,x.fallbackImage])].filter((x,i,a)=>typeof x==='string'&&x.trim()&&a.indexOf(x)===i);let attempt=0,retried=false;im.alt=(s?s.name:title(p))+((p.division==='minerals'||p.slug==='ingots')?' — representative reference image':'');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{if(!retried&&candidates[attempt]){retried=true;const u=new URL(candidates[attempt],location.href);if(u.origin===location.origin){u.searchParams.set('vmg-retry','1');im.src=u.href;return;}}retried=false;attempt++;if(candidates[attempt])im.src=candidates[attempt];else{im.removeAttribute('src');im.style.visibility='hidden';}});if(candidates.length)im.src=candidates[0];return im;}
 function credit(s){if(!s.imageSource)return null;const a=link('Reference photo · '+s.imageCredit,s.imageSource,'vmg-c2-credit');a.target='_blank';a.rel='noopener noreferrer';a.title=s.imageLicense+' — source and licence';return a;}
-function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
+function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'),waButton(p,s));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
 function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');const caption=el('small','vmg-c2-category-caption',p.subproducts.length+' material'+(p.subproducts.length===1?'':'s'));caption.append(c2Icon('right'));copy.append(el('strong',null,title(p)),caption);a.append(copy);return a;}
 function initCatalogue(all){
  const root=document.getElementById('vmg-catalogue-v2');if(!root)return;
@@ -606,7 +606,112 @@ function initQuoteIntent(){
   e.preventDefault();document.body.classList.add('vmg-c2-quote-open');options[0].focus({preventScroll:true});
  });
 }
-function init(){initQuoteIntent();data().then(all=>{initCatalogue(all);initNav(all); }).catch(e=>console.error('VMG catalogue:',e));}
+ // Shared product-specific WhatsApp enquiry. No data is sent until the user opens WhatsApp.
+ const waIcon=()=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','currentColor');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.4-.2-2.7.7.7-2.6-.2-.4a8.2 8.2 0 1 1 7 3.7zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.2l-.8.9c-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.3 1 2.6 1.1 2.8.1.2 2 3.1 4.9 4.2 1.5.6 2.2.7 3 .5.7-.1 1.5-.7 1.7-1.2.2-.5.2-1 .1-1.1l-.9-.5z');svg.append(path);return svg;};
+ function waButton(p,s){
+  const b=button('','vmg-wa-trigger');b.setAttribute('aria-label','WhatsApp enquiry for '+s.name);b.title='Enquire on WhatsApp';b.setAttribute('aria-haspopup','dialog');b.append(waIcon());
+  b.addEventListener('click',e=>{e.stopPropagation();openWA(p,s,b);});
+  return b;
+ }
+ function waSpecHint(p){
+  if(p.slug==='silica-sand')return 'AFS, mesh, SiO₂, Fe₂O₃, moisture';
+  if(p.slug==='m-sand')return 'Grading, application, moisture';
+  if(p.slug==='china-clay')return 'Grade, brightness, particle size, moisture';
+  if(p.slug==='ball-clay'||p.slug==='quartz')return 'Grade, particle size, chemistry, moisture';
+  if(p.slug==='ingots')return 'Alloy grade, composition, specification';
+  if(p.slug==='copper'||p.slug==='copper-bearing')return 'Copper content, grade, purity, recovery';
+  if(p.slug==='aluminum')return 'Alloy grade, cleanliness, attachments, recovery';
+  if(p.slug==='ferrous'||p.slug==='stainless-steel')return 'Grade, dimensions, quality, contamination';
+  return 'Grade, quality, composition, packing or inspection requirements';
+ }
+ function waMessage(p,s,intent,values){
+  const sell=intent==='seller',clean=v=>String(v||'').replace(/[\r\n]+/g,' ').trim();
+  const fields=[[sell?'Available quantity':'Required quantity',values.quantity?clean(values.quantity)+' MT':''],[sell?'Loading location':'Delivery destination',values.location],['Trade terms',values.trade],['Preferred payment terms',values.payment],[sell?'Country of origin':'Preferred country of origin',values.origin],[sell?'Offering price':'Target price',values.price],['Supply frequency',values.frequency],['Specifications',values.specification],['Remarks',values.remarks]];
+  return ['*VMG Product Enquiry — '+(sell?'SELL':'BUY')+'*','',sell?'Hello, I would like to offer the following material to VMG.':'Hello, I am interested in buying the following material from VMG.','','Material: '+s.name,'Category: '+title(p),...fields.filter(([,v])=>clean(v)).map(([k,v])=>k+': '+clean(v)),'','Product: '+new URL(urlFor(p,s),location.origin).href,'',sell?'Please let me know your purchase requirements and offer.':'Please share availability and your best offer.'].join('\n');
+ }
+ let waDialog=null,waCurrent=null,waTrigger=null,waPage=null;
+ function openWA(p,s,trigger){
+  if(!waDialog){
+   waDialog=el('dialog','vmg-c2-quote-dialog vmg-wa-dialog');if(typeof waDialog.showModal!=='function'){waDialog=null;return;}
+   waDialog.setAttribute('aria-labelledby','vmg-wa-title');document.body.append(waDialog);
+   waDialog.addEventListener('click',e=>{if(e.target===waDialog){const r=waDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)waDialog.close();}});
+   waDialog.addEventListener('close',()=>{const prior=waPage,opener=waTrigger;waCurrent=waTrigger=waPage=null;document.body.classList.remove('vmg-c2-quote-open');const restore=()=>{if(prior&&Math.abs(scrollY-prior.y)>1)window.scrollTo({left:prior.x,top:prior.y,behavior:'instant'});};restore();requestAnimationFrame(()=>{restore();if(opener?.isConnected)opener.focus({preventScroll:true});});});
+  }
+  if(waDialog.open||document.body.classList.contains('vmg-c2-quote-open'))return;
+  waCurrent={p,s};waTrigger=trigger;waPage={x:scrollX,y:scrollY};
+  drawWA();try{waDialog.showModal();}catch(_){return;}document.body.classList.add('vmg-c2-quote-open');waDialog.querySelector('.vmg-c2-quote-option')?.focus({preventScroll:true});
+ }
+ function drawWA(){
+  if(!waCurrent)return;
+  const {p,s}=waCurrent,heading=el('h2',null,'WhatsApp Enquiry');heading.id='vmg-wa-title';
+  const top=el('div','vmg-c2-quote-top'),close=button('','vmg-c2-quote-close');close.setAttribute('aria-label','Close WhatsApp enquiry');close.append(c2Icon('close'));close.onclick=()=>waDialog.close();top.append(heading,close);
+  const summary=el('div','vmg-wa-summary');summary.append(picture(p,s));const copy=el('div');copy.append(el('strong','vmg-c2-quote-material',s.name),el('span','vmg-c2-quote-category',divName(p)+' / '+title(p)));summary.append(copy);
+  const stage=el('div','vmg-wa-stage');waDialog.replaceChildren(top,summary,stage);
+  const choose=()=>{
+   stage.replaceChildren(el('p','vmg-c2-quote-prompt','What would you like to do?'));
+   const choices=el('fieldset','vmg-c2-quote-choices');choices.append(el('legend','vmg-c2-quote-sr','Select buying or selling'));
+   [['buyer','Buy From Us','Request pricing and availability.'],['seller','Sell To Us','Offer your material for purchase.']].forEach(([intent,name,desc])=>{
+    const option=button('','vmg-c2-quote-option');const copy=el('span','vmg-c2-quote-option-copy');copy.append(el('strong',null,name),el('small',null,desc));option.append(copy,c2Icon('right'));option.onclick=()=>details(intent);choices.append(option);
+   });stage.append(choices);
+  };
+  const details=intent=>{
+   const sell=intent==='seller',form=el('div','vmg-wa-form');
+   const intentRow=el('div','vmg-wa-intent'),back=button('Change','vmg-wa-back');back.onclick=()=>{choose();stage.querySelector('.vmg-c2-quote-option')?.focus({preventScroll:true});};intentRow.append(el('strong',null,sell?'Sell To VMG':'Buy From VMG'),back);
+   const intro=el('p','vmg-wa-help','Continue directly, or add optional trade details.');
+   const basic=el('details','vmg-wa-disclosure');basic.append(el('summary',null,'Add trade details (optional)'));
+   const grid=el('div','vmg-wa-fields');const inputs={};
+   function field(host,key,label,options,placeholder,kind='text'){
+    const wrap=el('label','vmg-wa-field');wrap.append(el('span',null,label));let control;
+    if(options){control=el('select');options.forEach(([v,t])=>{const o=el('option',null,t);o.value=v;control.append(o);});}
+    else{control=el(kind==='textarea'?'textarea':'input');if(kind!=='textarea')control.type=kind;if(kind==='number'){control.min='0.001';control.step='any';control.inputMode='decimal';}else control.maxLength=kind==='textarea'?300:100;if(placeholder)control.placeholder=placeholder;if(kind==='textarea')control.rows=2;}
+    control.name=key;control.autocomplete='off';wrap.append(control);host.append(wrap);inputs[key]=control;return control;
+   }
+   const choices=values=>[['','Not decided'],...values.map(v=>[v,v])];
+   field(grid,'quantity',sell?'Available quantity (MT)':'Required quantity (MT)',null,'e.g. 100','number');
+   field(grid,'location',sell?'Loading location':'Delivery location',null,'City / port / country');
+   field(grid,'trade','Trade terms',choices(['CIF','CFR','FOB','EXW','FCA','DAP','Other']),null);
+   field(grid,'payment','Preferred payment terms',choices(['LC at Sight','Usance LC','Advance Payment','T/T','D/P','D/A','Negotiable','Other']),null);
+   const advanced=el('details','vmg-wa-disclosure vmg-wa-advanced');advanced.append(el('summary',null,'Additional trade details'));
+   const more=el('div','vmg-wa-fields');
+   field(more,'origin',sell?'Country of origin':'Preferred country of origin',null,'Country');
+   field(more,'price',sell?'Offering price':'Target price',null,'e.g. USD 2,000/MT CIF');
+   field(more,'frequency','Frequency',choices(['One-time','Regular','Monthly','Other']),null);
+   field(more,'specification','Specifications',null,waSpecHint(p),'textarea');
+   field(more,'remarks','Remarks / other terms',null,'Any additional requirements','textarea');
+   advanced.append(more);basic.append(grid,advanced);
+   const submit=el('button','vmg-wa-continue');submit.type='button';submit.append(waIcon(),el('span',null,'Continue to WhatsApp'));
+   const note=el('p','vmg-wa-help vmg-wa-note','Review and send the message in WhatsApp. No enquiry is sent automatically.');
+   form.append(intentRow,intro,basic,submit,note);stage.replaceChildren(form);submit.focus({preventScroll:true});
+   submit.addEventListener('click',()=>{
+    const invalid=Object.values(inputs).find(input=>!input.checkValidity());if(invalid){basic.open=true;invalid.reportValidity();return;}
+    // Use the existing public VMG WhatsApp business link, shared by the header/footer.
+    const contact=document.querySelector('.vmg-footer-socials a[aria-label="WhatsApp"], .vmg-social-link[aria-label="WhatsApp"]');
+    let recipient;try{recipient=new URL(contact?.href);}catch(_){}
+    if(!recipient||recipient.protocol!=='https:'||recipient.hostname!=='wa.me'||!/^\/91[6-9]\d{9}$/.test(recipient.pathname)){note.textContent='WhatsApp is unavailable. Please use Get Quote.';return;}
+    const values=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
+    const message=waMessage(p,s,intent,values);
+    recipient.search='?text='+encodeURIComponent(message);recipient.hash='';
+    const url=recipient.href;
+    // Avoid collecting the text, prices, locations or other private trade details in analytics.
+    try{window.vmgTrackEvent?.('whatsapp_enquiry_click',{product_category:p.slug,link_text:s.name,form_type:intent,channel:'whatsapp'});}catch(_){}
+    window.open(url,'_blank','noopener,noreferrer');
+   });
+  };
+  choose();
+ }
+ function initWAStatic(all){
+  const pathname=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
+  const p=all.find(item=>item.url.replace(/\/$/,'')===pathname);
+  if(!p)return;
+  p.subproducts.forEach(s=>{
+   const card=document.getElementById(s.slug);if(!card?.classList.contains('seo-catalogue-card'))return;
+   const caption=card.querySelector('figcaption');if(!caption||caption.querySelector('.vmg-wa-trigger'))return;
+   const name=el('span','vmg-wa-caption-name');while(caption.firstChild)name.append(caption.firstChild);
+   caption.classList.add('vmg-wa-caption');caption.append(name,waButton(p,s));
+  });
+ }
+
+ function init(){initQuoteIntent();data().then(all=>{initCatalogue(all);initNav(all);initWAStatic(all); }).catch(e=>console.error('VMG catalogue:',e));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 

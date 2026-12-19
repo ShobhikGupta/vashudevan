@@ -139,8 +139,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261206-shell2','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261206-shell2','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261218-motion1', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261219-footer3', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261219-whatsapp1', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261219-whatsapp1', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261010-shadow-scroll-lock', 'data-vmg-chatbot-styles');
   if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261218-motion1'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }

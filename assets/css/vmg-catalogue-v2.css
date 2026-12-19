@@ -977,3 +977,54 @@ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.v
   width:12px;height:12px;flex-basis:12px;
  }
 }
+
+/* Product WhatsApp enquiry — keep the established card tracks and quote action. */
+.vmg-c2-material .vmg-c2-copy{container-type:inline-size}
+#vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:5px}
+.vmg-wa-trigger{display:grid;place-items:center;justify-self:stretch;min-width:0;width:38px;min-height:36px;padding:0;border:1px solid #c4dbcb;border-radius:999px;background:#f0f8f2;color:#19864b;cursor:pointer;transition:background .16s,border-color .16s;font:inherit}
+.vmg-wa-trigger svg,.vmg-wa-continue svg{width:20px;height:20px;flex:none}
+.vmg-wa-trigger:hover{border-color:#19864b;background:#e0f1e5}.vmg-wa-trigger:focus-visible,.vmg-wa-continue:focus-visible{outline:2px solid #a36939;outline-offset:2px}
+#vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote{min-width:0;padding-inline:4px}
+#vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote .vmg-c2-icon{display:none}
+@container(min-width:300px){#vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote .vmg-c2-icon{display:block}}
+@container(max-width:244px){
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger){grid-template-columns:minmax(0,1fr) 38px}
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-detail{grid-column:1/-1}
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote{padding-inline:2px}
+}
+@media(max-width:991px){
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger){grid-template-columns:minmax(0,1fr) 38px;gap:5px}
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-detail{grid-column:1/-1}
+ #vmg-catalogue-v2 .vmg-c2-actions>.vmg-wa-trigger{min-height:40px}
+ #vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote{min-height:40px}
+}
+@media(max-width:360px){#vmg-catalogue-v2 .vmg-c2-actions:has(>.vmg-wa-trigger)>.vmg-c2-quote{font-size:10px!important;padding-inline:2px!important}}
+/* Static material detail cards reuse their existing captions and image proportions. */
+.seo-catalogue-card figcaption.vmg-wa-caption{display:flex!important;align-items:center;justify-content:space-between;gap:6px;text-align:left}
+.vmg-wa-caption-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.seo-catalogue-card .vmg-wa-trigger{flex:0 0 34px;width:34px;min-height:34px}
+@media(max-width:720px){.seo-catalogue-card figcaption.vmg-wa-caption{padding-inline:8px!important;gap:5px}}
+.vmg-wa-dialog{max-width:440px;overflow:auto}
+.vmg-wa-summary{display:flex;align-items:center;gap:10px;padding:10px;background:#f5f6f7;border-radius:8px;min-width:0}
+.vmg-wa-summary img{width:54px;height:48px;object-fit:cover;border-radius:5px;flex:none}
+.vmg-wa-summary>div{min-width:0}.vmg-wa-summary .vmg-c2-quote-category{display:block;margin-top:3px}
+.vmg-wa-intent{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:16px}
+.vmg-wa-back{border:0;background:transparent;color:#a36939;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:7px}
+.vmg-wa-help{font-size:12px;color:#526174;line-height:1.4;margin:4px 0 10px}
+.vmg-wa-disclosure{border:1px solid #dfe4e9;border-radius:7px;margin:10px 0;padding:0 11px}
+.vmg-wa-disclosure summary{cursor:pointer;font-size:13px;font-weight:700;padding:10px 0;color:#0a1728}
+.vmg-wa-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:10px}
+.vmg-wa-field{display:grid;gap:4px;min-width:0;font-size:11px;font-weight:700}
+.vmg-wa-field input,.vmg-wa-field select,.vmg-wa-field textarea{width:100%;min-width:0;box-sizing:border-box;min-height:40px;border:1px solid #d5dce2;border-radius:6px;background:#fff;color:#0a1728;padding:8px;font:400 13px Manrope,Arial,sans-serif}
+.vmg-wa-field:has(textarea){grid-column:1/-1}.vmg-wa-field textarea{resize:vertical}
+.vmg-wa-field :is(input,select,textarea):focus{outline:2px solid #b87943;outline-offset:1px}
+.vmg-wa-advanced{margin-top:0;margin-bottom:10px}
+.vmg-wa-continue{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:12px;padding:9px 12px;border:0;border-radius:999px;background:#18864b;color:#fff;font:700 13px Manrope,Arial,sans-serif;cursor:pointer}
+.vmg-wa-continue:hover{background:#126e3d}.vmg-wa-note{text-align:center;margin:7px 0 0;font-size:11px}
+@media(max-width:720px){
+ .vmg-wa-dialog{width:100%;max-width:none;max-height:calc(100dvh - 28px);margin:auto 0 0;padding:16px;border-radius:14px 14px 0 0}
+ .vmg-wa-dialog[open]{animation:vmg-wa-sheet-in 360ms cubic-bezier(.22,1,.36,1) both}
+ .vmg-wa-field input,.vmg-wa-field select,.vmg-wa-field textarea{font-size:16px}
+}
+@keyframes vmg-wa-sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.vmg-wa-dialog[open]{animation:none}.vmg-wa-trigger{transition:none}}
