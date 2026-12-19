@@ -171,8 +171,27 @@
     var wordmark=document.createElement('div');
     wordmark.className='vmg-footer-wordmark';
     wordmark.setAttribute('aria-hidden','true');
-    wordmark.innerHTML='<span class="vmg-footer-wordmark-full">VASHUDEVAN</span><span class="vmg-footer-wordmark-short">VMG</span>';
+    wordmark.innerHTML='<img class="vmg-footer-emblem" src="/assets/img/vmg-footer-emblem.webp" alt="" width="274" height="420" loading="lazy" decoding="async"><span class="vmg-footer-wordmark-full">VASHUDEVAN</span><span class="vmg-footer-wordmark-short">VMG</span>';
     bottom.parentNode.insertBefore(wordmark,bottom);
+    // A pointer-following highlight only on precise pointing devices.
+    wordmark.addEventListener('pointermove',function(event){
+      if(event.pointerType!=='mouse' || !window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
+      var text=wordmark.querySelector(window.matchMedia('(max-width:720px)').matches?'.vmg-footer-wordmark-short':'.vmg-footer-wordmark-full');
+      var rect=text.getBoundingClientRect();
+      if(rect.width)text.style.setProperty('--vmg-wordmark-light',Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))+'%');
+    },{passive:true});
+    // One gentle, non-blocking entrance on phones. Never hide the logo while waiting for JS.
+    if(typeof IntersectionObserver==='function'){
+      var reveal=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            wordmark.classList.add('is-revealed');
+            reveal.disconnect();
+          }
+        });
+      },{threshold:.15});
+      reveal.observe(wordmark);
+    }
 
     var input=footer.querySelector('.vmg-footer-subscribe-input');
     if(input && !input.hasAttribute('aria-label'))input.setAttribute('aria-label','Business email address');
@@ -180,7 +199,7 @@
     // Use the same established page routes as the principal navigation.
     var links=[
       ['/','Home','<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
-      ['/products/','Products','<rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/><rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/>'],
+      ['/products/?view=catalogue','Products','<rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/><rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/>'],
       ['/market/','Market','<path d="M3 20h18M5 17v-5m5 5V9m5 8v-5m5 5V5M3 9l6-5 5 3 6-5m-4 0h4v4"/>'],
       ['/contact-us/','Enquire','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']
     ];
@@ -193,8 +212,14 @@
     links.forEach(function(item){
       var link=document.createElement('a');
       link.href=item[0];
-      var route=item[0].replace(/\/+$/,'') || '/';
+      var route=item[0].split('?')[0].replace(/\/+$/,'') || '/';
       if(current===route || (route!=='/' && current.indexOf(route+'/')===0))link.setAttribute('aria-current','page');
+      if(item[1]==='Products'){
+        link.setAttribute('data-vmg-footer-product-menu','');
+        link.setAttribute('aria-haspopup','dialog');
+        link.setAttribute('aria-controls','vmg-c2-products-menu');
+        link.setAttribute('aria-expanded','false');
+      }
       if(item[1]==='Enquire')link.className='vmg-footer-shortcuts-enquire';
       link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item[2]+'</svg><span>'+item[1]+'</span>';
       nav.appendChild(link);
@@ -203,7 +228,7 @@
     document.body.appendChild(nav);
     footer.classList.add('vmg-footer-has-shortcuts');
 
-    var mobile=window.matchMedia('(max-width: 720px)');
+    var mobile=window.matchMedia('(max-width: 991px)');
     var visible=false, frame=0, intersects=false;
     var observing=typeof IntersectionObserver==='function';
     var blockers=['menu-open','vmg-menu-page-lock','vmg-reveal-hold','vmg-desk-open','vmg-help-open','vmg-bot-scroll-lock','vmg-feedback-open','vmg-mobile-search-open','vmg-global-search-open','vmg-c2-drawer-open','vmg-c2-sheet-open','vmg-c2-quote-open'];
@@ -211,12 +236,20 @@
       frame=0;
       if(!observing){
         var rect=main.getBoundingClientRect();
-        intersects=rect.top<window.innerHeight-58 && rect.bottom>0;
+        intersects=rect.top<window.innerHeight && rect.bottom>0;
       }
       var active=document.activeElement;
       var editing=active && active.matches('input:not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
       var blocked=blockers.some(function(name){return document.body.classList.contains(name);}) || !!document.querySelector('.opening-popup-overlay, dialog[open]');
-      var next=mobile.matches && intersects && !blocked && !editing;
+      // Reuse the actual header retreat and catalogue compact-header states.
+      // A geometry fallback covers pages whose shared header is not initialized yet.
+      var header=document.querySelector('.site-header.vmg-econship-header');
+      var headerReady=header && header.dataset.vmgHeaderController==='footer-observer-v2';
+      var retreated=headerReady
+        ? document.body.classList.contains('vmg-header-retreated') ||
+          (document.body.classList.contains('vmg-c2-compact-header') && header.classList.contains('vmg-search-docked'))
+        : intersects;
+      var next=mobile.matches && retreated && !blocked && !editing;
       if(next===visible)return;
       visible=next;
       if(!visible && nav.contains(active))active.blur();
@@ -231,7 +264,7 @@
           if(entry.target===main)intersects=entry.isIntersecting;
         });
         schedule();
-      },{rootMargin:'0px 0px -58px 0px',threshold:0});
+      },{rootMargin:'0px',threshold:0});
       observer.observe(main);
     }else window.addEventListener('scroll',schedule,{passive:true});
     if(mobile.addEventListener)mobile.addEventListener('change',schedule);
@@ -241,7 +274,10 @@
     document.addEventListener('focusin',schedule);
     document.addEventListener('focusout',schedule);
     if(typeof MutationObserver==='function'){
-      new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class','style'],childList:true});
+      var stateObserver=new MutationObserver(schedule);
+      stateObserver.observe(document.body,{attributes:true,attributeFilter:['class','style'],childList:true});
+      var sharedHeader=document.querySelector('.site-header.vmg-econship-header');
+      if(sharedHeader)stateObserver.observe(sharedHeader,{attributes:true,attributeFilter:['class','data-vmg-header-controller']});
     }
     schedule();
   }

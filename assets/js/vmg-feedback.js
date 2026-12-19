@@ -25,7 +25,7 @@
   ensureScript('/assets/js/vmg-popup-security.js?v=20261210-turnstile2','data-vmg-popup-security');
   ensureScript('/assets/js/vmg-submit-state.js?v=20261210-turnstile','data-vmg-submit-state-script');
   ensureStyle('/assets/css/vmg-footer.css','data-vmg-footer-style');
-  ensureScript('/assets/js/vmg-footer.js?v=20261219-footer1','data-vmg-footer-script');
+  ensureScript('/assets/js/vmg-footer.js?v=20261219-footer2','data-vmg-footer-script');
 })();
 
 (function () {

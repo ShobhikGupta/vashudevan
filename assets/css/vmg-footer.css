@@ -187,22 +187,48 @@
   container-type:inline-size;
   padding:13px 0 11px;
   color:#253448;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,1.8vw,24px);
   text-align:center;
   overflow:hidden;
-  pointer-events:none;
   user-select:none;
+}
+.vmg-footer-emblem{
+  display:block;
+  flex:0 0 auto;
+  width:auto;
+  height:clamp(70px,12cqi,140px);
+  max-width:20%;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));
+  transition:filter .24s ease;
 }
 .vmg-footer-wordmark span{
   display:block;
   font-family:inherit;
-  font-size:clamp(40px,11vw,152px);
-  font-size:clamp(40px,13.8cqi,152px);
+  font-size:clamp(30px,10vw,146px);
+  font-size:clamp(30px,12.4cqi,146px);
   font-weight:800;
   letter-spacing:-.055em;
   line-height:.92;
   white-space:nowrap;
 }
 .vmg-footer-wordmark .vmg-footer-wordmark-short{display:none}
+@media(hover:hover) and (pointer:fine){
+  .vmg-footer-wordmark:hover .vmg-footer-emblem{
+    filter:drop-shadow(0 0 10px rgba(211,163,120,.35));
+  }
+  .vmg-footer-wordmark:hover span{color:#405775}
+  @supports(background-clip:text){
+    .vmg-footer-wordmark:hover span{
+      background:radial-gradient(ellipse 180px 100px at var(--vmg-wordmark-light,50%) 50%,#8fa9c6 0%,#526d8c 33%,#253448 100%);
+      background-clip:text;
+      color:transparent;
+    }
+  }
+}
 .vmg-footer-shortcuts{display:none}
 
 @media(max-width:720px){
@@ -242,16 +268,25 @@
   .vmg-global-footer .vmg-footer-subscribe-button:focus-visible{outline:2px solid #0a1728;outline-offset:-3px}
   .vmg-global-footer .vmg-footer-subscribe-form{padding-bottom:0}
   .vmg-global-footer .vmg-footer-subscribe-status{position:static;line-height:1.4;margin-top:5px;white-space:normal}
-  .vmg-footer-wordmark{padding:9px 0 4px}
+  .vmg-footer-wordmark{padding:10px 0 5px;gap:10px}
+  .vmg-footer-emblem{height:clamp(56px,28cqi,98px);max-width:23%}
+  @media(prefers-reduced-motion:no-preference){
+    .vmg-footer-wordmark.is-revealed{animation:vmgFooterBrandReveal .5s cubic-bezier(.22,1,.36,1) both}
+    @keyframes vmgFooterBrandReveal{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
   .vmg-footer-wordmark .vmg-footer-wordmark-full{display:none}
   .vmg-footer-wordmark .vmg-footer-wordmark-short{
     display:block;
-    font-size:clamp(56px,25vw,132px);
-    font-size:clamp(56px,29cqi,132px);
+    font-size:clamp(48px,22vw,128px);
+    font-size:clamp(48px,26cqi,128px);
     letter-spacing:-.06em;
   }
 
-  /* The rail is mobile-only and only appears with the navy footer in view. */
+}
+
+/* Match the existing mobile header breakpoint. */
+@media(max-width:991px){
+  /* The rail appears when primary navigation retreats, including the catalogue. */
   body{--vmg-footer-rail-height:58px}
   .vmg-footer-has-shortcuts .vmg-footer-main{
     padding-bottom:calc(var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px));
@@ -306,6 +341,10 @@
   body.vmg-footer-shortcuts-visible .vmg-floating-actions{
     bottom:calc(var(--vmg-float-base,11px) + var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px))!important;
   }
+  /* The existing catalogue-specific Categories control remains distinct and usable. */
+  body.vmg-footer-shortcuts-visible .vmg-c2-edge{
+    bottom:calc(var(--vmg-float-base,16px) + var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px))!important;
+  }
   html body.vmg-footer-shortcuts-visible #vmg-help>.vmg-bot-greeting{display:none!important}
   body.vmg-footer-shortcuts-visible .vmg-footer-legal-toast{
     bottom:calc(24px + var(--vmg-footer-rail-height) + env(safe-area-inset-bottom,0px));
@@ -317,5 +356,6 @@
   .vmg-footer-shortcuts a{font-size:.65rem}
 }
 @media(prefers-reduced-motion:reduce){
-  body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts{transition:none}
+  body .vmg-footer-shortcuts,body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts,.vmg-footer-emblem{transition:none}
+  .vmg-footer-wordmark.is-revealed{animation:none}
 }
