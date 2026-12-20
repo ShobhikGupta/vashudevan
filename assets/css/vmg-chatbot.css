@@ -482,7 +482,7 @@ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:h
 @media(prefers-reduced-motion:reduce){#vmg-help .vb-home.expanded .vb-more{animation:none}}
 
 /* Keep the launcher and category trigger on the same baseline. */
-body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger{height:44px!important;min-height:44px!important;box-sizing:border-box}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger{height:44px!important;min-height:44px!important;box-sizing:border-box;vertical-align:bottom}
 body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger>span:not(.vmg-chatbot-avatar){display:flex!important;flex-direction:column;gap:1px;line-height:1.2;align-items:center}
 #vmg-help .vmg-bot-beta{border:0;padding:0;font-size:9px;letter-spacing:.08em}
 html body.vmg-chatbot-enabled #vmg-help>.vmg-bot-greeting:not([hidden]){
@@ -530,3 +530,6 @@ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:h
 }
 @keyframes vb-open{from{translate:0 var(--vb-start,22px);opacity:0}to{translate:0 0;opacity:1}}
 @keyframes vb-fade{from{opacity:0}to{opacity:1}}
+
+#vmg-help .vmg-bot-product:only-child{grid-column:1/-1}
+#vmg-help .vmg-bot-product:only-child .vmg-bot-product-name img{height:clamp(98px,17dvh,146px)}
