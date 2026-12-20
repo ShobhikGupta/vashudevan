@@ -129,7 +129,7 @@ function initCatalogue(all){
  }
 
  function updateEdge(top){
-  const busy=headerBusy()||document.body.classList.contains('vmg-c2-desktop-open')||!!document.querySelector('dialog[open]');
+  const busy=headerBusy()||document.body.classList.contains('vmg-help-open')||document.body.classList.contains('vmg-c2-desktop-open')||!!document.querySelector('dialog[open]');
   const bounds=root.getBoundingClientRect();
   const outside=mobile.matches?marker.getBoundingClientRect().top>top||bounds.bottom<innerHeight*.55:bounds.top>=innerHeight||bounds.bottom<=top+44;
   edge.hidden=!!fixed||root.hidden||view!=='catalogue'||drawer.open||busy||(!mobile.matches&&!collapsed)||outside;
@@ -581,6 +581,13 @@ const list=nav.querySelector(':scope > ul'),drill=el('div','vmg-mobile-drill');
   shade.addEventListener('click',()=>hide(current,true));desktopShade.addEventListener('click',()=>{if(current&&desktop())hide(current,true);});document.addEventListener('pointerdown',e=>{if(current&&!current.li.contains(e.target)&&!current.panel.contains(e.target)&&e.target!==shade&&e.target!==desktopShade)hide(current);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)hide(current,true);});window.addEventListener('resize',()=>{if(current&&desktop())place(current);else if(current?.sheet)positionMobileSheet(current);else if(current&&!current.sheet)hide(current);});let scheduled=false;window.addEventListener('scroll',()=>{if(current&&desktop()&&!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(current)place(current);});}},{passive:true});
 }
 // One shared intent selector for all existing product quotation links.
+/* The same selected-product card is rendered for both enquiry channels. */
+function fillEnquirySummary(summary,name,category,p,material){
+ const im=p&&material?picture(p,material):el('img');
+ if(!p||!material){im.src='/assets/img/LOGO.png';im.alt='';im.style.objectFit='contain';}
+ im.loading='eager';im.alt='';
+ const copy=el('div');copy.append(el('strong','vmg-c2-quote-material',name),el('span','vmg-c2-quote-category',category));summary.replaceChildren(im,copy);
+}
 function initQuoteIntent(){
  if(document.body.dataset.vmgQuoteIntentReady)return;
  document.body.dataset.vmgQuoteIntentReady='1';
@@ -589,16 +596,17 @@ function initQuoteIntent(){
  const heading=el('h2',null,'Request a Quote');heading.id='vmg-c2-quote-title';
  const close=button('','vmg-c2-quote-close');close.setAttribute('aria-label','Close quotation options');close.append(c2Icon('close'));
  const top=el('div','vmg-c2-quote-top');top.append(heading,close);
- const label=el('p','vmg-c2-quote-label','Selected material'),material=el('strong','vmg-c2-quote-material'),category=el('p','vmg-c2-quote-category');
+ const summary=el('div','vmg-wa-summary');
+ let catalogue=[];const catalogueReady=data().then(all=>{catalogue=all;return all;}).catch(()=>[]);
  const prompt=el('p','vmg-c2-quote-prompt','What would you like to do?');
  const choices=el('fieldset','vmg-c2-quote-choices'),legend=el('legend','vmg-c2-quote-sr','Select buying or selling');choices.append(legend);
  const options=[];
- [['buyer','Buy From Us','Request pricing and material availability.'],['seller','Sell To Us','Offer your material for purchase.']].forEach(([value,name,desc])=>{
+ [['buyer','Buy From Us','Request pricing and availability.'],['seller','Sell To Us','Offer your material for purchase.']].forEach(([value,name,desc])=>{
   const option=button('','vmg-c2-quote-option'),copy=el('span','vmg-c2-quote-option-copy');
   copy.append(el('strong',null,name),el('small',null,desc));option.append(copy,c2Icon('right'));choices.append(option);options.push(option);
   option.onclick=()=>{if(!target)return;target.searchParams.set('type',value);location.assign(target.href);};
  });
- dialog.append(top,label,material,category,prompt,choices);document.body.append(dialog);
+ dialog.append(top,summary,prompt,choices);document.body.append(dialog);
  let target=null,trigger=null;
  function dismiss(){if(dialog.open)dialog.close();}
  close.onclick=dismiss;
@@ -610,7 +618,16 @@ function initQuoteIntent(){
   let url;try{url=new URL(a.href,location.href);}catch(_){return;}
   if(url.origin!==location.origin||!/^\/contact-us\/?$/.test(url.pathname)||url.searchParams.get('type')!=='quotation'||!url.searchParams.get('material'))return;
   if(dialog.open)return;
-  trigger=a;target=url;material.textContent=url.searchParams.get('material');category.textContent=[url.searchParams.get('division')==='minerals'?'Minerals':url.searchParams.get('division')==='metals'?'Metals':'',url.searchParams.get('category')].filter(Boolean).join(' / ');
+  trigger=a;target=url;
+  const name=url.searchParams.get('material'),division=url.searchParams.get('division'),category=url.searchParams.get('category');
+  const description=[division==='minerals'?'Minerals':division==='metals'?'Metals':'',category].filter(Boolean).join(' / ');
+  const drawSummary=all=>{
+   if(target!==url)return;
+   const p=all.find(p=>(!division||p.division===division)&&(!category||core.normalize(title(p))===core.normalize(category)||core.normalize(p.name)===core.normalize(category))&&p.subproducts.some(s=>core.normalize(s.name)===core.normalize(name)));
+   const material=p?.subproducts.find(s=>core.normalize(s.name)===core.normalize(name));
+   fillEnquirySummary(summary,name,description,p,material);
+  };
+  drawSummary(catalogue);if(!catalogue.length)catalogueReady.then(drawSummary);
   try{dialog.showModal();}catch(_){return;}
   e.preventDefault();document.body.classList.add('vmg-c2-quote-open');options[0].focus({preventScroll:true});
  });
@@ -654,7 +671,7 @@ function initQuoteIntent(){
   if(!waCurrent)return;
   const {p,s}=waCurrent,heading=el('h2',null,'WhatsApp Enquiry');heading.id='vmg-wa-title';
   const top=el('div','vmg-c2-quote-top'),close=button('','vmg-c2-quote-close');close.setAttribute('aria-label','Close WhatsApp enquiry');close.append(c2Icon('close'));close.onclick=()=>waDialog.close();top.append(heading,close);
-  const summary=el('div','vmg-wa-summary');summary.append(picture(p,s));const copy=el('div');copy.append(el('strong','vmg-c2-quote-material',s.name),el('span','vmg-c2-quote-category',divName(p)+' / '+title(p)));summary.append(copy);
+  const summary=el('div','vmg-wa-summary');fillEnquirySummary(summary,s.name,divName(p)+' / '+title(p),p,s);
   const stage=el('div','vmg-wa-stage');waDialog.replaceChildren(top,summary,stage);
   const choose=()=>{
    stage.replaceChildren(el('p','vmg-c2-quote-prompt','What would you like to do?'));

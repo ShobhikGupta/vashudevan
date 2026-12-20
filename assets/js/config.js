@@ -140,14 +140,14 @@ window.VMGSearchCore=(function coreFactory(){
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261220-review3','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261220-review3','data-vmg-header-desk-js');
   loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261220-bot4', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261220-bot4', 'data-vmg-catalogue-v2-js');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261220-unified5', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
-  loadStylesheet('/assets/css/vmg-chatbot.css?v=20261220-bot4', 'data-vmg-chatbot-styles');
-  if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-bot4'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
+  loadStylesheet('/assets/css/vmg-chatbot.css?v=20261220-unified5', 'data-vmg-chatbot-styles');
+  if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-unified5'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261210-turnstile', 'data-vmg-feedback-script');
   loadScript('/assets/js/vmg-help.js?v=20261220-bot4', 'data-vmg-help-script');
-  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261220-bot4', 'data-vmg-chatbot-controller-script');
+  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261220-unified5', 'data-vmg-chatbot-controller-script');
 })();
 
 (function () {

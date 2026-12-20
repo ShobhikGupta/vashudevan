@@ -1,12 +1,12 @@
-/* Mobile search and discovery UI. Uses the existing catalogue and enquiry controllers. */
+/* Shared responsive search and discovery UI. Uses the existing catalogue and enquiry controllers. */
 export function mountBotSearch(menu,close,launcher){
  const core=window.VMGSearchCore;
- if(!core||menu.querySelector('.vmg-bot-mobile-ui'))return;
+ if(!core||menu.querySelector('.vmg-bot-ui'))return;
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};
  const link=(text,href,cls)=>{const a=el('a',cls,text);a.href=href;return a};
  const button=(text,cls)=>{const b=el('button',cls,text);b.type='button';return b};
  const art=(src)=>{const im=el('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=()=>{im.onerror=null;im.src='/assets/img/LOGO.png'};return im};
- const root=el('div','vmg-bot-mobile-ui'),area=el('div','vmg-bot-results'),form=el('form','vmg-bot-search-form'),input=el('input');
+ const root=el('div','vmg-bot-ui'),area=el('div','vmg-bot-results'),form=el('form','vmg-bot-search-form'),input=el('input');
  input.type='search';input.placeholder='Search products, quotes, guides…';input.setAttribute('aria-label','Search VMG website');input.autocomplete='off';input.enterKeyHint='search';
  const icon=el('span','vmg-bot-search-icon');icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
  form.append(icon,input);root.append(area,form);menu.insertBefore(root,menu.querySelector('.vmg-chatbot-extras'));menu.classList.add('vmg-bot-search-ready');

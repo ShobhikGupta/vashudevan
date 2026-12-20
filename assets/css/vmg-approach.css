@@ -383,7 +383,7 @@ html body .vmg-hero-action--secondary .vmg-hero-action-arrow{background:#a66b39;
 }
 .vmg-trade-auto{display:none}
 @media(max-width:768px){
- .home-view .home-main .vmg-location-rail .vmg-location-key{white-space:nowrap;max-width:none;padding:6px 7px;font-size:10px;border:1px solid #c9a47e;border-radius:6px;margin-right:4px;background:#fff9ef;line-height:1.2}
+ .home-view .home-main .vmg-location-rail .vmg-location-key{display:none!important}
  .home-view .home-main .vmg-approach .vmg-approach-panels{min-height:0}
  .home-view .home-main .vmg-approach .vmg-approach-panel{padding:9px 0!important}
  .home-view .home-main .vmg-approach .home-impact-grid{align-items:start}

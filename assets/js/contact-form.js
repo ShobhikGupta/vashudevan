@@ -763,7 +763,7 @@
     renderAttachments();
     renderTurnstile();
 
-    // Canonical country data first. The visible custom Country UI is gated in config.js?v=20261220-bot4
+    // Canonical country data first. The visible custom Country UI is gated in config.js?v=20261220-unified5
     // and is not constructed until the ready event below.
     var countriesLoaded = await waitForCountryData();
     if (!countriesLoaded) {

@@ -568,7 +568,7 @@
       root.classList.toggle('vmg-chatbot-sheet', sheet);
       document.body.classList.toggle('vmg-chatbot-sheet-open', sheet);
       backdrop.classList.toggle('is-visible', sheet);
-      header.querySelector('strong').textContent = mobileSheet.matches ? 'VMG Chatbot' : 'VMG Bot';
+      header.querySelector('strong').textContent = 'VMG Chatbot';
       if (sheet) { menu.setAttribute('aria-modal','true'); lockPageScroll(); }
       else { menu.removeAttribute('aria-modal'); unlockPageScroll(); }
     }
@@ -620,7 +620,7 @@
       syncModal();
       if (restore) requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
     };
-    import('/assets/js/vmg-bot-search.js?v=20261220-bot4').then(({mountBotSearch})=>{
+    import('/assets/js/vmg-bot-search.js?v=20261220-unified5').then(({mountBotSearch})=>{
       mountBotSearch(menu,()=>{actionClosing=true;closeHelp(false);},trigger);
     }).catch(err=>console.warn('VMG Bot search',err));
     listen(menu,'keydown',e=>{
