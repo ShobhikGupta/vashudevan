@@ -172,7 +172,7 @@
       about:['Want our brochure?', 'Download VMG Brochure'],
       faq:['Still have questions?', 'Contact VMG']
     };
-    const context=location.pathname.split('/')[1]||'home';
+    const context=location.split('/')[1]||'home';
     const [text,action]=routes[context]||['Need help finding a product?', 'Find a Product'];
     const pageGreeting={context,text};
     let highlightOnOpen=false;

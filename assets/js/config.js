@@ -147,7 +147,7 @@ window.VMGSearchCore=(function coreFactory(){
   loadScript('/assets/js/skeleton-loader.js?v=20261206-shell2', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261220-grid7', 'data-vmg-feedback-script');
   loadScript('/assets/js/vmg-help.js?v=20261220-bot4', 'data-vmg-help-script');
-  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261220-desk3', 'data-vmg-chatbot-controller-script');
+  loadScript('/assets/js/vmg-chatbot-controller.js?v=20261220-desk4', 'data-vmg-chatbot-controller-script');
 })();
 
 (function () {
