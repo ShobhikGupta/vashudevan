@@ -633,3 +633,26 @@ html body.home-view .home-main .vmg-approach-process-cta{text-align:center;margi
  html body.home-view .home-main .vmg-approach .vmg-approach-shell:is([data-active]) a.vmg-precision--white{--p-bg:#fff;--p-fg:#0a1728}
 }
 @media(max-width:350px){html body.home-view .home-main .vmg-approach .home-impact-grid{grid-template-columns:1fr}.home-view .home-main .vmg-approach .home-about-intro>a{margin-left:0}}
+
+/* Compact editorial composition: fill the shared slide frame without changing the globe. */
+@media(max-width:768px){
+ html body.home-view .home-main .vmg-approach .vmg-approach-head>p:last-child{margin:3px 0 6px!important}
+ html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+ html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel[hidden]{display:flex!important}
+ html body.home-view .home-main .vmg-approach .home-about-grid{align-content:center}
+ html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{display:flex;flex-direction:column;justify-content:center;min-width:0}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages{grid-template-columns:1fr;gap:7px;margin:8px 0 10px}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{min-height:48px;display:flex;align-items:center;text-align:left;justify-content:flex-start;padding:0 12px 0 74px;position:relative;background:#132a3e;border-color:#334a60;font-size:14px}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span::before{content:'';position:absolute;inset:3px auto 3px 3px;width:58px;border-radius:6px;background:center/cover no-repeat}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(1)::before{background-image:url('/assets/img/products/aluminum/old_sheet_taint_tabor.jpg')}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(2)::before{background-image:url('/assets/img/home/hero/vmg-hero-logistics.png')}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(3)::before{background-image:url('/assets/img/products/copper/copper-bare-bright-wire.jpg')}
+ html body.home-view .home-main .vmg-approach .vmg-approach-process-cta{text-align:left;margin:4px 0 0}
+ html body.home-view .home-main .vmg-approach .home-impact-grid{align-content:center}
+ html body.home-view .home-main .vmg-approach .home-impact-grid::after{min-height:clamp(120px,39vw,175px)}
+ html body.home-view .home-main .vmg-approach .vmg-network-grid{align-content:center;gap:4px}
+ html body.home-view .home-main .vmg-approach .vmg-network-copy>p:not(.section-eyebrow){margin:4px 0 6px}
+ html body.home-view .home-main .vmg-approach .vmg-network-copy h2{margin:2px 0 4px!important}
+ html body.home-view .home-main .vmg-approach .vmg-network-copy .section-eyebrow{margin:0 0 3px!important}
+ html body.home-view .home-main .vmg-approach .vmg-globe-controls{margin-top:0}
+}
