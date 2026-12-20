@@ -601,103 +601,75 @@ html body.home-view .home-main .vmg-approach-process-cta{text-align:center;margi
  html body.home-view .home-main .vmg-approach .vmg-approach-shell:is([data-active]) :is(.vmg-approach-head>p:last-child,.home-impact-copy>p,.home-process .home-section-heading>p:not(.section-eyebrow)){color:#ced9e3!important}
  html body.home-view .home-main .vmg-approach .vmg-approach-shell:is([data-active]) .section-eyebrow{color:#d4a171!important}
  html body.home-view .home-main .vmg-approach .vmg-approach-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0!important}
- html body.home-view .home-main .vmg-approach .vmg-approach-tabs button{font-size:0!important;min-height:32px!important;height:32px;padding:0!important;border:0!important;position:relative}
+ html body.home-view .home-main .vmg-approach .vmg-approach-tabs button{font-size:0!important;min-height:28px!important;height:28px;padding:0!important;border:0!important;position:relative}
  html body.home-view .home-main .vmg-approach .vmg-approach-tabs button span{font-size:0!important}
  html body.home-view .home-main .vmg-approach .vmg-approach-tabs button::after{content:'';display:block;height:3px;width:100%;border-radius:4px;background:#526172}
  html body.home-view .home-main .vmg-approach .vmg-approach-tabs button[aria-selected=true]::after{background:#d4a171}
  html body.home-view .home-main .vmg-approach .vmg-approach-panels{display:grid;align-items:stretch;min-height:0}
  html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel{grid-area:1/1;min-width:0;align-self:stretch;padding:10px 0!important}
  html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
- html body.home-view .home-main .vmg-approach .home-about-grid{display:grid!important;grid-template-columns:1fr;gap:10px}
- html body.home-view .home-main .vmg-approach .home-about h2{font-size:clamp(21px,6vw,27px)!important;line-height:1.1!important;margin:4px 0 8px!important}
- html body.home-view .home-main .vmg-approach .home-about-lead,html body.home-view .home-main .vmg-approach .home-capabilities{display:none!important}
- html body.home-view .home-main .vmg-approach .vmg-mobile-about-summary{display:block;color:#d8e1e9;font-size:13px;line-height:1.45;margin:6px 0 8px}
- html body.home-view .home-main .vmg-approach .vmg-mobile-open-detail{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#e4b27e;background:transparent;border:1px solid #a97a55;border-radius:999px;padding:8px 14px;font:700 12px/1.3 Manrope,system-ui,sans-serif;cursor:pointer;margin:0 0 8px}
- html body.home-view .home-main .vmg-approach .home-about-intro>a{margin-left:4px}
- html body.home-view .home-main .vmg-approach .vmg-approach-visual>img:not([hidden]){height:clamp(100px,32vw,160px);margin:0;object-fit:cover;border-radius:9px}
- html body.home-view .home-main .vmg-approach .vmg-journey{display:none!important}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{display:grid;place-items:center;min-height:64px;text-align:center;padding:6px 2px;color:#fff;border:1px solid #40536a;border-radius:9px;background:#132a3e;font-size:clamp(11px,3.1vw,13px);font-weight:700}
- html body.home-view .home-main .vmg-approach .home-process .home-section-heading{margin:0 0 10px!important}
- html body.home-view .home-main .vmg-approach .home-process .home-section-heading h2{font-size:clamp(20px,5.8vw,25px)!important}
- html body.home-view .home-main .vmg-approach .home-process .home-section-heading>p:not(.section-eyebrow){font-size:13px!important;line-height:1.45!important}
- html body.home-view .home-main .vmg-approach .home-impact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:12px}
- html body.home-view .home-main .vmg-approach .home-impact h2{font-size:clamp(20px,5.2vw,30px)!important;line-height:1.1!important}
- html body.home-view .home-main .vmg-approach .home-impact-copy>p{font-size:13px!important;line-height:1.5!important}
- html body.home-view .home-main .vmg-approach .home-impact-grid::after{content:'';grid-column:1/-1;display:block;min-height:110px;border-radius:9px;background:linear-gradient(0deg,#0b192940,#0b192920),url('/assets/img/banners/our-impact-original-reference.webp?v=reference5') center/cover no-repeat}
- html body.home-view .home-main .vmg-approach .vmg-network-grid{display:grid;grid-template-columns:1fr;gap:8px}
- html body.home-view .home-main .vmg-approach .vmg-network-copy h2{font-size:clamp(22px,6vw,27px)!important;line-height:1.12!important}
- html body.home-view .home-main .vmg-approach .vmg-network-copy>p:not(.section-eyebrow){font-size:12.5px!important;line-height:1.4!important;margin:6px 0 8px}
- html body.home-view .home-main .vmg-approach .vmg-approach-controls{border-color:#40536a;color:#d4a171}
- html body.home-view .home-main .vmg-approach .vmg-approach-controls button{color:#fff;border-color:#718090}
- html body.home-view .home-main .vmg-approach .vmg-approach-shell:is([data-active]) a.vmg-precision--white{--p-bg:#fff;--p-fg:#0a1728}
-}
-@media(max-width:350px){html body.home-view .home-main .vmg-approach .home-impact-grid{grid-template-columns:1fr}.home-view .home-main .vmg-approach .home-about-intro>a{margin-left:0}}
 
-/* Compact editorial composition: fill the shared slide frame without changing the globe. */
-@media(max-width:768px){
- html body.home-view .home-main .vmg-approach .vmg-approach-head>p:last-child{margin:3px 0 6px!important}
- html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
- html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel[hidden]{display:flex!important}
- html body.home-view .home-main .vmg-approach .home-about-grid{align-content:center}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{display:flex;flex-direction:column;justify-content:center;min-width:0}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages{grid-template-columns:1fr;gap:7px;margin:8px 0 10px}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{min-height:48px;display:flex;align-items:center;text-align:left;justify-content:flex-start;padding:0 12px 0 74px;position:relative;background:#132a3e;border-color:#334a60;font-size:14px}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span::before{content:'';position:absolute;inset:3px auto 3px 3px;width:58px;border-radius:6px;background:center/cover no-repeat}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(1)::before{background-image:url('/assets/img/products/aluminum/old_sheet_taint_tabor.jpg')}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(2)::before{background-image:url('/assets/img/home/hero/vmg-hero-logistics.png')}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(3)::before{background-image:url('/assets/img/products/copper/copper-bare-bright-wire.jpg')}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-cta{text-align:left;margin:4px 0 0}
- html body.home-view .home-main .vmg-approach .home-impact-grid{align-content:center}
- html body.home-view .home-main .vmg-approach .home-impact-grid::after{min-height:clamp(120px,39vw,175px)}
- html body.home-view .home-main .vmg-approach .vmg-network-grid{align-content:center;gap:4px}
- html body.home-view .home-main .vmg-approach .vmg-network-copy>p:not(.section-eyebrow){margin:4px 0 6px}
- html body.home-view .home-main .vmg-approach .vmg-network-copy h2{margin:2px 0 4px!important}
- html body.home-view .home-main .vmg-approach .vmg-network-copy .section-eyebrow{margin:0 0 3px!important}
- html body.home-view .home-main .vmg-approach .vmg-globe-controls{margin-top:0}
-}
-
-/* Refine the compact mobile carousel using a shared rail and a fixed control edge. */
-@media(max-width:768px){
- html body.home-view .home-main .vmg-approach .vmg-approach-shell{padding:16px!important}
- html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel{justify-content:flex-start!important;padding:8px 0 12px!important}
+ /* One shared track. The media row absorbs the difference in copy length. */
  html body.home-view .home-main .vmg-approach .vmg-approach-head h2{margin:3px 0!important}
  html body.home-view .home-main .vmg-approach .vmg-approach-head>p:last-child{margin:3px 0 5px!important}
- html body.home-view .home-main .vmg-approach .vmg-approach-tabs button{height:28px!important;min-height:28px!important}
- html body.home-view .home-main .vmg-approach .home-about-grid{flex:1;align-content:start;grid-template-rows:auto minmax(110px,1fr);gap:10px}
- html body.home-view .home-main .vmg-approach .vmg-approach-visual{display:flex!important;align-items:stretch;min-height:110px}
- html body.home-view .home-main .vmg-approach .vmg-approach-visual>img:not([hidden]){height:100%!important;min-height:110px;max-height:190px;object-fit:cover;object-position:center}
- html body.home-view .home-main .vmg-approach .home-about-intro>a{margin-left:4px}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{flex:1;justify-content:flex-start!important}
- html body.home-view .home-main .vmg-approach .home-process .home-section-heading{text-align:left!important;margin:0 0 5px!important}
- html body.home-view .home-main .vmg-approach .home-process .home-section-heading h2{text-align:left!important}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages{margin:8px 0;gap:6px}
- html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{min-height:42px}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-cta{margin-top:auto!important;padding-top:6px}
- html body.home-view .home-main .vmg-approach .home-impact-grid{flex:1;align-content:start;grid-template-rows:auto minmax(110px,1fr);gap:10px}
- html body.home-view .home-main .vmg-approach .home-impact-grid::after{min-height:110px;height:100%;max-height:180px}
- html body.home-view .home-main .vmg-approach .vmg-network-grid{align-content:start;gap:4px}
+ html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel,
+ html body.home-view .home-main .vmg-approach .vmg-approach-panels>.vmg-approach-panel[hidden]{display:grid!important;grid-template-columns:minmax(0,1fr);align-content:stretch;align-items:stretch;padding:8px 0 12px!important}
+ html body.home-view .home-main .vmg-approach :is(.home-about-grid,.vmg-approach-process-inner,.home-impact-grid,.vmg-network-grid){
+   display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(128px,1fr);
+   align-items:stretch;gap:12px;min-width:0;width:100%;margin:0
+ }
+ html body.home-view .home-main .vmg-approach .vmg-approach-panel .section-eyebrow{text-align:left!important;margin:0 0 6px!important}
+ html body.home-view .home-main .vmg-approach .vmg-approach-panel :is(.home-about-intro,.home-section-heading,.home-impact-statement,.vmg-network-copy) h2{
+   font-size:clamp(21px,5.7vw,27px)!important;line-height:1.12!important;text-align:left!important;margin:0!important;text-wrap:balance
+ }
+ html body.home-view .home-main .vmg-approach :is(.home-about-rule,.vmg-network-rule,.home-impact-loop,.home-about-lead,.home-capabilities,.vmg-journey){display:none!important}
+ html body.home-view .home-main .vmg-approach .vmg-approach-panel :is(.vmg-mobile-about-summary,.home-section-heading>p:not(.section-eyebrow),.home-impact-copy>p,.vmg-network-copy>p:not(.section-eyebrow)){
+   display:block;color:#d2dfe9!important;font-size:13px!important;line-height:1.48!important;text-align:left!important;margin:8px 0 10px!important
+ }
+ html body.home-view .home-main .vmg-approach .vmg-approach-shell[data-active] a.vmg-precision--white{--p-bg:#fff;--p-fg:#0a1728;margin:0!important;justify-self:start;align-self:center}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-open-detail{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#e7b685;background:none;border:0;padding:0 4px;font:700 12px/1.3 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+ html body.home-view .home-main .vmg-approach .home-about-intro{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
+ html body.home-view .home-main .vmg-approach .home-about-intro>:is(h2,p){flex:0 0 100%}
+ html body.home-view .home-main .vmg-approach .vmg-approach-visual{display:block!important;position:relative;min-height:0;overflow:hidden;border-radius:10px}
+ html body.home-view .home-main .vmg-approach .vmg-approach-visual>img:not([hidden]){position:absolute!important;inset:0;width:100%;max-height:none;height:100%!important;object-fit:cover;object-position:65% 60%;margin:0}
+ html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{grid-template-rows:auto minmax(128px,1fr) auto;grid-template-columns:auto 1fr;gap:10px 12px}
+ html body.home-view .home-main .vmg-approach .home-process .home-section-heading{grid-column:1/-1;text-align:left!important;margin:0!important;max-width:none}
+ html body.home-view .home-main .vmg-approach .home-process .home-section-heading>p:last-child{margin-bottom:0!important}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:stage}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{
+   counter-increment:stage;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+   padding:10px clamp(5px,1.6vw,12px);border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff29;
+   color:white;font-size:clamp(12px,3.3vw,16px);font-weight:700;
+   background:linear-gradient(0deg,#071627 0%,#071627dc 25%,#07162705 85%),var(--photo) center/cover
+ }
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span::before{content:counter(stage,decimal-leading-zero);font-size:11px;letter-spacing:.1em;color:#f2bc82}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:first-child{--photo:url('/assets/img/products/aluminum/old_sheet_taint_tabor.jpg')}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:nth-child(2){--photo:url('/assets/img/products/copper/copper-bare-bright-wire.jpg')}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span:last-child{--photo:url('/assets/img/home/hero/vmg-hero-logistics.png');background-position:70% center}
+ html body.home-view .home-main .vmg-approach .vmg-approach-process-cta{margin:0!important;text-align:left;align-self:center}
+ html body.home-view .home-main .vmg-approach .home-impact-grid{grid-template-rows:auto auto minmax(100px,1fr);row-gap:0}
+ html body.home-view .home-main .vmg-approach .home-impact-copy{border:0!important;padding:0!important}
+ html body.home-view .home-main .vmg-approach .home-impact-grid::after{content:'';display:block;grid-column:1/-1;border-radius:10px;margin-top:12px;background:url('/assets/img/banners/our-impact-original-reference.webp?v=reference5') center 68%/cover}
+ html body.home-view .home-main .vmg-approach .vmg-network-grid{gap:8px}
  html body.home-view .home-main .vmg-approach .vmg-network-globe .vmg-globe-frame{width:min(100%,180px)}
- html body.home-view .home-main .vmg-approach .vmg-globe-controls{gap:6px}
- html body.home-view .home-main .vmg-approach .vmg-approach-controls{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:8px;min-height:50px;padding-top:8px}
+ html body.home-view .home-main .vmg-approach .vmg-globe-controls{gap:6px;margin-top:0}
+ html body.home-view .home-main .vmg-approach .vmg-globe-controls label{gap:2px;min-width:0}
+ html body.home-view .home-main .vmg-approach .vmg-approach-controls{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:8px;min-height:50px;padding-top:8px;border-color:#40536a;color:#d4a171}
  html body.home-view .home-main .vmg-approach .vmg-approach-controls>div:last-child{display:flex;justify-content:flex-start;gap:6px}
- html body.home-view .home-main .vmg-approach .vmg-approach-controls button{width:44px;height:44px;flex:0 0 44px}
+ html body.home-view .home-main .vmg-approach .vmg-approach-controls button{width:44px;height:44px;flex:0 0 44px;color:#fff;border-color:#718090}
  html body.home-view .home-main .vmg-approach .vmg-approach-controls [data-auto]:not([hidden]){display:inline-grid!important;width:auto;min-width:60px;padding:0 10px;border-radius:999px;font-size:12px}
 }
-
-/* Compact mobile alignment based on the four preview states. */
-@media(max-width:768px){
- html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{align-items:flex-start}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-inner>.home-section-heading,html body.home-view .home-main .vmg-approach .vmg-mobile-stages{width:100%}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-inner>.vmg-mobile-open-detail{align-self:flex-start;width:auto!important;max-width:100%;margin:2px 0 8px!important}
- html body.home-view .home-main .vmg-approach .vmg-approach-process-cta{margin:0!important;padding:0!important}
- html body.home-view .home-main .vmg-approach .home-impact-grid::after{max-height:none;height:100%;min-height:120px;background-image:linear-gradient(0deg,#0b19294d,#0b19291a),url('/assets/img/products/aluminum/old_sheet_taint_tabor.jpg');background-position:center}
- html body.home-view .home-main .vmg-approach .vmg-network-copy .vmg-network-rule{margin-block:4px}
- html body.home-view .home-main .vmg-approach .vmg-globe-controls label{gap:2px}
+@media(max-width:379px){
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages{grid-template-columns:1fr;gap:5px}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages span{flex-direction:row;align-items:center;justify-content:start;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#10283c 40%,#10283c11),var(--photo) center/cover}
+ html body.home-view .home-main .vmg-approach .vmg-approach-process-inner{grid-template-columns:1fr;grid-template-rows:auto minmax(130px,1fr) auto auto;gap:4px;justify-items:start}
+ html body.home-view .home-main .vmg-approach .vmg-mobile-stages{width:100%}
 }
-@media(min-width:480px) and (max-width:768px){
- html body.home-view .home-main .vmg-approach .vmg-network-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:center;gap:12px}
- html body.home-view .home-main .vmg-approach .vmg-network-globe .vmg-globe-frame{width:min(100%,200px)}
+@media(min-width:520px) and (max-width:768px){
+ html body.home-view .home-main .vmg-approach .home-impact-grid{grid-template-columns:2fr 3fr;grid-template-rows:auto minmax(140px,1fr)}
+ html body.home-view .home-main .vmg-approach .home-impact-copy>p:first-of-type{margin-top:0!important}
+ html body.home-view .home-main .vmg-approach .vmg-network-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:16px}
+ html body.home-view .home-main .vmg-approach .vmg-network-globe .vmg-globe-frame{width:min(100%,260px)}
  html body.home-view .home-main .vmg-approach .vmg-globe-controls{flex-wrap:nowrap}
  html body.home-view .home-main .vmg-approach .vmg-globe-controls label{flex:1}
  html body.home-view .home-main .vmg-approach .vmg-globe-controls button{min-width:68px;padding-inline:9px!important}
