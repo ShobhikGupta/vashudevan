@@ -737,7 +737,7 @@ function initQuoteIntent(){
   });
  }
 
- window.VMGProductActions={quoteURL:quote,detailURL:urlFor,picture,openWhatsApp:openWA};
+ window.VMGProductActions={quoteURL:quote,detailURL:urlFor,picture,waIcon,openWhatsApp:openWA};
  function init(){initQuoteIntent();data().then(all=>{initCatalogue(all);initNav(all);initWAStatic(all); }).catch(e=>console.error('VMG catalogue:',e));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

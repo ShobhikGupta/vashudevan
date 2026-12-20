@@ -421,16 +421,7 @@ body.vmg-chatbot-enabled #vmg-help .vmg-bot-greeting-close:hover{background:#f2f
 body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger .vmg-chatbot-avatar>svg{min-width:36px!important;min-height:36px!important;flex-basis:36px!important}
 body.vmg-chatbot-enabled #vmg-help .vmg-bot-ui{min-width:0}
 body.vmg-chatbot-enabled #vmg-help .vmg-bot-ui .vmg-bot-product-actions>*{min-width:0}
-@media(max-width:991px){
- /* Reserve a separate vertical lane for the existing centered Categories
-    button. The complete right-hand stack follows, including back-to-top. */
- html body.vmg-chatbot-enabled:has(.vmg-c2-edge:not([hidden])) .vmg-floating-actions{
-  bottom:calc(var(--vmg-float-base,11px) + env(safe-area-inset-bottom,0px) + 56px)!important
- }
- html body.vmg-chatbot-enabled.vmg-footer-shortcuts-visible:has(.vmg-c2-edge:not([hidden])) .vmg-floating-actions{
-  bottom:calc(var(--vmg-float-base,11px) + var(--vmg-footer-rail-height,58px) + env(safe-area-inset-bottom,0px) + 56px)!important
- }
-}
+
 
 
 /* Shared trade assistant */
@@ -489,3 +480,53 @@ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:h
  body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:has(.vb-home){max-height:min(735px,92dvh)!important}
 }
 @media(prefers-reduced-motion:reduce){#vmg-help .vb-home.expanded .vb-more{animation:none}}
+
+/* Keep the launcher and category trigger on the same baseline. */
+body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger{height:44px!important;min-height:44px!important;box-sizing:border-box}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-trigger>span:not(.vmg-chatbot-avatar){display:flex!important;flex-direction:column;gap:1px;line-height:1.2;align-items:center}
+#vmg-help .vmg-bot-beta{border:0;padding:0;font-size:9px;letter-spacing:.08em}
+html body.vmg-chatbot-enabled #vmg-help>.vmg-bot-greeting:not([hidden]){
+ display:flex!important;top:50%;bottom:auto;translate:0 -50%;padding:5px 10px;right:calc(100% + 12px);max-width:min(228px,calc(100vw - 160px))
+}
+html body.vmg-chatbot-enabled #vmg-help>.vmg-bot-greeting::after{bottom:calc(50% - 6px)}
+#vmg-help .vmg-bot-greeting-action{text-align:center;text-wrap:balance}
+html body.vmg-chatbot-enabled #vmg-help .vmg-bot-greeting-close{width:23px;height:23px;top:-9px;left:-9px}
+@media(max-width:991px){
+ html body.vmg-chatbot-enabled .vmg-c2-edge:not([hidden]){
+  bottom:calc(var(--vmg-float-base,11px) + env(safe-area-inset-bottom,0px) + var(--vb-rail,0px))!important;height:44px
+ }
+ html body.vmg-footer-shortcuts-visible{--vb-rail:var(--vmg-footer-rail-height,58px)}
+ html body.vmg-chatbot-enabled:has(.vmg-c2-edge:not([hidden])) #vmg-help>.vmg-bot-greeting:not([hidden]){
+  top:auto;bottom:calc(100% + 10px);right:54px;translate:none;max-width:min(216px,calc(100vw - 90px))
+ }
+ html body.vmg-chatbot-enabled:has(.vmg-c2-edge:not([hidden])) #vmg-help>.vmg-bot-greeting::after{
+  right:18px;bottom:-7px;border-width:7px 6px 0;border-color:white transparent transparent
+ }
+}
+@media(max-width:510px){
+ html body.vmg-chatbot-enabled .vmg-c2-edge:not([hidden]){left:var(--vmg-float-right,11px);transform:none!important;animation:none}
+}
+html body.vmg-chatbot-enabled #vmg-help .vmg-bot-ui .vb-row.vb-recommended{
+ background:#fff6e9!important;box-shadow:inset 3px 0 #b97943!important;border-radius:8px!important
+}
+#vmg-help .vmg-bot-product-actions{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:6px}
+html body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-product-actions :is(a,button){
+ height:38px!important;min-height:38px!important;box-sizing:border-box;border-radius:999px!important;margin:0!important;padding:0 3px!important;font-size:12px!important
+}
+html body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-product-actions .vmg-bot-quote{background:#a46a3b!important;color:white!important;border:0!important}
+#vmg-help .vmg-bot-wa svg{width:21px;height:21px}
+#vmg-help .vmg-bot-detail-link{grid-column:1/-1}
+body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:has(.vmg-bot-results>:first-child){
+ height:auto!important;max-height:min(735px,calc(100dvh - 108px))!important
+}
+#vmg-help .vmg-bot-ui,#vmg-help .vmg-bot-results{flex:0 1 auto}
+@media(max-width:900px){
+ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:has(.vmg-bot-results>:first-child){max-height:min(735px,92dvh)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready{animation:vb-open .32s cubic-bezier(.2,.8,.2,1) both!important}
+ body.vmg-chatbot-enabled .vmg-chatbot-backdrop.is-visible{animation:vb-fade .22s ease-out both}
+ @media(max-width:900px){#vmg-help .vmg-help-menu{--vb-start:100%}}
+}
+@keyframes vb-open{from{translate:0 var(--vb-start,22px);opacity:0}to{translate:0 0;opacity:1}}
+@keyframes vb-fade{from{opacity:0}to{opacity:1}}

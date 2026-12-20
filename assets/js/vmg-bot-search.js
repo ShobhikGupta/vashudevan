@@ -83,7 +83,9 @@ export function mountBotSearch(menu,close,launcher){
  function row(item){
   const [label,target,,key,sub]=item;
   const a=typeof target==='function'?button('','vb-row'):link('',target,'vb-row');
-  const txt=el('span','vb-label',label);if(sub)txt.append(el('small','',sub));
+  const txt=el('span','vb-label',label);a.dataset.action=label;
+  if(input.value)core.highlight(txt,label,input.value);
+  if(sub)txt.append(el('small','',sub));
   a.append(glyph(key),txt);
   if(typeof target==='function')a.onclick=target;
   else{
@@ -130,9 +132,9 @@ export function mountBotSearch(menu,close,launcher){
  }
  function actions(p,s,full=false){const row=el('div','vmg-bot-product-actions'),api=window.VMGProductActions;
  const q=link('Get Quote',api?.quoteURL(p,s)||('/contact-us/?type=quotation&material='+encodeURIComponent(s.name)+'&category='+encodeURIComponent(p.name)+'&division='+encodeURIComponent(p.division)+'#contact-form'),'vmg-bot-quote');q.onclick=close;
- const w=button('WhatsApp','vmg-bot-wa');w.onclick=()=>{close();if(window.VMGProductActions)window.VMGProductActions.openWhatsApp(p,s,launcher);else location.assign(wa)};
+ const w=button('','vmg-bot-wa');w.setAttribute('aria-label','WhatsApp enquiry for '+s.name);w.title='Enquire on WhatsApp';w.append(api?.waIcon?.()||glyph('whatsapp'));w.onclick=()=>{close();if(window.VMGProductActions)window.VMGProductActions.openWhatsApp(p,s,launcher);else location.assign(wa)};
  row.append(q,w);if(full){const d=link('View in Detail',api?.detailURL(p,s)||core.materialURL(p,s),'vmg-bot-detail-link');d.onclick=close;row.append(d)}return row}
- function product(p,s){const card=el('article','vmg-bot-product'),a=link('',core.materialURL(p,s),'vmg-bot-product-name');const image=window.VMGProductActions?.picture(p,s)||art(s.image||p.icon);image.alt='';a.append(image,el('strong',null,s.name));a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();detail={p,s};render();area.scrollTop=0};card.append(a,actions(p,s));return card}
+ function product(p,s,query){const card=el('article','vmg-bot-product'),a=link('',core.materialURL(p,s),'vmg-bot-product-name');const image=window.VMGProductActions?.picture(p,s)||art(s.image||p.icon);image.alt='';const name=el('strong');core.highlight(name,s.name,query);a.append(image,name);a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();detail={p,s};render();area.scrollTop=0};card.append(a,actions(p,s));return card}
  function render(){const q=input.value.trim(),norm=core.normalize(q);area.replaceChildren();
  if(detail){const {p,s}=detail,back=button('‹ Back to results','vmg-bot-back');back.onclick=()=>{detail=null;render()};const d=el('article','vmg-bot-product-detail');d.append(window.VMGProductActions?.picture(p,s)||art(s.image||p.icon),el('h3',null,s.name),el('p',null,p.name));if(s.specification)d.append(el('p',null,s.specification));d.append(actions(p,s,true));area.append(back,d);return}
  if(!norm){welcome();return}
@@ -147,8 +149,9 @@ export function mountBotSearch(menu,close,launcher){
  const country=countries.find(c=>norm===core.normalize(c.name)||tokens.some(w=>w.length>=3&&core.normalize(c.name).startsWith(w)));
  if(country)found.unshift([country.name+' · Global Network',network[1],'','industry']);
  const intents=/^(price|pricing|prices|bhav|bhaav|rate|quote|quotation|buy|buying|purchase|sell|selling|offer|supplier|chahiye|kharidna|bechna|bechni|whatsapp|industry|products?|materials?|grades?)$/;
- const term=tokens.filter(w=>!intents.test(w)).join(' ')||norm;
- const industry=core.industryList().find(i=>core.rank(i.name,term)<=2||(i.slug==='foundries'&&/^foundr(y|ies)$/.test(term)));
+ const materialTerm=tokens.filter(w=>!intents.test(w)).join(' ')||norm;
+ const term=materialTerm.replace(/^ss(?= |$)/,'stainless steel');
+ const industry=core.industryList().find(i=>term.length>=3&&(core.normalize(i.name).split(' ').some(w=>w.startsWith(term))||core.rank(i.name,term)<=1)||(i.slug==='foundries'&&/^foundr(y|ies)$/.test(term)));
  function lookup(query){
   return (industry?core.filterIndustry(products,industry.slug):products).flatMap(p=>p.subproducts.map(s=>({p,s,rank:industry?Math.min(99,core.materialRank(p,s,query)):core.materialRank(p,s,query)}))).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank);
  }
@@ -166,13 +169,26 @@ export function mountBotSearch(menu,close,launcher){
  if(matches.length){
   if(term.length>=3&&term.length<=40&&!/@|https?:|\d{8}/.test(q))try{sessionStorage.setItem(recentKey,term)}catch(_){}
   const grid=section((industry?industry.name+' materials':'Matching products')+' · '+matches.length);
-  matches.slice(0,limit).forEach(({p,s})=>grid.append(product(p,s)));
+  matches.slice(0,limit).forEach(({p,s})=>grid.append(product(p,s,term)));
   if(matches.length>limit){const b=button('Show more products','vmg-bot-recent');b.onclick=()=>{limit+=12;const y=area.scrollTop;render();area.scrollTop=y};area.append(b)}
  }else if(!found.length){area.append(el('p','','No matches. Try a grade, an industry or a contact name.'),row(catalogue),row(desk))}
  }
  input.addEventListener('input',()=>{detail=null;view='';limit=12;render();area.scrollTop=0});
  form.addEventListener('submit',e=>{e.preventDefault();if(!input.value.trim()){input.focus();return}input.blur();area.scrollTop=0;area.querySelector('a,button')?.focus()});
- render();
- core.loadProducts().then(p=>{products=p;loaded=true;if(view==='Browse Industries')industries();else if(!view&&!detail)render()}).catch(()=>{failed=true;if(!view)render()});
+ function showSuggestion(){
+  const action=menu.dataset.suggested;
+  if(!action)return;
+  detail=null;view='';input.value='';expanded=action===download[0]||action===guides[0];
+  render();
+  const target=[...area.querySelectorAll('[data-action]')].find(a=>a.dataset.action===action);
+  if(target){
+   target.classList.add('vb-recommended');
+   requestAnimationFrame(()=>{area.scrollTop=Math.max(0,target.getBoundingClientRect().bottom-area.getBoundingClientRect().bottom+8);target.focus({preventScroll:true})});
+  }
+ }
+ menu.addEventListener('vmg-suggest',showSuggestion);
+ new MutationObserver(()=>{if(!menu.dataset.suggested)area.querySelector('.vb-recommended')?.classList.remove('vb-recommended')}).observe(menu,{attributes:true,attributeFilter:['data-suggested']});
+ if(menu.dataset.suggested)showSuggestion();else render();
+ core.loadProducts().then(p=>{products=p;loaded=true;if(view==='Browse Industries')industries();else if(menu.dataset.suggested&&!input.value&&!view)showSuggestion();else if(!view&&!detail)render()}).catch(()=>{failed=true;if(!view)render()});
  Promise.allSettled([directory,geography]).then(()=>{if(input.value&&!view&&!detail)render()});
 }

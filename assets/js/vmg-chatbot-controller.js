@@ -163,39 +163,24 @@
     // The greeting enhances the original Help trigger and never creates chat.
     // First appears after 2s. After closing/timeout it reappears after 15s,
     // but never over the Help menu or an inactive browser tab.
-    const greetingCopy = pathname => {
-      const section = name => pathname === '/' + name || pathname.startsWith('/' + name + '/');
-      if (section('products')) return {context: 'products', text: 'Need a material quotation?', suggest: ['Send Buying Requirement']};
-      if (section('resources')) return {context: 'resources', text: 'Have a trade-related question?', suggest: ['WhatsApp VMG', 'Email Us']};
-      if (section('market')) return {context: 'market', text: 'Want to discuss metal prices?', suggest: ['WhatsApp VMG', 'Email Us']};
-      if (section('contact-us') || section('contact')) return {context: 'contact', text: 'Prefer a callback?', suggest: ['Call Back Request', 'Email Us']};
-      if (section('about')) return {context: 'about', text: 'Want our company brochure?', suggest: ['Download VMG Brochure']};
-      if (pathname === '/' || pathname === '/index.html') {
-        return {context: 'home', text: 'Need help?',
-          suggest: ['Send Buying Requirement', 'Submit Material Offer'],
-          secondarySuggest: ['Download VMG Brochure']};
-      }
-      return {context: 'general', text: 'Need help?', suggest: ['Send Buying Requirement', 'Submit Material Offer']};
+    const routes = {
+      products:['Looking for a quote?', 'Request a Quote'],
+      'product.html':['Looking for a quote?', 'Request a Quote'],
+      resources:['Need a trade guide?', 'Buyer & Supplier Guides'],
+      market:['Discuss prices on WhatsApp?', 'WhatsApp'],
+      'contact-us':['Prefer a callback?', 'Callback'],
+      about:['Want our brochure?', 'Download VMG Brochure'],
+      faq:['Still have questions?', 'Contact VMG']
     };
-    const pageGreeting = greetingCopy(window.location.pathname || '/');
-    // Only highlight suggestions when the visitor entered Help via the bubble.
-    // Leave all six existing Help actions in their original order and usable.
-    let highlightOnOpen = false;
-    const clearSuggestedActions = () => {
-      menu.querySelectorAll('a.vmg-bot-suggested, a.vmg-bot-secondary-suggested').forEach(link => {
-        link.classList.remove('vmg-bot-suggested', 'vmg-bot-secondary-suggested');
-      });
-    };
-    const applySuggestedActions = () => {
-      clearSuggestedActions();
-      const preferred = new Set(pageGreeting.suggest);
-      const secondary = new Set(pageGreeting.secondarySuggest || []);
-      menu.querySelectorAll('a[href]').forEach(link => {
-        const label = link.textContent.trim();
-        if (preferred.has(label)) link.classList.add('vmg-bot-suggested');
-        else if (secondary.has(label)) link.classList.add('vmg-bot-secondary-suggested');
-      });
-    };
+    const context=location.pathname.split('/')[1]||'home';
+    const [text,action]=routes[context]||['Need help finding a product?', 'Find a Product'];
+    const pageGreeting={context,text};
+    let highlightOnOpen=false;
+    const clearSuggestedActions=()=>{delete menu.dataset.suggested};
+    function applySuggestedActions(){
+      menu.dataset.suggested=action;
+      menu.dispatchEvent(new Event('vmg-suggest'));
+    }
     const greeting = document.createElement('div');
     greeting.className = 'vmg-bot-greeting';
     greeting.hidden = true;
@@ -620,7 +605,7 @@
       syncModal();
       if (restore) requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
     };
-    import('/assets/js/vmg-bot-search.js?v=20261220-desk2').then(({mountBotSearch})=>{
+    import('/assets/js/vmg-bot-search.js?v=20261220-desk3').then(({mountBotSearch})=>{
       mountBotSearch(menu,()=>{actionClosing=true;closeHelp(false);},trigger);
     }).catch(err=>console.warn('VMG Bot search',err));
     listen(menu,'keydown',e=>{
