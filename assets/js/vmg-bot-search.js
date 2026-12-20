@@ -56,6 +56,10 @@ export function mountBotSearch(menu,close,launcher){
   ['Office Hours',contact,'hours timings open time','desk','Mon–Sat · 10 AM – 6 PM'],
   ['Trade Documentation',enquiry('documentation'),'documents documentation paperwork','guides'],
   ['Partnership Enquiry',enquiry('partnership'),'partner partnership','desk'],
+  ['Copper Scrap Grades','/resources/guides/copper-scrap-grades/','copper grades guide','guides'],
+  ['6061 vs 6063 Aluminium','/resources/guides/aluminium-6061-vs-6063-scrap/','comparison guide','guides'],
+  ['UBC Aluminium Scrap','/resources/guides/ubc-aluminium-scrap/','ubc guide','guides'],
+  ['Ferrous vs Non-Ferrous','/resources/guides/ferrous-vs-non-ferrous-scrap/','ferrous guide','guides'],
   ['Privacy Policy','/privacy-policy/','privacy','guides'],
   ['Disclaimer','/disclaimer/','disclaimer','guides']
  ];
@@ -95,7 +99,7 @@ export function mountBotSearch(menu,close,launcher){
   area.append(back,el('h3','vmg-bot-section-title',title));back.focus();
  }
  function industries(){
-  subpage('Browse Industries');const grid=section('');
+  subpage('Browse Industries');const grid=el('div','vmg-bot-grid');area.append(grid);
   for(const i of core.industryList()){
    const a=link('',core.industryURL(i.slug),'vmg-bot-option');a.append(art(i.image),el('span','',i.name));a.onclick=close;grid.append(a);
   }
@@ -116,10 +120,12 @@ export function mountBotSearch(menu,close,launcher){
   toggle.append(glyph('more'));list.id='vb-links';toggle.setAttribute('aria-controls',list.id);
   list.append(...[guides,industryLink,download,track].map(row));
   function sync(){toggle.setAttribute('aria-expanded',expanded);list.hidden=!expanded;home.classList.toggle('expanded',expanded)}
-  toggle.onclick=()=>{expanded=!expanded;sync();if(expanded)requestAnimationFrame(()=>area.scrollTop=area.scrollHeight)};
+  toggle.onclick=()=>{expanded=!expanded;sync();if(!expanded)area.scrollTop=0};
   sync();home.append(row(catalogue),row(quote),row(offer),contacts,toggle,list);
-  const last=recent();
-  if(last){const r=button('Resume search · '+last,'vmg-bot-recent');r.onclick=()=>{input.value=last;render()};home.append(r)}
+  const slug=location.hash.replace(/^#(?:material-|category-)?/,'');
+  const category=location.pathname.startsWith('/products/')&&products.find(p=>slug&&(slug===p.slug||slug.startsWith(p.slug+'-')));
+  const last=category?.name||recent();
+  if(last){const r=button((category?'Explore ':'Resume search · ')+last,'vmg-bot-recent');r.onclick=()=>{input.value=last;render()};home.append(r)}
   area.append(home);
  }
  function actions(p,s,full=false){const row=el('div','vmg-bot-product-actions'),api=window.VMGProductActions;
@@ -137,7 +143,7 @@ export function mountBotSearch(menu,close,launcher){
   if(name===norm)return 100;
   return tokens.reduce((sum,w)=>sum+(keys.includes(w)?10:name.split(' ').includes(w)?8:w.length>=3&&keys.some(k=>k.startsWith(w))?4:w.length>=2&&name.split(' ').some(k=>k.startsWith(w))?3:0),0);
  };
- let found=entries.filter(score).sort((a,b)=>score(b)-score(a));
+ let found=entries.filter(item=>score(item)&&(!item[1]?.toString().startsWith('/resources/guides/')||/guide|compar|vs|difference/.test(norm))).sort((a,b)=>score(b)-score(a));
  const country=countries.find(c=>norm===core.normalize(c.name)||tokens.some(w=>w.length>=3&&core.normalize(c.name).startsWith(w)));
  if(country)found.unshift([country.name+' · Global Network',network[1],'','industry']);
  const intents=/^(price|pricing|prices|bhav|bhaav|rate|quote|quotation|buy|buying|purchase|sell|selling|offer|supplier|chahiye|kharidna|bechna|bechni|whatsapp|industry|products?|materials?|grades?)$/;
@@ -167,6 +173,6 @@ export function mountBotSearch(menu,close,launcher){
  input.addEventListener('input',()=>{detail=null;view='';limit=12;render();area.scrollTop=0});
  form.addEventListener('submit',e=>{e.preventDefault();if(!input.value.trim()){input.focus();return}input.blur();area.scrollTop=0;area.querySelector('a,button')?.focus()});
  render();
- core.loadProducts().then(p=>{products=p;loaded=true;if(view==='Browse Industries')industries();else if(!view&&input.value)render()}).catch(()=>{failed=true;if(!view)render()});
+ core.loadProducts().then(p=>{products=p;loaded=true;if(view==='Browse Industries')industries();else if(!view&&!detail)render()}).catch(()=>{failed=true;if(!view)render()});
  Promise.allSettled([directory,geography]).then(()=>{if(input.value&&!view&&!detail)render()});
 }
