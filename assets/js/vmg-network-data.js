@@ -118,114 +118,114 @@ export default [
     "name": "Germany",
     "lat": 51.2,
     "lon": 10.4,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Netherlands",
     "lat": 52.1,
     "lon": 5.3,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Japan",
     "lat": 36.2,
     "lon": 138.25,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "UAE",
     "lat": 23.8,
     "lon": 54.3,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Saudi Arabia",
     "lat": 24,
     "lon": 45,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "France",
     "lat": 46.6,
     "lon": 2.2,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Belgium",
     "lat": 50.8,
     "lon": 4.5,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Singapore",
     "lat": 1.35,
     "lon": 103.82,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Thailand",
     "lat": 15.9,
     "lon": 101,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Kuwait",
     "lat": 29.3,
     "lon": 47.5,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Bahrain",
     "lat": 26,
     "lon": 50.55,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Oman",
     "lat": 21.5,
     "lon": 56,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Italy",
     "lat": 42.8,
     "lon": 12.5,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Poland",
     "lat": 52,
     "lon": 19,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Qatar",
     "lat": 25.3,
     "lon": 51.2,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Türkiye",
     "lat": 39,
     "lon": 35,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Bangladesh",
     "lat": 23.7,
     "lon": 90.4,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Vietnam",
     "lat": 16,
     "lon": 108,
-    "status": "prospective"
+    "status": "existing"
   },
   {
     "name": "Egypt",
     "lat": 26.8,
     "lon": 30.8,
-    "status": "prospective"
+    "status": "existing"
   }
 ];

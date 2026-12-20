@@ -409,3 +409,69 @@ html body .vmg-hero-action--secondary .vmg-hero-action-arrow{background:#a66b39;
 @media(max-width:768px){
  .vmg-mobile-industries .vmg-industries-auto{display:flex!important;justify-content:center}
 }
+
+/* Responsive grid contract: the same editorial outer rail as the shared footer.
+   Wide catalogue grids, full-bleed backgrounds and reading-width copy are intentional. */
+:root{--vmg-editorial-gutter:var(--vmg-gutter-desktop,32px);--vmg-editorial-gap:clamp(20px,3vw,38px)}
+@media(max-width:991px){:root{--vmg-editorial-gutter:var(--vmg-gutter-tablet,24px)}}
+@media(max-width:768px){:root{--vmg-editorial-gutter:var(--vmg-gutter-mobile,20px);--vmg-editorial-gap:18px}}
+html body .home-main .home-section .home-container,
+html body .home-main .home-final-cta .home-container,
+html body .home-main .vmg-approach .home-container,
+html body .who-page .section>.container,
+html body main #our-impact>.section-inner,
+html body.resources-view .resources-page :is(.res-container,.res-wrap),
+html body main.faq-page .faq-content,
+html body main .legal-wrap{
+ width:min(calc(100% - 2 * var(--vmg-editorial-gutter)),var(--vmg-container-max,1180px))!important;
+ max-width:var(--vmg-container-max,1180px)!important;margin-inline:auto!important;min-width:0;box-sizing:border-box;
+}
+/* The two company editorial rows share the same columns; the mobile reading edge
+   follows the section shell, not a second nested gutter. */
+html body .who-page .section>.section-inner,html body main #our-impact>.section-inner{padding-inline:0!important}
+html body .who-page :is(#history-block,#mission-block) .two-col{
+ display:grid!important;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);align-items:center;
+ max-width:none!important;width:100%;gap:var(--vmg-editorial-gap)!important;margin-inline:0!important
+}
+html body .who-page :is(#history-block,#mission-block) .media-photo{width:min(100%,340px);margin:0 auto!important;min-width:0}
+html body .who-page :is(#history-block,#mission-block) .two-col>div:not(.media-photo){max-width:none!important;width:100%;min-width:0}
+html body .who-page :is(#history-block,#mission-block,.core-values-section) :is(p,li){font-size:clamp(14px,1.16vw,16px);line-height:1.65}
+html body .who-page :is(#history-block,#mission-block,.core-values-section) h2{margin-block:0 18px!important}
+html body .who-page :is(#history-block,#mission-block,.core-values-section,#global-network,#brochure-block){padding-block:clamp(28px,4vw,56px)!important}
+html body .who-page #mission-block h4{margin:0 0 20px;text-align:center}
+html body .who-page #global-network .vmg-network-detail-shell,
+html body .who-page #brochure-block .section-inner{
+ background:radial-gradient(ellipse at 75% 48%,#182d40,#0b1929 58%,#081421);
+ border:1px solid #344c60;border-radius:var(--vmg-radius-lg,10px);
+ padding:clamp(18px,3vw,38px)!important;box-sizing:border-box;
+}
+html body .who-page #brochure-block .section-inner{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--vmg-editorial-gap);align-items:center;color:#fff;text-align:left;
+}
+.vmg-brochure-art{display:block;width:min(100%,260px);max-height:280px;object-fit:contain;border-radius:10px;justify-self:center}
+html body #brochure-block .vmg-brochure-copy{min-width:0}
+html body #brochure-block .vmg-brochure-copy h2{color:white!important;text-align:left;margin:0 0 10px!important}
+html body #brochure-block .vmg-brochure-copy .lead{color:#d0dce6!important;font-size:clamp(14px,1.3vw,16px)!important;line-height:1.6;margin:0!important}
+html body #brochure-block .brochure-actions{margin-top:18px}
+html body #brochure-block .brochure-actions a{display:inline-flex;align-items:center;justify-content:center;background:#d6af83!important;color:#102337!important;border:1px solid #e5c8a8!important;border-radius:999px!important;padding:10px 20px!important;min-height:44px;font-weight:750}
+.vmg-network-divider{border-top:1px solid #405063;margin-top:20px}
+.vmg-globe-status{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important}
+.vmg-globe-controls{gap:8px;align-items:end;justify-content:center;width:100%}
+.vmg-globe-controls label{min-width:0;display:flex;align-items:center;gap:8px}
+.vmg-globe-controls select{appearance:none;min-width:0;padding:9px 32px 9px 12px!important;max-width:none;background-image:linear-gradient(45deg,transparent 50%,#d7c0a5 50%),linear-gradient(135deg,#d7c0a5 50%,transparent 50%)!important;background-size:5px 5px,5px 5px!important;background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%!important;background-repeat:no-repeat!important}
+.vmg-globe-controls button{background:#d6af83!important;color:#152638!important;border:1px solid #e5c8a8!important;font-weight:750!important;min-width:82px;padding:9px 15px!important;border-radius:999px!important}
+.vmg-globe-fallback{width:100%;height:100%;object-fit:contain}
+@media(max-width:768px){
+ html body .who-page :is(#history-block,#mission-block) .two-col{grid-template-columns:minmax(0,1fr);gap:18px!important}
+ html body .who-page :is(#history-block,#mission-block) .media-photo{width:min(100%,240px);max-width:none}
+ html body .who-page #brochure-block .section-inner{grid-template-columns:minmax(0,1fr);text-align:center;gap:15px}
+ html body #brochure-block .vmg-brochure-copy h2{text-align:center}
+ .vmg-brochure-art{width:min(100%,210px);max-height:230px}
+ .vmg-network-detail .vmg-globe-frame{width:min(100%,320px)}
+ .vmg-globe-controls label{flex-wrap:wrap;max-width:210px}
+ .vmg-globe-controls select{width:100%;min-height:44px}
+}
+/* Match the existing high-specificity Approach rule to the same shared rail. */
+html body.home-view .home-main .vmg-approach .home-container{
+ width:min(calc(100% - 2 * var(--vmg-editorial-gutter)),var(--vmg-container-max,1180px))!important;max-width:var(--vmg-container-max,1180px)!important
+}
