@@ -8,8 +8,14 @@ document.querySelectorAll('.vmg-approach-visual>img').forEach(img=>{const hide=(
 document.querySelectorAll('[data-vmg-approach]').forEach(root=>{
 const tabs=[...root.querySelectorAll('[role=tab]')], panels=[...root.querySelectorAll('[role=tabpanel]')];let active=0,start=null,animation,timer=0,visible=false,paused=false,interactionUntil=0;
 const auto=root.querySelector("[data-auto]");
-function schedule(){clearTimeout(timer);if(reduced.matches||paused||!visible||document.hidden)return;timer=setTimeout(()=>{if(Date.now()<interactionUntil||root.querySelector("[data-vmg-globe] select:focus")){schedule();return}show(active+1);},4000)}
+function schedule(){clearTimeout(timer);if(reduced.matches||paused||!visible||document.hidden||document.querySelector('.vmg-approach-detail-dialog[open]'))return;timer=setTimeout(()=>{if(Date.now()<interactionUntil||root.querySelector("[data-vmg-globe] select:focus")){schedule();return}show(active+1);},4000)}
 function manual(n,focus=false){interactionUntil=Date.now()+6500;show(n,focus)}
+// The compact mobile cards reveal the existing full copy without changing desktop content.
+const detailDialog=document.createElement('dialog');detailDialog.className='vmg-approach-detail-dialog';detailDialog.setAttribute('aria-label','VMG Approach details');
+detailDialog.innerHTML='<div class="vmg-detail-head"><h2></h2><button type="button" aria-label="Close details">×</button></div><div class="vmg-detail-content"></div>';document.body.append(detailDialog);
+let detailReturn=null;
+root.querySelectorAll('[data-mobile-detail]').forEach(button=>button.addEventListener('click',()=>{detailReturn=button;const about=button.dataset.mobileDetail==='about';detailDialog.querySelector('h2').textContent=about?'Who We Are':'How We Work';const content=detailDialog.querySelector('.vmg-detail-content');content.replaceChildren();if(about){const p=root.querySelector('.home-about-lead').cloneNode(true),caps=root.querySelector('.home-capabilities').cloneNode(true);p.removeAttribute('class');caps.removeAttribute('class');caps.querySelectorAll('.home-reveal').forEach(x=>x.classList.remove('home-reveal'));content.append(p,caps)}else{const list=document.createElement('ol');root.querySelectorAll('.vmg-journey-stage li').forEach(item=>list.append(item.cloneNode(true)));content.append(list)}detailDialog.showModal();schedule()}));
+detailDialog.querySelector('button').addEventListener('click',()=>detailDialog.close());detailDialog.addEventListener('close',()=>{detailReturn?.focus({preventScroll:true});schedule()});
 function syncAuto(){if(auto){auto.textContent=paused?"Play":"Pause";auto.setAttribute("aria-label",paused?"Resume automatic slide rotation":"Pause automatic slide rotation");auto.hidden=reduced.matches}schedule()}
 auto?.addEventListener("click",()=>{paused=!paused;interactionUntil=0;syncAuto()});
 root.addEventListener("pointerdown",e=>{if(e.target.closest("[data-vmg-globe]")){interactionUntil=Date.now()+12000;schedule()}},{passive:true});
