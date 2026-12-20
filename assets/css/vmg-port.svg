@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 110" fill="none" stroke="#b66d38" stroke-width="1" stroke-linejoin="round">
+<defs>
+ <pattern id="box" width="26" height="10" patternUnits="userSpaceOnUse"><rect x=".7" y=".6" width="24.7" height="9"/><path stroke-width=".45" d="M4 2v6m3-6v6m3-6v6m3-6v6m3-6v6m3-6v6m3-6v6"/></pattern>
+ <g id="crane"><path d="M-91 34H41v5H-91zM-91 34 0 2l41 32M-65 34 0 2l27 32M-4 34V3h8v31M-7 3H7V0H-7zM-4 39l-13 55h5L1 51l15 43h6L5 39zM-10 61h22v4h-23zM-19 94v-5h10v5m23 0v-5h11v5M-53 39v22m9-22v22m-12 0h15v3h-15zM-12 39v8h9v-8m23-5v-8h17v8M0 4v29M-87 34l7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5"/></g>
+</defs>
+<use href="#crane" transform="translate(349 36) scale(.67)" opacity=".28"/><use href="#crane" transform="translate(308 22) scale(.82)" opacity=".55"/><use href="#crane" transform="translate(265 4)"/>
+<path d="M3 98h394M43 101h133m8 0h39m10 0h89m-220 4h111m40 0h34M18 94h39m206 0h116M295 88h100" opacity=".6"/>
+<path fill="url(#box)" d="M78 80V60h26v20h26V50h52v10h26v10h26v13H78z"/>
+<path fill="white" d="M105 80V53h-4v-5h29v5h-4v27zM110 48V38h10v10m-5-10V24m-6 7h12m-10-4h8M63 79V64m-5 3h10M52 76h45l10 3h95l11-5h32l-15 14-6 10H75L64 87z"/>
+<path d="M56 80h40l12 3h97l9-5h26M70 91h158M74 95h151M104 51h23m-20 6h17m-17 5h17m-17 5h17m-17 5h17" stroke-width="1.4"/>
+<path d="M80 85h14m116 0h10M22 103h40m265 0h43"/>
+</svg>

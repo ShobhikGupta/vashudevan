@@ -431,3 +431,47 @@ body.vmg-chatbot-enabled #vmg-help .vmg-bot-ui .vmg-bot-product-actions>*{min-wi
   bottom:calc(var(--vmg-float-base,11px) + var(--vmg-footer-rail-height,58px) + env(safe-area-inset-bottom,0px) + 56px)!important
  }
 }
+
+
+/* Shared trade assistant */
+body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready {
+ background:white!important;--ink:#0b1c2e;--copper:#ac622c;--rule:1px solid #e7eaed;
+}
+#vmg-chatbot-heading:after{content:'Beta';display:inline-block;margin-left:8px;color:#99541e;border:1px solid #bd814d;border-radius:5px;font:700 11px/1.5 inherit;font-family:inherit;font-size:11px;vertical-align:middle;padding:1px 5px}
+#vmg-help .vmg-bot-results{padding:12px 18px 5px;color:var(--ink);background:white}
+#vmg-help .vb-title{font-size:clamp(22px,6vw,27px);letter-spacing:-.04em;font-weight:800;line-height:1.22;margin:2px 0 4px}
+#vmg-help .vb-title span{color:var(--copper)}
+#vmg-help .vb-port{height:clamp(64px,13dvh,106px);background:url('./vmg-port.svg') center/contain no-repeat;margin:0 0 9px;transition:height .24s ease}
+#vmg-help .expanded .vb-port{height:clamp(32px,6dvh,52px)}
+#vmg-help .vb-icon{display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:9px;background:#faf5ee;color:var(--copper)}
+#vmg-help .vb-icon svg{height:21px;width:21px}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-ui :is(.vb-row,.vb-toggle){
+ box-sizing:border-box;display:flex!important;align-items:center;gap:12px;min-width:0;width:100%;min-height:50px;
+ font:inherit;font-weight:700!important;font-size:14px!important;line-height:1.35!important;text-decoration:none!important;letter-spacing:normal;
+ text-align:left;margin:0!important;padding:7px 1px!important;background:white!important;color:var(--ink)!important;
+ border:0!important;border-bottom:var(--rule)!important;border-radius:0!important;cursor:pointer;transition:background .16s
+}
+#vmg-help .vb-row:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 6px 0 auto;flex:none}
+#vmg-help .vb-label{overflow-wrap:anywhere}
+#vmg-help .vb-label small{display:block;color:#516579;font-size:12px;font-weight:500;margin-top:3px}
+#vmg-help .vb-contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--rule);padding:9px 0}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-ui .vb-contacts .vb-row{flex-direction:column;justify-content:center;gap:3px;border:0!important;font-size:12px!important;text-align:center;padding:2px!important}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-ui .vb-contacts .vb-row+.vb-row{border-left:var(--rule)!important}
+#vmg-help .vb-contacts .vb-row:after{display:none}
+#vmg-help :is(.vb-contacts,.vb-more,.vb-toggle) .vb-icon{background:none;height:24px}
+#vmg-help .vb-icon.whatsapp{color:#008449}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-ui :is(.vb-toggle,.vb-more .vb-row){min-height:42px;font-size:13px!important}
+#vmg-help .vb-toggle{justify-content:center}
+#vmg-help .vb-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#vmg-help .vb-more[hidden]{display:none!important}
+body.vmg-chatbot-enabled #vmg-help .vmg-help-menu .vmg-bot-ui :is(.vb-row,.vb-toggle):is(:hover,:focus-visible){background:#fcf7f1!important}
+#vmg-help .vmg-bot-search-form{padding-right:5px;margin:8px 15px max(13px,env(safe-area-inset-bottom))}
+#vmg-help .vmg-bot-search-form input{height:44px}
+#vmg-help .vmg-bot-search-form input::placeholder{font-size:14px}
+#vmg-help .vmg-bot-ui button.vb-send{display:grid;place-items:center;flex:none;border:0!important;padding:0!important;width:36px;height:36px;background:var(--copper)!important;border-radius:50%!important;cursor:pointer}
+#vmg-help .vb-send .vb-icon{color:white;background:none}
+#vmg-help .vmg-bot-section-title:empty{display:none}
+#vmg-help .vmg-bot-recent{overflow-wrap:anywhere}
+@media(max-width:900px){body.vmg-chatbot-enabled #vmg-help.vmg-chatbot-sheet.is-open .vmg-help-menu.vmg-bot-search-ready{height:min(87dvh,665px)}}
+@media(max-width:360px){#vmg-help .vmg-bot-results{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){#vmg-help .vb-port{transition:none}}

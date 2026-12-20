@@ -10,28 +10,118 @@ export function mountBotSearch(menu,close,launcher){
  input.type='search';input.placeholder='Search products, quotes, guides…';input.setAttribute('aria-label','Search VMG website');input.autocomplete='off';input.enterKeyHint='search';
  const icon=el('span','vmg-bot-search-icon');icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
  form.append(icon,input);root.append(area,form);menu.insertBefore(root,menu.querySelector('.vmg-chatbot-extras'));menu.classList.add('vmg-bot-search-ready');
- let products=[],loaded=false,failed=false,limit=12,detail=null;
  const wa=menu.querySelector('a[href*="wa.me"]')?.href||'https://wa.me/919879208178';
- const hero='/assets/img/home/hero/vmg-hero-logistics.png';
- const opts=[
- ['Products','/products/?view=catalogue','products materials metals minerals catalogue','/assets/img/home/hero/vmg-hero-global-supply.png'],
- ['Request Quote','/contact-us/?type=buyer#contact-form','quote quotation buy pricing price enquiry purchase','/assets/img/products/aluminum/6063_extrusions_toto.jpg'],
- ['WhatsApp',wa,'whatsapp chat message',null],
- ['Buyer / Supplier Guides','/resources/#recyclable-metal-guides','buyer supplier guide documentation resources trade', '/assets/img/iphone-vmg-pdf.jpg'],
- ['Contact','/contact-us/','contact desk phone call support help','/assets/img/home/hero/vmg-hero-global-network.png'],
- ['Submit Material Offer','/contact-us/?type=seller#contact-form','sell supplier offer','/assets/img/products/Ferrous/hms_1_2.jpg'],
- ['Market References','/market/','market ticker lme prices',hero],
- ['VMG Brochure','/Vashudevan-MetGlobal-Brochure.pdf','brochure pdf download company profile','/assets/img/iphone-vmg-pdf.jpg'],
- ['Global Network','/about/who-we-are/#global-network','network country export import',hero],
- ['Who We Are','/about/who-we-are/','about company vmg',hero],
- ['FAQ','/faq/','faq question help',hero],
- ['Call Back Request','/contact-us/?type=callback#contact-form','call callback phone',hero],
- ['Email Us','mailto:exim@vashudevan.com','email mail',hero]
+ const paths={
+  product:'M3 19h8l-2-5H5zM13 19h8l-2-5h-4zM8 11h8l-2-5h-4z',
+  quote:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5',
+  offer:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5',
+  phone:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 3-8 0Q4 16 3 6Z',
+  desk:'M3 14v-3a9 9 0 0118 0v6q0 4-8 4M3 11h4v6H3zM21 11h-4v6h4z',
+  whatsapp:'M4 17a10 10 0 1110 5q-4 0-7-2l-5 2zM8 7l2 3-1 1q1 3 4 4l2-2 3 2q-1 4-6 1Q5 11 8 7Z',
+  guides:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+  industry:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  pdf:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
+  track:'M2 17V5h12v12H8m6-9h5l3 5v4h-2M8 18a2 2 0 11-4 0 2 2 0 014 0m12 0a2 2 0 11-4 0 2 2 0 014 0',
+  arrow:'M12 20V4m-6 6 6-6 6 6',more:'M6 9l6 6 6-6'
+ };
+ function glyph(key){
+  const i=el('span','vb-icon '+key);
+  i.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="'+paths[key]+'"/></svg>';
+  return i;
+ }
+ const send=button('','vb-send');send.type='submit';send.setAttribute('aria-label','Search');send.append(glyph('arrow'));form.append(send);
+ input.placeholder='Try “6061” or “foundry”';input.maxLength=120;
+ const pdf='/Vashudevan-MetGlobal-Brochure.pdf',contact='/contact-us/',about='/about/who-we-are/';
+ const enquiry=type=>contact+'?type='+type+'#contact-form';
+ const entries=[
+  ['Find a Product','/products/?view=catalogue','products catalogue metals minerals material browse','product'],
+  ['Request a Quote',enquiry('quotation'),'quote quotation pricing buy purchase kharidna chahiye','quote'],
+  ['Submit Material Offer',enquiry('seller'),'sell seller selling offer bechna bechni supply','offer'],
+  ['WhatsApp',wa,'whatsapp watsapp chat message','whatsapp'],
+  ['Callback',enquiry('callback'),'call callback phone','phone'],
+  ['Contact VMG',contact,'contact person team help support desk number','desk'],
+  ['Buyer & Supplier Guides','/resources/#recyclable-metal-guides','guides buyer supplier resources documentation','guides'],
+  ['Browse Industries',industries,'industry industries','industry'],
+  ['Download VMG Brochure',pdf,'brochure pdf download profile','pdf'],
+  ['Track Shipment',tracking,'track shipment container tracking bl cto','track'],
+  ['Preview VMG Brochure',pdf,'brochure pdf preview profile','guides'],
+  ['Send Buying Requirement',enquiry('buyer'),'buy buying requirement buyer','quote'],
+  ['Market References','/market/','market prices price rate bhav bhaav lme ticker','industry'],
+  ['Global Network',about+'#global-network','global network country countries export import','industry'],
+  ['Who We Are',about,'about history company mission values','desk'],
+  ['Our Impact','/about/our-impact/','impact sustainability recycling environment','industry'],
+  ['FAQ','/faq/','faq questions help','guides'],
+  ['Email Us','mailto:exim@vashudevan.com','email mail exim','desk','exim@vashudevan.com'],
+  ['Office Location · Directions','https://www.google.com/maps/dir/?api=1&destination=Vashudevan+MetGlobal+LLP,+Vesu,+Surat,+Gujarat','location office address map directions surat vesu gujarat kahan kaha','desk','501, 5th Floor, Western Business Park, Vesu, Surat 395007'],
+  ['Office Hours',contact,'hours timings open time','desk','Mon–Sat · 10 AM – 6 PM'],
+  ['Trade Documentation',enquiry('documentation'),'documents documentation paperwork','guides'],
+  ['Partnership Enquiry',enquiry('partnership'),'partner partnership','desk'],
+  ['Privacy Policy','/privacy-policy/','privacy','guides'],
+  ['Disclaimer','/disclaimer/','disclaimer','guides']
  ];
- const section=(name)=>{area.append(el('h3','vmg-bot-section-title',name));const grid=el('div','vmg-bot-grid');area.append(grid);return grid};
- function action(item){const [name,href,,src]=item,a=link('',href,'vmg-bot-option');if(src)a.append(art(src));else{const badge=el('div','vmg-bot-wa-art','WhatsApp');a.append(badge)}a.append(el('span',null,name));if(href===wa){a.target='_blank';a.rel='noopener noreferrer'}if(href.endsWith('.pdf'))a.download='Vashudevan-MetGlobal-Brochure.pdf';a.addEventListener('click',close);return a}
+ const [catalogue,quote,offer,whatsapp,callback,desk,guides,industryLink,download,track,preview,buy,market,network]=entries;
+ // Read public team entries and registration details from VMG's own pages.
+ const directory=fetch(contact).then(r=>r.text()).then(html=>{
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  for(const p of doc.querySelectorAll('.vmg-contact-person')){
+   const a=p.querySelector('a[href^="tel:"]'),name=p.querySelector('strong')?.textContent;
+   if(name&&a)entries.push([name,a.href,'contact person team phone '+p.querySelector('span')?.textContent,'phone',p.querySelector('span')?.textContent+' · '+a.textContent]);
+  }
+  for(const node of doc.querySelectorAll('.vmg-footer-trust-copy')){
+   const title=node.querySelector('strong')?.textContent;
+   if(title)entries.push([title,contact,'registration credentials '+node.textContent,'guides',node.querySelector('span')?.textContent]);
+  }
+ }).catch(()=>{});
+ let countries=[];
+ const geography=import('./vmg-network-data.js').then(m=>{countries=m.default}).catch(()=>{});
+ let expanded=false,view='',products=[],loaded=false,failed=false,limit=12,detail=null;
+ const section=name=>{area.append(el('h3','vmg-bot-section-title',name));const grid=el('div','vmg-bot-grid');area.append(grid);return grid};
+ function row(item){
+  const [label,target,,key,sub]=item;
+  const a=typeof target==='function'?button('','vb-row'):link('',target,'vb-row');
+  const txt=el('span','vb-label',label);if(sub)txt.append(el('small','',sub));
+  a.append(glyph(key),txt);
+  if(typeof target==='function')a.onclick=target;
+  else{
+   if(item===download)a.download=pdf.split('/').pop();
+   if(item===preview||/^https:/.test(target)){a.target='_blank';a.rel='noopener noreferrer'}
+   a.addEventListener('click',close);
+  }
+  return a;
+ }
+ function subpage(title){
+  view=title;area.replaceChildren();area.scrollTop=0;
+  const back=button('‹ Back','vmg-bot-back');back.onclick=()=>{view='';render();input.focus()};
+  area.append(back,el('h3','vmg-bot-section-title',title));back.focus();
+ }
+ function industries(){
+  subpage('Browse Industries');const grid=section('');
+  for(const i of core.industryList()){
+   const a=link('',core.industryURL(i.slug),'vmg-bot-option');a.append(art(i.image),el('span','',i.name));a.onclick=close;grid.append(a);
+  }
+  if(!grid.children.length)area.append(row(catalogue));
+ }
+ function tracking(){
+  subpage('Track Shipment');
+  area.append(el('p','','Shipment tracking is coming soon. For an update, share your BL, container or CTO number with the VMG desk.'),row(whatsapp),row(desk));
+ }
  const recentKey='vmg-bot-recent-product';
  function recent(){try{return sessionStorage.getItem(recentKey)}catch(_){return ''}}
+ function welcome(){
+  const home=el('div','vb-home'),title=el('div','vb-title','How can we help');title.append(el('span','','?'));
+  const port=el('div','vb-port');port.setAttribute('aria-hidden','true');
+  home.append(title,el('p','','Search by material, grade or industry.'),port);
+  const contacts=el('div','vb-contacts');contacts.append(...[whatsapp,callback,desk].map(row));
+  const toggle=button('More options','vb-toggle'),list=el('div','vb-more');
+  toggle.append(glyph('more'));list.id='vb-links';toggle.setAttribute('aria-controls',list.id);
+  list.append(...[guides,industryLink,download,track].map(row));
+  function sync(){toggle.setAttribute('aria-expanded',expanded);list.hidden=!expanded;home.classList.toggle('expanded',expanded)}
+  toggle.onclick=()=>{expanded=!expanded;sync();if(expanded)requestAnimationFrame(()=>area.scrollTop=area.scrollHeight)};
+  sync();home.append(row(catalogue),row(quote),row(offer),contacts,toggle,list);
+  const last=recent();
+  if(last){const r=button('Resume search · '+last,'vmg-bot-recent');r.onclick=()=>{input.value=last;render()};home.append(r)}
+  area.append(home);
+ }
  function actions(p,s,full=false){const row=el('div','vmg-bot-product-actions'),api=window.VMGProductActions;
  const q=link('Get Quote',api?.quoteURL(p,s)||('/contact-us/?type=quotation&material='+encodeURIComponent(s.name)+'&category='+encodeURIComponent(p.name)+'&division='+encodeURIComponent(p.division)+'#contact-form'),'vmg-bot-quote');q.onclick=close;
  const w=button('WhatsApp','vmg-bot-wa');w.onclick=()=>{close();if(window.VMGProductActions)window.VMGProductActions.openWhatsApp(p,s,launcher);else location.assign(wa)};
@@ -39,15 +129,44 @@ export function mountBotSearch(menu,close,launcher){
  function product(p,s){const card=el('article','vmg-bot-product'),a=link('',core.materialURL(p,s),'vmg-bot-product-name');const image=window.VMGProductActions?.picture(p,s)||art(s.image||p.icon);image.alt='';a.append(image,el('strong',null,s.name));a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();detail={p,s};render();area.scrollTop=0};card.append(a,actions(p,s));return card}
  function render(){const q=input.value.trim(),norm=core.normalize(q);area.replaceChildren();
  if(detail){const {p,s}=detail,back=button('‹ Back to results','vmg-bot-back');back.onclick=()=>{detail=null;render()};const d=el('article','vmg-bot-product-detail');d.append(window.VMGProductActions?.picture(p,s)||art(s.image||p.icon),el('h3',null,s.name),el('p',null,p.name));if(s.specification)d.append(el('p',null,s.specification));d.append(actions(p,s,true));area.append(back,d);return}
- if(!norm){area.append(el('p','vmg-bot-intro','Find materials and trade information from VMG.'));const last=recent();if(last){const r=button('Resume product search: '+last+' ›','vmg-bot-recent');r.onclick=()=>{input.value=last;render()};area.append(r)}const grid=section('Quick options');opts.slice(0,6).forEach(o=>grid.append(action(o)));const more=section('Explore by industry');if(loaded)core.industryList().forEach(i=>more.append(action([i.name,core.industryURL(i.slug),'',i.image])));else more.append(el('p',null,failed?'Catalogue unavailable. Try Products.':'Loading industries…'));const resources=section('More VMG resources');opts.slice(6).forEach(o=>resources.append(action(o)));return}
- let found=opts.filter(o=>norm.split(' ').some(t=>t.length>=3&&core.normalize(o[0]+' '+o[2]).includes(t)));
- if(found.length){const grid=section('Suggested actions');found.forEach(o=>grid.append(action(o)))}
- if(!loaded){area.append(el('p','vmg-bot-intro',failed?'Catalogue unavailable. Use Products to browse.':'Searching catalogue…'));return}
- const industry=core.industryList().find(i=>core.rank(i.name,q)<=2||(i.slug==='foundries'&&/^foundr(?:y|ies)(?: industry)?$/.test(norm)));
- const matches=(industry?core.filterIndustry(products,industry.slug):products).flatMap(p=>p.subproducts.map(s=>({p,s,rank:industry?Math.min(99,core.materialRank(p,s,q)):core.materialRank(p,s,q)}))).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank);
- if(matches.length){if(q.length<=40&&!/@|https?:|\d{8}/.test(q))try{sessionStorage.setItem(recentKey,q)}catch(_){}const grid=section(industry?industry.name+' materials · '+matches.length:'Matching products · '+matches.length);matches.slice(0,limit).forEach(({p,s})=>grid.append(product(p,s)));if(matches.length>limit){const b=button('Show more products','vmg-bot-recent');b.onclick=()=>{limit+=12;const y=area.scrollTop;render();area.scrollTop=y};area.append(b)}}
- else if(!found.length){area.append(el('p','vmg-bot-intro','No matching results. Try a material name, grade or industry.'));area.append(action(opts[0]),action(opts[4]))}
+ if(!norm){welcome();return}
+ const words=norm.split(' ').filter(w=>!['i','a','the','to','me','my','you','how','can','is','of','for','please','want','need','show','get','your','vmg','and','ka','ki','ko','hai','mujhe','karna','do','where','what','find','in','on','us'].includes(w));
+ const tokens=words.length?words:[norm];
+ const score=item=>{
+  const name=core.normalize(item[0]),keys=core.normalize(item[2]).split(' ');
+  if(name===norm)return 100;
+  return tokens.reduce((sum,w)=>sum+(keys.includes(w)?10:name.split(' ').includes(w)?8:w.length>=3&&keys.some(k=>k.startsWith(w))?4:w.length>=2&&name.split(' ').some(k=>k.startsWith(w))?3:0),0);
+ };
+ let found=entries.filter(score).sort((a,b)=>score(b)-score(a));
+ const country=countries.find(c=>norm===core.normalize(c.name)||tokens.some(w=>w.length>=3&&core.normalize(c.name).startsWith(w)));
+ if(country)found.unshift([country.name+' · Global Network',network[1],'','industry']);
+ const intents=/^(price|pricing|prices|bhav|bhaav|rate|quote|quotation|buy|buying|purchase|sell|selling|offer|supplier|chahiye|kharidna|bechna|bechni|whatsapp|industry|products?|materials?|grades?)$/;
+ const term=tokens.filter(w=>!intents.test(w)).join(' ')||norm;
+ const industry=core.industryList().find(i=>core.rank(i.name,term)<=2||(i.slug==='foundries'&&/^foundr(y|ies)$/.test(term)));
+ function lookup(query){
+  return (industry?core.filterIndustry(products,industry.slug):products).flatMap(p=>p.subproducts.map(s=>({p,s,rank:industry?Math.min(99,core.materialRank(p,s,query)):core.materialRank(p,s,query)}))).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank);
  }
- input.addEventListener('input',()=>{detail=null;limit=12;render();area.scrollTop=0});form.addEventListener('submit',e=>{e.preventDefault();input.blur()});
- render();core.loadProducts().then(p=>{products=p;loaded=true;render()}).catch(()=>{failed=true;render()});
+ let matches=lookup(term);
+ if(!matches.length&&loaded){
+  const correction=core.suggest(products,term);
+  if(correction){matches=lookup(correction);area.append(el('p','','Results for “'+correction+'”'))}
+ }
+ if(!found.length&&!matches.length&&norm.length>=4){
+  const similar=(a,b)=>Math.abs(a.length-b.length)<=1&&[...a].some((_,i)=>a.slice(0,i)+a.slice(i+1)===b.slice(0,i)+b.slice(i+(a.length===b.length?1:0))||a.slice(0,i)+a[i+1]+a[i]+a.slice(i+2)===b);
+  found=entries.filter(e=>core.normalize(e[0]+' '+e[2]).split(' ').some(w=>similar(w,norm)||similar(norm,w)));
+ }
+ if(found.length){area.append(el('h3','vmg-bot-section-title','Suggested actions'));found.slice(0,6).forEach(item=>area.append(row(item)))}
+ if(!loaded){area.append(el('p','',failed?'Catalogue unavailable. Try Find a Product.':'Searching catalogue…'));return}
+ if(matches.length){
+  if(term.length>=3&&term.length<=40&&!/@|https?:|\d{8}/.test(q))try{sessionStorage.setItem(recentKey,term)}catch(_){}
+  const grid=section((industry?industry.name+' materials':'Matching products')+' · '+matches.length);
+  matches.slice(0,limit).forEach(({p,s})=>grid.append(product(p,s)));
+  if(matches.length>limit){const b=button('Show more products','vmg-bot-recent');b.onclick=()=>{limit+=12;const y=area.scrollTop;render();area.scrollTop=y};area.append(b)}
+ }else if(!found.length){area.append(el('p','','No matches. Try a grade, an industry or a contact name.'),row(catalogue),row(desk))}
+ }
+ input.addEventListener('input',()=>{detail=null;view='';limit=12;render();area.scrollTop=0});
+ form.addEventListener('submit',e=>{e.preventDefault();if(!input.value.trim()){input.focus();return}input.blur();area.scrollTop=0;area.querySelector('a,button')?.focus()});
+ render();
+ core.loadProducts().then(p=>{products=p;loaded=true;if(view==='Browse Industries')industries();else if(!view&&input.value)render()}).catch(()=>{failed=true;if(!view)render()});
+ Promise.allSettled([directory,geography]).then(()=>{if(input.value&&!view&&!detail)render()});
 }
