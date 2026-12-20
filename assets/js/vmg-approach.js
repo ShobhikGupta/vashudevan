@@ -7,6 +7,26 @@ document.querySelectorAll('[data-vmg-markets]').forEach(g=>{g.replaceChildren(..
 document.querySelectorAll('.vmg-approach-visual>img').forEach(img=>{const hide=()=>{img.hidden=true};img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide()});
 document.querySelectorAll('[data-vmg-approach]').forEach(root=>{
 const tabs=[...root.querySelectorAll('[role=tab]')], panels=[...root.querySelectorAll('[role=tabpanel]')];let active=0,start=null,animation,timer=0,visible=false,paused=false,interactionUntil=0;
+// Temporarily clear only floating items that would cover an interactive control.
+const controls = root.querySelectorAll('.vmg-approach-controls, .vmg-globe-controls, .vmg-approach-panel a, [data-mobile-detail], .vmg-approach-tabs');
+let checkFrame = 0;
+function checkFloatingItems(){
+  if(checkFrame) return;
+  checkFrame = requestAnimationFrame(()=>{
+    checkFrame = 0;
+    const boxes = [...controls].filter(el=>!el.closest('[hidden]')).map(el=>el.getBoundingClientRect()).filter(b=>b.width && b.height);
+    document.querySelectorAll('#vmg-help .vmg-help-trigger, #vmg-help .vmg-bot-greeting, #back-to-top').forEach(el=>{
+      const b=el.getBoundingClientRect();
+      const conflict=boxes.some(c=>c.bottom>b.top-4 && c.top<b.bottom+4 && c.left<b.right && c.right>b.left);
+      el.classList.toggle('vmg-control-conflict', conflict && !el.matches(':focus-within,[aria-expanded=true]'));
+    });
+  });
+}
+window.addEventListener('scroll',checkFloatingItems,{passive:true});
+window.addEventListener('resize',checkFloatingItems);
+document.addEventListener('vmg:approach-change',checkFloatingItems);
+root.addEventListener('animationend',checkFloatingItems);
+window.addEventListener('load',checkFloatingItems);
 const auto=root.querySelector("[data-auto]");
 function schedule(){clearTimeout(timer);if(reduced.matches||paused||!visible||document.hidden||document.querySelector('.vmg-approach-detail-dialog[open]'))return;timer=setTimeout(()=>{if(Date.now()<interactionUntil||root.querySelector("[data-vmg-globe] select:focus")){schedule();return}show(active+1);},4000)}
 function manual(n,focus=false){interactionUntil=Date.now()+6500;show(n,focus)}
