@@ -740,43 +740,17 @@
     strip.dataset.statsReady='true';
     const items=Array.from(strip.querySelectorAll('[data-stat-value]'));
     const format=new Intl.NumberFormat('en-US');
-    const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    let frame=0,inside=false,ready=false;
-    function render(progress,final){
+    function initialize(){
       for(const item of items){
         const value=Number(item.dataset.statValue);
         const display=item.querySelector('.home-stat-number');
         if(!Number.isFinite(value)||!display)continue;
-        display.textContent=format.format(Math.floor(value*progress))+(final?'+':'');
-        if(final)item.setAttribute('aria-label',format.format(value)+'+ '+item.querySelector('.home-stat-label').textContent);
+        const formatted=format.format(value)+'+';
+        display.textContent=formatted;
+        const accessible=item.querySelector('.home-stat-accessible');
+        if(accessible)accessible.textContent=formatted;
       }
     }
-    function cancel(){if(frame)cancelAnimationFrame(frame);frame=0;}
-    function run(){
-      cancel();
-      if(motion.matches||document.hidden){render(1,true);return;}
-      render(0,false);
-      const start=performance.now();
-      function tick(now){
-        const t=Math.min(1,(now-start)/1600);
-        render(1-Math.pow(1-t,3),t===1);
-        frame=t<1?requestAnimationFrame(tick):0;
-      }
-      frame=requestAnimationFrame(tick);
-    }
-    function initialize(){
-      ready=true;render(1,true);
-      if(!('IntersectionObserver' in window))return;
-      const observer=new IntersectionObserver(entries=>{
-        for(const entry of entries){
-          if(!entry.isIntersecting){inside=false;cancel();render(1,true);}
-          else if(!inside&&entry.intersectionRatio>=.35){inside=true;run();}
-        }
-      },{threshold:[0,.35]});
-      observer.observe(strip);
-    }
-    motion.addEventListener?.('change',()=>{cancel();render(1,true);});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();render(1,true);}});
     const product=items.find(item=>item.dataset.statSource==='catalogue');
     if(product&&window.VMGSearchCore){
       window.VMGSearchCore.loadProducts().then(products=>{

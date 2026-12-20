@@ -176,7 +176,7 @@
     // A pointer-following highlight only on precise pointing devices.
     wordmark.addEventListener('pointermove',function(event){
       if(event.pointerType!=='mouse' || !window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
-      var text=wordmark.querySelector(window.matchMedia('(max-width:720px)').matches?'.vmg-footer-wordmark-short':'.vmg-footer-wordmark-full');
+      var text=wordmark.querySelector('.vmg-footer-wordmark-full');
       var rect=text.getBoundingClientRect();
       if(rect.width)text.style.setProperty('--vmg-wordmark-light',Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))+'%');
       if(rect.height)text.style.setProperty('--vmg-wordmark-light-y',Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))+'%');

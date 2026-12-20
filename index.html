@@ -145,9 +145,9 @@
 <link rel="stylesheet" href="/assets/css/vmg-header-consistency.css?v=20261206-shell2">
 <link rel="stylesheet" href="/assets/css/vmg-header-first-paint.css?v=20261206-shell2">
 <script defer src="/assets/js/vmg-header-desk.js?v=20261220-review3" data-vmg-header-desk-js="true"></script>
-<script defer src="/assets/js/vmg-feedback.js?v=20261210-turnstile" data-vmg-feedback-script="true"></script>
+<script defer src="/assets/js/vmg-feedback.js?v=20261220-grid7" data-vmg-feedback-script="true"></script>
     <script defer src="/assets/js/vmg-market-ticker.js?v=20261209-ticker-categories1"></script>
-<link rel="stylesheet" href="/assets/css/vmg-approach.css?v=20261220-grid6" data-vmg-approach-style><script type="module" src="/assets/js/vmg-approach.js?v=20261220-grid6"></script></head>
+<link rel="stylesheet" href="/assets/css/vmg-approach.css?v=20261220-grid7" data-vmg-approach-style><script type="module" src="/assets/js/vmg-approach.js?v=20261220-grid7"></script></head>
   <body class="home-view">
     <div class="vmg-home-intro" data-vmg-intro-shell="static">
       <img class="vmg-home-intro-poster" src="/assets/img/vmg-home-intro-poster.webp?v=20260916a" alt="" aria-hidden="true" loading="eager" decoding="sync" fetchpriority="high">
@@ -330,19 +330,17 @@
       <section class="home-section home-products" aria-labelledby="home-products-title">
         <div class="container home-container">
           <div class="home-section-heading home-reveal"><p class="section-eyebrow">PRODUCT DIRECTORY</p><h2 id="home-products-title">Explore Metals &amp; Minerals</h2><p>Discover materials by category or industry.</p></div>
-          <div class="vmg-home-product-tabs" role="tablist" aria-label="Explore metals and minerals"><button type="button" id="vmg-home-categories-tab" role="tab" aria-controls="vmg-home-category-panel" aria-selected="true">Material Categories</button><button type="button" id="vmg-home-industries-tab" role="tab" aria-controls="vmg-home-industries-panel" aria-selected="false" tabindex="-1">By Industry</button></div>
-          <div class="home-products-grid" id="vmg-home-category-panel" role="tabpanel" aria-labelledby="vmg-home-categories-tab">
+          <div class="home-products-grid" id="vmg-home-category-panel" aria-label="Material categories">
             <article class="home-product-tile home-reveal"><a href="/products/aluminium/" aria-label="View Aluminium category"><figure><img src="/assets/img/products/aluminum/old_sheet_taint_tabor.jpg" alt="Aluminium recyclable metal" referrerpolicy="no-referrer"><figcaption>ALUMINIUM</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
             <article class="home-product-tile home-reveal" data-reveal-delay="80"><a href="/products/copper/" aria-label="View Copper category"><figure><img src="/assets/img/products/copper/copper-bare-bright-wire.jpg" alt="Copper recyclable metal" referrerpolicy="no-referrer"><figcaption>COPPER</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
             <article class="home-product-tile home-reveal" data-reveal-delay="160"><a href="/products/brass/" aria-label="View Brass category"><figure><img src="/assets/img/products/BRASS/yellow_brass_honey.jpg" alt="Brass recyclable metal" referrerpolicy="no-referrer"><figcaption>BRASS</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
             <article class="home-product-tile home-reveal" data-reveal-delay="240"><a href="/products/zinc/" aria-label="View Zinc category"><figure><img src="/assets/img/products/Zinc/zinc_die_cast_saves.jpg" alt="Zinc recyclable metal" referrerpolicy="no-referrer"><figcaption>ZINC</figcaption></figure><span class="product-card-cta"><span class="product-card-cta-label">View Category</span><span class="product-card-cta-arrow" aria-hidden="true">→</span></span></a></article>
           </div>
-          <div id="vmg-home-industries-panel" role="tabpanel" aria-labelledby="vmg-home-industries-tab" hidden></div>
           <div class="home-products-cta home-reveal"><a class="vmg-precision vmg-precision--navy" href="/products/?view=catalogue"><span>Explore All Products</span><span class="vmg-precision-icon" aria-hidden="true">↗</span></a></div>
         </div>
       </section>
 
-      <section class="home-section home-products vmg-mobile-industries" aria-labelledby="vmg-mobile-industries-title" hidden><div class="container home-container"><div class="home-section-heading"><h2 id="vmg-mobile-industries-title">Industries We Serve</h2></div><div data-mobile-industries-host></div></div></section>
+      <section class="home-section home-products vmg-industries-section" aria-labelledby="vmg-mobile-industries-title"><div class="container home-container"><div class="home-section-heading"><h2 id="vmg-mobile-industries-title">Industries We Serve</h2></div><div id="vmg-home-industries-panel" aria-label="Industries We Serve"></div></div></section>
       <section class="home-section home-trade-desk" aria-labelledby="work-with-vmg-title">
         <div class="container home-container">
           <div class="home-section-heading home-section-heading--light home-reveal">
@@ -451,11 +449,11 @@
   </div>
 </footer>
 
-    <script src="/assets/js/config.js?v=20261220-grid6"></script>
-    <script src="/assets/js/main.js?v=20261220-home-mobile2"></script>
+    <script src="/assets/js/config.js?v=20261220-grid7"></script>
+    <script src="/assets/js/main.js?v=20261220-grid7"></script>
     <script src="/assets/js/products.render.simple.js"></script>
 
     
-    <script src="/assets/js/vmg-mobile-search.js?v=20261220-bot4" defer></script>
+    <script src="/assets/js/vmg-mobile-search.js?v=20261220-grid7" defer></script>
 </body>
   </html>

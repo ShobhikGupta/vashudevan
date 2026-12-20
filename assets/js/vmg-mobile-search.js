@@ -15,19 +15,15 @@
   var popularIds=['foundry-grade-sand','china-clay-kutch','bare-bright-wire-barley','1-copper-berry-candy','6063-extrusions-toto','used-beverage-cans-taldon-ubc','ec-wire-talon','yellow-brass-honey','hms-1-2','304-solids-sabot','316-solids','zorba'];
   var popularLabels=['Foundry Sand','China Clay','Bare Bright','Copper Berry','6063 Extrusions','UBC','EC Wire','Yellow Brass','HMS 1 & 2','304 Solids','316 Solids','ZORBA'];
   function popularRow(products){var row=el('div','vmg-popular-row');row.setAttribute('aria-label','Popular Products');popularIds.forEach(function(id,i){products.forEach(function(p){var sub=p.subproducts.find(function(x){return x.slug===id;});if(!sub)return;var a=el('a','vmg-popular-item');a.href=urlFor(p,sub);a.title=sub.name;var img=el('img');img.src=sub.image;img.alt='';img.loading='lazy';a.append(img,el('span',null,popularLabels[i]));row.appendChild(a);});});return row;}
-  // Both homepage tabs share this catalogue-backed carousel. Search keeps its own existing compact presentation.
+  // Both homepage sections share this catalogue-backed carousel. Search keeps its own existing compact presentation.
   function homeTabs(){
-    const cats=document.getElementById('vmg-home-categories-tab'),pop=document.getElementById('vmg-home-industries-tab');
     const cp=document.getElementById('vmg-home-category-panel'),pp=document.getElementById('vmg-home-industries-panel');
-    if(!cats||!pop||!cp||!pp||cp.dataset.carouselReady)return;
+    if(!cp||!pp||cp.dataset.carouselReady)return;
     cp.dataset.carouselReady='true';
     const section=cp.closest('.home-products'),motion=matchMedia('(prefers-reduced-motion: reduce)');
-    let active=cp,visible=false,paused=false,hovered=false,interacting=false,focusInside=false,timer=0,resumeTimer=0,products=null,loading=null;
+    let visible=false,paused=false,hovered=false,interacting=false,focusInside=false,timer=0,resumeTimer=0,products=null,loading=null;
     const views=new Map();
-    const mobile=matchMedia('(max-width:768px)'),host=document.querySelector('[data-mobile-industries-host]'),industrySection=host?.closest('section'),desktopParent=pp.parentElement,desktopNext=pp.nextElementSibling;
-    let desktopIndustry=false;
-    function layout(){if(!host)return;if(mobile.matches){industrySection.hidden=false;host.append(pp);pp.removeAttribute('role');pp.removeAttribute('aria-labelledby');pp.setAttribute('aria-label','Industries We Serve');select(false,false);pp.hidden=false;section.classList.add('vmg-mobile-separated');}else{desktopParent.insertBefore(pp,desktopNext);pp.setAttribute('role','tabpanel');pp.setAttribute('aria-labelledby',pop.id);pp.removeAttribute('aria-label');industrySection.hidden=true;section.classList.remove('vmg-mobile-separated');select(desktopIndustry,false);}requestAnimationFrame(()=>{prepare(views.get(cp));prepare(views.get(pp))});}
-    mobile.addEventListener('change',layout);
+    const industrySection=pp.closest('section');
     const title=p=>p.slug==='aluminum'?'Aluminium':p.name===p.name.toUpperCase()?p.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):p.name;
     function card(p,sub,industry){
       if(industry){
@@ -47,7 +43,7 @@
     }
     function stop(){clearTimeout(timer);timer=0;}
     function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
-    function schedule(){stop();const list=(mobile.matches?[views.get(cp),views.get(pp)]:[views.get(active)]).filter(v=>v?.ready&&v.scrollable);if(eligible()&&list.length&&!Array.from(views.values()).some(v=>v.dragging))timer=setTimeout(()=>{list.forEach(v=>step(v,1));schedule();},1600);}
+    function schedule(){stop();const list=[views.get(cp),views.get(pp)].filter(v=>v?.ready&&v.scrollable);if(eligible()&&list.length&&!Array.from(views.values()).some(v=>v.dragging))timer=setTimeout(()=>{list.forEach(v=>step(v,1));schedule();},1600);}
     function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},2200);}
     // A short presentation-only buffer at each end lets the strip move in
     // either direction across its seam. The canonical catalogue is unchanged.
@@ -175,25 +171,19 @@
         build(cp,products.map(p=>[p,null]));
         const industries=core.industryList?.()||[];
         build(pp,industries.map(industry=>[null,null,industry]));schedule();
-      }).catch(()=>{loading=null;const retry=el('button','vmg-home-carousel-retry','Retry loading catalogue');retry.type='button';retry.onclick=()=>{retry.remove();load();};active.append(retry);});
+      }).catch(()=>{loading=null;const retry=el('button','vmg-home-carousel-retry','Retry loading catalogue');retry.type='button';retry.onclick=()=>{retry.remove();load();};cp.append(retry);});
       return loading;
     }
-    function select(isPop,remember=true){
-      active=isPop?pp:cp;cats.setAttribute('aria-selected',String(!isPop));pop.setAttribute('aria-selected',String(isPop));
-      cats.tabIndex=isPop?-1:0;pop.tabIndex=isPop?0:-1;cp.hidden=isPop;pp.hidden=mobile.matches&&host?false:!isPop;
-      if(remember){desktopIndustry=isPop;try{sessionStorage.setItem('vmg-home-product-tab',isPop?'industries':'categories');}catch(_){}}
-      if(products){requestAnimationFrame(()=>prepare(views.get(active)));schedule();}else load();
+    for(const area of [section,industrySection]){
+      area.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest('.vmg-home-carousel-track .home-product-tile')){hovered=true;stop();}});
+      area.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hovered&&!e.relatedTarget?.closest?.('.vmg-home-carousel-track .home-product-tile')){hovered=false;schedule();}});
+      area.addEventListener('focusin',()=>{focusInside=!!area.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
+      area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget)){focusInside=false;schedule();}});
     }
-    cats.onclick=()=>select(false);pop.onclick=()=>select(true);
-    [cats,pop].forEach(b=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?false:e.key==='End'?true:b===cats;select(next);(next?pop:cats).focus();}));
-    section.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&e.target.closest('.vmg-home-carousel-track .home-product-tile')){hovered=true;stop();}});
-    section.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hovered&&!e.relatedTarget?.closest?.('.vmg-home-carousel-track .home-product-tile')){hovered=false;schedule();}});
-    section.addEventListener('focusin',()=>{focusInside=!!section.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
-    section.addEventListener('focusout',e=>{if(!section.contains(e.relatedTarget)){focusInside=false;schedule();}});
     document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);
-    if('IntersectionObserver'in window){const states=new Map();const observer=new IntersectionObserver(entries=>{entries.forEach(e=>states.set(e.target,e.isIntersecting&&e.intersectionRatio>=.25));visible=!!states.get(section)||(mobile.matches&&!!states.get(industrySection));schedule();},{threshold:[0,.25]});observer.observe(section);if(industrySection)observer.observe(industrySection);}else visible=true;
+    if('IntersectionObserver'in window){const states=new Map();const observer=new IntersectionObserver(entries=>{entries.forEach(e=>states.set(e.target,e.isIntersecting&&e.intersectionRatio>=.25));visible=!!states.get(section)||!!states.get(industrySection);schedule();},{threshold:[0,.25]});observer.observe(section);if(industrySection)observer.observe(industrySection);}else visible=true;
     // Keep static content usable until the canonical catalogue resolves.
-    try{desktopIndustry=sessionStorage.getItem('vmg-home-product-tab')==='industries';}catch(_){} layout();if(!host)select(desktopIndustry);
+    load();
   }
   function highlight(node,value,query){core.highlight(node,value,query);}
   var quick=['Silica Sand','China Clay','UBC','6063','HMS 1 & 2','Copper Berry','304 Solids','316 Solids','ZORBA','ZURIK'];
