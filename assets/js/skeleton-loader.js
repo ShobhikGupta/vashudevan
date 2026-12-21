@@ -17,6 +17,39 @@
   var maximumVisible = reducedMotion ? 450 : 1400;
   var navigationStart = (window.performance && window.performance.timeOrigin) || Date.now();
   var hidden = false;
+  // Reveal the page immediately when ready; a brief indicator appears only during a real wait.
+  var pageIndicatorTimer, pageIndicatorHideTimer, pageIndicator;
+  var indicatorDone = false;
+  function dismissPageIndicator() {
+    indicatorDone = true;
+    window.clearTimeout(pageIndicatorTimer);
+    window.clearTimeout(pageIndicatorHideTimer);
+    if (pageIndicator) { pageIndicator.remove(); pageIndicator = null; }
+  }
+  if (document.readyState !== 'complete') {
+    pageIndicatorTimer = window.setTimeout(function () {
+      if (indicatorDone || hidden || document.readyState === 'complete') return;
+      pageIndicator = document.createElement('div');
+      pageIndicator.className = 'vmg-page-indicator';
+      pageIndicator.setAttribute('role', 'status');
+      pageIndicator.setAttribute('aria-label', 'Loading page');
+      var indicatorImage = document.createElement('img');
+      indicatorImage.src = '/assets/img/recycling-loader.gif';
+      indicatorImage.alt = '';
+      pageIndicator.appendChild(indicatorImage);
+      var stillSymbol = document.createElement('span');
+      stillSymbol.setAttribute('aria-hidden', 'true');
+      stillSymbol.textContent = '♻';
+      pageIndicator.appendChild(stillSymbol);
+      body.appendChild(pageIndicator);
+      pageIndicatorHideTimer = window.setTimeout(dismissPageIndicator, 650);
+    }, 150);
+    window.addEventListener('load', dismissPageIndicator, { once: true });
+  }
+  var loaderStyle = document.createElement('style');
+  loaderStyle.textContent = '.vmg-page-indicator{position:fixed;inset:0;z-index:2147483000;background:white;display:grid;place-items:center;pointer-events:none}.vmg-page-indicator img{width:80px;height:60px;object-fit:contain}.vmg-page-indicator span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator img{display:none}.vmg-page-indicator span{display:block;color:#399b78;font-size:38px}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
+  document.head.appendChild(loaderStyle);
+
 
   function elapsed() {
     return Math.max(0, Date.now() - navigationStart);
@@ -34,6 +67,7 @@
   function hideLoader() {
     if (hidden) return;
     hidden = true;
+    dismissPageIndicator();
     body.classList.add('vmg-loader-hidden');
     body.classList.remove('vmg-loader-active');
     document.dispatchEvent(new CustomEvent('vmg:loader-hidden'));
