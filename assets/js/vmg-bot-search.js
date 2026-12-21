@@ -165,7 +165,7 @@ export function mountBotSearch(menu,close,launcher){
   found=entries.filter(e=>core.normalize(e[0]+' '+e[2]).split(' ').some(w=>similar(w,norm)||similar(norm,w)));
  }
  if(found.length){area.append(el('h3','vmg-bot-section-title','Suggested actions'));found.slice(0,6).forEach(item=>area.append(row(item)))}
- if(!loaded){area.append(el('p','',failed?'Catalogue unavailable. Try Find a Product.':'Searching catalogue…'));return}
+ if(!loaded){if(failed){area.append(el('p','','Catalogue unavailable. Try Find a Product.'));return}const status=el('div','vmg-bot-loading-grid');status.setAttribute('role','status');status.setAttribute('aria-label','Searching catalogue');status.append(el('div','vmg-bot-loading-card'),el('div','vmg-bot-loading-card'));area.append(status);return}
  if(matches.length){
   if(term.length>=3&&term.length<=40&&!/@|https?:|\d{8}/.test(q))try{sessionStorage.setItem(recentKey,term)}catch(_){}
   const grid=section((industry?industry.name+' materials':'Matching products')+' · '+matches.length);

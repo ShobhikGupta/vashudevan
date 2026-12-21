@@ -605,7 +605,7 @@
       syncModal();
       if (restore) requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
     };
-    import('/assets/js/vmg-bot-search.js?v=20261220-desk3').then(({mountBotSearch})=>{
+    import('/assets/js/vmg-bot-search.js?v=20261221-loading2').then(({mountBotSearch})=>{
       mountBotSearch(menu,()=>{actionClosing=true;closeHelp(false);},trigger);
     }).catch(err=>console.warn('VMG Bot search',err));
     listen(menu,'keydown',e=>{

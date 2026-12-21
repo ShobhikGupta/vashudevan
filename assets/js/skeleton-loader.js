@@ -14,7 +14,7 @@
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var minimumVisible = reducedMotion ? 80 : 250;
-  var maximumVisible = reducedMotion ? 450 : 1400;
+  var maximumVisible = reducedMotion ? 450 : 2000;
   // Start the timeout when this controller becomes available, even on slow networks.
   var navigationStart = Date.now();
   var hidden = false;
@@ -48,12 +48,12 @@
       stillSymbol.textContent = '♻';
       pageIndicator.appendChild(stillSymbol);
       body.appendChild(pageIndicator);
-      pageIndicatorHideTimer = window.setTimeout(dismissPageIndicator, 650);
+      pageIndicatorHideTimer = window.setTimeout(dismissPageIndicator, 1300);
     }, 150);
     window.addEventListener('load', dismissPageIndicator, { once: true });
   }
   var loaderStyle = document.createElement('style');
-  loaderStyle.textContent = '.vmg-page-indicator{position:fixed;inset:0;z-index:2147483000;background:white;display:grid;place-items:center;pointer-events:none}.vmg-page-indicator img{display:none;width:80px;height:60px;object-fit:contain}.vmg-page-indicator span{display:block;color:#399b78;font-size:38px}.vmg-page-indicator.has-image img{display:block}.vmg-page-indicator.has-image span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator.has-image img{display:none}.vmg-page-indicator.has-image span{display:block}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
+  loaderStyle.textContent = '.vmg-page-indicator{position:fixed;inset:0;z-index:2147483000;background:white;display:grid;place-items:center;pointer-events:none}.vmg-page-indicator img{display:none;width:80px;height:60px;object-fit:contain}.vmg-page-indicator span{display:block;color:#399b78;font-size:38px}.vmg-page-indicator.has-image img{display:block}.vmg-page-indicator.has-image span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}.vmg-bot-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.vmg-bot-loading-card{height:120px;border-radius:12px;background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%);background-size:220% 100%;animation:vmgImageShimmer 1.35s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.vmg-bot-loading-card{animation:none}}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator.has-image img{display:none}.vmg-page-indicator.has-image span{display:block}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
   document.head.appendChild(loaderStyle);
 
 
