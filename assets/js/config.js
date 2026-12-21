@@ -144,7 +144,7 @@ window.VMGSearchCore=(function coreFactory(){
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261220-desk5', 'data-vmg-chatbot-styles');
   if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-grid7'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
-  loadScript('/assets/js/skeleton-loader.js?v=20261221-recycle3', 'data-vmg-skeleton-loader-script');
+  loadScript('/assets/js/skeleton-loader.js?v=20261221-recycle4', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261220-grid7', 'data-vmg-feedback-script');
   loadScript('/assets/js/vmg-help.js?v=20261220-bot4', 'data-vmg-help-script');
   loadScript('/assets/js/vmg-chatbot-controller.js?v=20261221-loading2', 'data-vmg-chatbot-controller-script');
