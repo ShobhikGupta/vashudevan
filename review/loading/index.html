@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VMG loading animation review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#0c1d30;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;padding:24px 18px 40px;margin:auto}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em;margin:5px 0}p{margin:7px 0;color:#526476}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#a96e3f}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 12px}button,a.button{min-height:44px;border:1px solid #bdc9d2;background:white;border-radius:30px;padding:10px 18px;color:#12243a;font:inherit;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}button[aria-pressed=true],button.primary{color:white;background:#0c1d30;border-color:#0c1d30}button.primary{background:#a96e3f;border-color:#a96e3f}.hint{font-size:13px}#holder{width:100%;overflow:hidden;position:relative;border-radius:12px;background:white;box-shadow:0 10px 30px #10203324;border:1px solid #d5dce2}#scaled{position:absolute;left:0;top:0;transform-origin:top left}iframe{display:block;width:100%;height:100%;border:0;background:#fff}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:white;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;pointer-events:none}.overlay.on{opacity:1;visibility:visible}.overlay img{width:80px;height:60px;object-fit:contain}.note{font-size:13px;max-width:850px;margin-top:14px}button:focus-visible,a:focus-visible{outline:3px solid #cf9968;outline-offset:3px}@media(prefers-reduced-motion:reduce){.overlay{transition:none}}
+</style></head><body><main>
+<div class="eyebrow">VMG preview · loading review</div><h1>Review the recycling animation</h1>
+<p>This replay places the current recycling GIF over the actual VMG products preview.</p>
+<div class="controls"><button id="mobile" aria-pressed="true">Mobile</button><button id="desktop" aria-pressed="false">Desktop</button><button class="primary" id="replay">Replay animation</button><a class="button" href="/products/?view=catalogue">Open products page</a></div>
+<p class="hint" id="hint">Mobile view · 390 px wide. The replay is extended to 3 seconds for review.</p>
+<div id="holder"><div id="scaled"><iframe title="Actual VMG products preview" src="/products/?view=catalogue"></iframe><div class="overlay on" id="overlay"><img src="/assets/img/recycling-loader.gif" alt="Animated recycling symbol"></div></div></div>
+<p class="note">This is a visual replay, not a slow-network test. The real page decides when to show and hide its loader. Product content below is the actual Cloudflare preview. The MRAI GIF is included for preview review and its reuse permission has not been verified.</p>
+</main><script>
+const holder=document.querySelector('#holder'),scaled=document.querySelector('#scaled'),overlay=document.querySelector('#overlay'),mobile=document.querySelector('#mobile'),desktop=document.querySelector('#desktop');let size={w:390,h:844},timer;
+function fit(){const scale=Math.min(1,holder.clientWidth/size.w);scaled.style.width=size.w+'px';scaled.style.height=size.h+'px';scaled.style.transform='scale('+scale+')';holder.style.height=Math.round(size.h*scale)+'px';}
+function replay(){clearTimeout(timer);overlay.classList.add('on');timer=setTimeout(()=>overlay.classList.remove('on'),3000)}
+function choose(kind){const isMobile=kind==='mobile';size=isMobile?{w:390,h:844}:{w:1440,h:900};mobile.setAttribute('aria-pressed',String(isMobile));desktop.setAttribute('aria-pressed',String(!isMobile));document.querySelector('#hint').textContent=(isMobile?'Mobile view · 390 px':'Desktop view · 1440 px')+' wide. The replay is extended to 3 seconds for review.';fit();replay()}
+mobile.onclick=()=>choose('mobile');desktop.onclick=()=>choose('desktop');document.querySelector('#replay').onclick=replay;window.addEventListener('resize',fit);fit();replay();
+</script></body></html>
