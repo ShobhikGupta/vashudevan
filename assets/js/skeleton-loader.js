@@ -15,10 +15,11 @@
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var minimumVisible = reducedMotion ? 80 : 250;
   var maximumVisible = reducedMotion ? 450 : 1400;
-  var navigationStart = (window.performance && window.performance.timeOrigin) || Date.now();
+  // Start the timeout when this controller becomes available, even on slow networks.
+  var navigationStart = Date.now();
   var hidden = false;
   // Reveal the page immediately when ready; a brief indicator appears only during a real wait.
-  var pageIndicatorTimer, pageIndicatorHideTimer, pageIndicator;
+  var pageIndicatorTimer, pageIndicatorHideTimer, pageIndicator, indicatorImage;
   var indicatorDone = false;
   function dismissPageIndicator() {
     indicatorDone = true;
@@ -27,16 +28,21 @@
     if (pageIndicator) { pageIndicator.remove(); pageIndicator = null; }
   }
   if (document.readyState !== 'complete') {
+    // Start fetching before the delay so the animation is ready sooner.
+    indicatorImage = document.createElement('img');
+    indicatorImage.alt = '';
+    indicatorImage.addEventListener('load', function () {
+      if (pageIndicator) pageIndicator.classList.add('has-image');
+    });
+    indicatorImage.src = '/assets/img/recycling-loader.gif';
     pageIndicatorTimer = window.setTimeout(function () {
       if (indicatorDone || hidden || document.readyState === 'complete') return;
       pageIndicator = document.createElement('div');
       pageIndicator.className = 'vmg-page-indicator';
       pageIndicator.setAttribute('role', 'status');
       pageIndicator.setAttribute('aria-label', 'Loading page');
-      var indicatorImage = document.createElement('img');
-      indicatorImage.src = '/assets/img/recycling-loader.gif';
-      indicatorImage.alt = '';
       pageIndicator.appendChild(indicatorImage);
+      if (indicatorImage.complete && indicatorImage.naturalWidth) pageIndicator.classList.add('has-image');
       var stillSymbol = document.createElement('span');
       stillSymbol.setAttribute('aria-hidden', 'true');
       stillSymbol.textContent = '♻';
@@ -47,7 +53,7 @@
     window.addEventListener('load', dismissPageIndicator, { once: true });
   }
   var loaderStyle = document.createElement('style');
-  loaderStyle.textContent = '.vmg-page-indicator{position:fixed;inset:0;z-index:2147483000;background:white;display:grid;place-items:center;pointer-events:none}.vmg-page-indicator img{width:80px;height:60px;object-fit:contain}.vmg-page-indicator span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator img{display:none}.vmg-page-indicator span{display:block;color:#399b78;font-size:38px}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
+  loaderStyle.textContent = '.vmg-page-indicator{position:fixed;inset:0;z-index:2147483000;background:white;display:grid;place-items:center;pointer-events:none}.vmg-page-indicator img{display:none;width:80px;height:60px;object-fit:contain}.vmg-page-indicator span{display:block;color:#399b78;font-size:38px}.vmg-page-indicator.has-image img{display:block}.vmg-page-indicator.has-image span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator.has-image img{display:none}.vmg-page-indicator.has-image span{display:block}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
   document.head.appendChild(loaderStyle);
 
 
