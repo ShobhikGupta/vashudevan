@@ -14,7 +14,7 @@ html.vmg-preview-preloading::before {
   z-index: 2147483647;
   display: grid;
   place-items: center;
-  background: #fff url("/assets/img/recycling-loader.gif") center / 78px 78px no-repeat;
+  background: #fff url("/assets/img/recycling-loader.gif") center / 80px auto no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
