@@ -25,3 +25,43 @@ html.vmg-preview-preloading::before {
     font: 48px/1 system-ui, sans-serif;
   }
 }
+
+/* The trial starts before first paint. Only the mark waits, never the page. */
+html.vmg-preview-preloading.vmg-preview-preloading-trial::before {
+  animation: vmg-preview-mark 0s 200ms both;
+}
+@keyframes vmg-preview-mark {
+  from { background-image: none; color: transparent; }
+  to { }
+}
+
+html.vmg-preview-revealing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #fff;
+  pointer-events: none;
+  animation: vmg-preview-reveal 150ms ease-out both;
+}
+@keyframes vmg-preview-reveal { to { opacity: 0; } }
+
+.vmg-c2-image.vmg-photo-started:has(img.vmg-image-pending) {
+  position: relative;
+}
+.vmg-c2-image.vmg-photo-started:has(img.vmg-image-pending)::after {
+  content: "♻︎";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #58776b;
+  font: 24px/1 system-ui, sans-serif;
+  pointer-events: none;
+  animation: vmg-preview-photo-mark 0s 1s both;
+}
+@keyframes vmg-preview-photo-mark { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.vmg-preview-revealing::before { display: none; }
+}

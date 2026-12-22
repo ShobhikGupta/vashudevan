@@ -79,7 +79,17 @@ function picture(p, s) {
   return img;
 }
 function credit(s){if(!s.imageSource)return null;const a=link('Reference photo · '+s.imageCredit,s.imageSource,'vmg-c2-credit');a.target='_blank';a.rel='noopener noreferrer';a.title=s.imageLicense+' — source and licence';return a;}
-function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'),waButton(p,s));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
+const photoVisibilityObserver = location.hostname === 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev'
+  && location.pathname === '/products/' && 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('vmg-photo-started');
+        observer.unobserve(entry.target);
+      }
+    }) : null;
+
+function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));photoVisibilityObserver?.observe(imgLink);const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'),waButton(p,s));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
 function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');const caption=el('small','vmg-c2-category-caption',p.subproducts.length+' material'+(p.subproducts.length===1?'':'s'));caption.append(c2Icon('right'));copy.append(el('strong',null,title(p)),caption);a.append(copy);return a;}
 function initCatalogue(all){
  const root=document.getElementById('vmg-catalogue-v2');if(!root)return;
