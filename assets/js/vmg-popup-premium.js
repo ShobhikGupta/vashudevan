@@ -19,6 +19,10 @@
       path === '/market/';
   }
 
+  function isHomePage() {
+    return /^\/(?:index\.html)?$/.test(window.location.pathname);
+  }
+
   function homeIntroOwnsTiming() {
     var path = String((window.location && window.location.pathname) || '/').replace(/\/{2,}/g, '/');
     if (path !== '/' && path !== '/index.html') return false;
@@ -35,6 +39,9 @@
     var style = document.createElement('style');
     style.id = 'vmg-popup-premium-style';
     style.textContent = [
+      '.vmg-premium-card .vmg-popup-country-control{position:relative}',
+      '.vmg-premium-card .vmg-popup-country-control #op-country{appearance:none!important;background-image:none!important;padding-inline-end:44px!important;width:100%}',
+      '.vmg-premium-card .vmg-popup-country-control::after{content:"";position:absolute;inset-inline-end:17px;top:50%;width:8px;height:8px;border:solid #536173;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}',
       '.opening-popup-overlay.vmg-premium-overlay{opacity:0;animation:vmgPopupBackdropIn ' + ENTER_MS + 'ms cubic-bezier(.22,.8,.28,1) forwards}',
       '.opening-popup-overlay.vmg-premium-overlay.is-closing{animation:vmgPopupBackdropOut ' + EXIT_MS + 'ms cubic-bezier(.22,.8,.28,1) forwards}',
       '.opening-popup-card.vmg-premium-card{visibility:visible!important;opacity:0;transform-origin:center center;animation:vmgOldTvOpen ' + ENTER_MS + 'ms cubic-bezier(.22,.8,.28,1) forwards;border:1px solid rgba(16,24,40,.10)!important;border-radius:14px!important;box-shadow:0 24px 70px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.07)!important;background:#fff!important}',
@@ -96,7 +103,9 @@
         '<input type="text" name="website" hidden autocomplete="off" tabindex="-1">',
         '<div class="field">',
           '<label for="op-country">Country*</label>',
-          '<select id="op-country" name="country" required aria-required="true">' + buildCountryOptions() + '</select>',
+          '<div class="vmg-popup-country-control">',
+            '<select id="op-country" name="country" required aria-required="true">' + buildCountryOptions() + '</select>',
+          '</div>',
           '<div class="error-text" data-for="country"></div>',
         '</div>',
         '<div class="field">',
@@ -355,11 +364,13 @@
 
   function scheduleInitial() {
     if (!isEligiblePage() || submittedThisPageLoad || active || homeIntroOwnsTiming()) return;
+    // The homepage intro owns the first opening, including when it finishes before this script.
+    if (isHomePage() && typeof window.__vmgHomeIntroComplete === 'boolean') return;
     clearTimer('initial');
     initialTimer = window.setTimeout(function () {
       initialTimer = null;
       openPopup();
-    }, SHOW_DELAY_MS);
+    }, isHomePage() ? 60000 : SHOW_DELAY_MS);
   }
 
   function init() {

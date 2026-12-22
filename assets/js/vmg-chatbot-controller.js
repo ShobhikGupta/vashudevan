@@ -15,7 +15,6 @@
   const DROWSY_AFTER_MS = 60000;
   const GAZE_RETURN_MS = 1200;
   const GREETING_DELAY_MS = 2000;
-  const HOME_GREETING_DELAY_MS = 60000;
   const GREETING_VISIBLE_MS = 18000;
   const GREETING_REPEAT_MS = 15000;
   // Gentle, proportional eye movement at a 48px launcher size.
@@ -230,17 +229,8 @@
       track('vmg_bot_greeting_view', {context: pageGreeting.context});
       greetingHideTimer = setTimeout(autoHideGreeting, GREETING_VISIBLE_MS);
     }
-    const homeGreeting = location.pathname === '/' || location.pathname === '/index.html';
-    const greetingInitializedAt = performance.now();
-    listen(document, 'vmg:home-intro-complete', () => scheduleGreeting());
-
     function scheduleGreeting(delay = greetingHasShown ? GREETING_REPEAT_MS : GREETING_DELAY_MS) {
       if (disposed || isOpen() || document.hidden || greetingDelayTimer || !greeting.hidden) return;
-      if (homeGreeting && !greetingHasShown) {
-        if (window.__vmgHomeIntroComplete === false || document.querySelector('.vmg-home-intro')) return;
-        const started = window.__vmgHomeIntroCompletedAt ?? greetingInitializedAt;
-        delay = Math.max(0, HOME_GREETING_DELAY_MS - (performance.now() - started));
-      }
       greetingDelayTimer = setTimeout(showGreeting, delay);
     }
     listen(greetingAction, 'click', () => {
