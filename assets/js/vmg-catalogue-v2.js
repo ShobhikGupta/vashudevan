@@ -22,7 +22,7 @@ let previewPhotoCount = 0;
 function showUnavailablePhoto(img) {
   const description = img.alt;
   img.alt = description ? description + ' — photo unavailable' : 'Photo unavailable';
-  img.src = '/assets/img/product-photo-unavailable.svg';
+  img.src = new URL('/assets/img/product-photo-unavailable.svg', location.origin).href;
 }
 
 function picture(p, s) {
