@@ -9,6 +9,7 @@
   var currentPublicPath = window.location.pathname || '/';
   if (PUBLIC_PATHS.indexOf(currentPublicPath) === -1 && currentPublicPath.indexOf('/products/') !== 0 && currentPublicPath.indexOf('/resources/guides/') !== 0) return;
 
+  var previewLoadingTest = location.hostname === 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev' && new URLSearchParams(location.search).get('vmg-loading-test') === '1';
   var body = document.body;
   if (!body) return;
 
@@ -27,7 +28,7 @@
     window.clearTimeout(pageIndicatorHideTimer);
     if (pageIndicator) { pageIndicator.remove(); pageIndicator = null; }
   }
-  if (document.readyState !== 'complete' && currentPublicPath !== '/' && currentPublicPath !== '/index.html') {
+  if ((previewLoadingTest || document.readyState !== 'complete') && currentPublicPath !== '/' && currentPublicPath !== '/index.html') {
     // Start fetching before the delay so the animation is ready sooner.
     indicatorImage = document.createElement('img');
     indicatorImage.alt = '';
@@ -36,7 +37,7 @@
     });
     indicatorImage.src = '/assets/img/recycling-loader.gif';
     pageIndicatorTimer = window.setTimeout(function () {
-      if (indicatorDone || hidden || document.readyState === 'complete') return;
+      if (indicatorDone || (!previewLoadingTest && (hidden || document.readyState === 'complete'))) return;
       pageIndicator = document.createElement('div');
       pageIndicator.className = 'vmg-page-indicator';
       pageIndicator.setAttribute('role', 'status');
@@ -48,9 +49,9 @@
       stillSymbol.textContent = '♻';
       pageIndicator.appendChild(stillSymbol);
       body.appendChild(pageIndicator);
-      pageIndicatorHideTimer = window.setTimeout(dismissPageIndicator, 1300);
+      pageIndicatorHideTimer = window.setTimeout(dismissPageIndicator, previewLoadingTest ? 3000 : 1300);
     }, 150);
-    window.addEventListener('load', dismissPageIndicator, { once: true });
+    if (!previewLoadingTest) window.addEventListener('load', dismissPageIndicator, { once: true });
   }
   var loaderStyle = document.createElement('style');
   loaderStyle.textContent = '.vmg-page-indicator{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:1100;background:white;border:1px solid #dbe1e5;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 14px rgba(12,29,48,.12)}.vmg-page-indicator img{display:none;width:40px;height:30px;object-fit:contain}.vmg-page-indicator span{display:block;color:#399b78;font-size:24px}.vmg-page-indicator.has-image img{display:block}.vmg-page-indicator.has-image span{display:none}.vmg-image-pending{background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%)!important;background-size:220% 100%!important;animation:vmgImageShimmer 1.35s ease-in-out infinite}.vmg-bot-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.vmg-bot-loading-card{height:120px;border-radius:12px;background:#d9dde0 linear-gradient(100deg,#d9dde0 15%,rgba(255,255,255,.68) 38%,#d9dde0 62%);background-size:220% 100%;animation:vmgImageShimmer 1.35s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.vmg-bot-loading-card{animation:none}}@keyframes vmgImageShimmer{from{background-position:115% 0}to{background-position:-115% 0}}@media(prefers-reduced-motion:reduce){.vmg-page-indicator.has-image img{display:none}.vmg-page-indicator.has-image span{display:block}.vmg-image-pending{animation:none;background:#d9dde0!important}}';
@@ -73,7 +74,7 @@
   function hideLoader() {
     if (hidden) return;
     hidden = true;
-    dismissPageIndicator();
+    if (!previewLoadingTest) dismissPageIndicator();
     body.classList.add('vmg-loader-hidden');
     body.classList.remove('vmg-loader-active');
     document.dispatchEvent(new CustomEvent('vmg:loader-hidden'));

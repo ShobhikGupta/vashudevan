@@ -16,7 +16,60 @@ function c2Icon(name){const s=document.createElementNS('http://www.w3.org/2000/s
 function c2Arrow(t,u,c){const a=link(t,u,c);a.append(c2Icon('right'));return a;}
 let promise;
 function data(){return core.loadProducts();}
-function picture(p,s){const im=el('img');im.classList.add('vmg-image-pending');im.addEventListener('load',()=>im.classList.remove('vmg-image-pending'));const candidates=[s?.image,s?.fallbackImage,p.icon,...(p.subproducts||[]).flatMap(x=>[x.image,x.fallbackImage])].filter((x,i,a)=>typeof x==='string'&&x.trim()&&a.indexOf(x)===i);let attempt=0,retried=false;im.alt=(s?s.name:title(p))+((p.division==='minerals'||p.slug==='ingots')?' — representative reference image':'');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{if(!retried&&candidates[attempt]){retried=true;const u=new URL(candidates[attempt],location.href);if(u.origin===location.origin){u.searchParams.set('vmg-retry','1');im.src=u.href;return;}}retried=false;attempt++;if(candidates[attempt])im.src=candidates[attempt];else{im.removeAttribute('src');im.classList.remove('vmg-image-pending');im.style.visibility='hidden';}});if(candidates.length)im.src=candidates[0];return im;}
+const previewPhotoTest = location.hostname === 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev' && new URLSearchParams(location.search).get('vmg-loading-test') === '1';
+let previewPhotoCount = 0;
+
+function showUnavailablePhoto(img) {
+  const description = img.alt;
+  img.alt = description ? description + ' — photo unavailable' : 'Photo unavailable';
+  const placeholder = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><path fill="#eef1f3" d="M0 0h400v220H0z"/><text x="200" y="110" fill="#267258" font-family="sans-serif" font-size="52" text-anchor="middle">♻</text><text x="200" y="147" fill="#344554" font-family="sans-serif" font-size="18" text-anchor="middle">Photo unavailable</text></svg>';
+  img.src = 'data:image/svg+xml,' + encodeURIComponent(placeholder);
+}
+
+function picture(p, s) {
+  const img = el('img');
+  img.classList.add('vmg-image-pending');
+  img.addEventListener('load', () => img.classList.remove('vmg-image-pending'));
+  const candidates = [s?.image, s?.fallbackImage, p.icon,
+    ...(p.subproducts || []).flatMap(item => [item.image, item.fallbackImage])
+  ].filter((path, index, paths) => typeof path === 'string' && path.trim() && paths.indexOf(path) === index);
+  img.alt = (s ? s.name : title(p)) + ((p.division === 'minerals' || p.slug === 'ingots') ? ' — representative reference image' : '');
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  const testCard = previewPhotoTest && s ? ++previewPhotoCount : 0;
+  if (testCard === 2) candidates.splice(0, candidates.length, 'data:image/png;base64,AAAA');
+  let attempt = 0;
+  let retried = false;
+
+  function nextPhoto() {
+    if (!retried && candidates[attempt]) {
+      retried = true;
+      const url = new URL(candidates[attempt], location.href);
+      if (url.origin === location.origin) {
+        url.searchParams.set('vmg-retry', '1');
+        img.src = url.href;
+        return;
+      }
+    }
+    retried = false;
+    attempt += 1;
+    if (candidates[attempt]) img.src = candidates[attempt];
+    else {
+      img.removeEventListener('error', nextPhoto);
+      showUnavailablePhoto(img);
+    }
+  }
+
+  img.addEventListener('error', nextPhoto);
+  const startPhoto = () => {
+    if (candidates.length) img.src = candidates[0];
+    else showUnavailablePhoto(img);
+  };
+  if (testCard === 1 || testCard === 2) window.setTimeout(startPhoto, 3000);
+  else startPhoto();
+  return img;
+}
 function credit(s){if(!s.imageSource)return null;const a=link('Reference photo · '+s.imageCredit,s.imageSource,'vmg-c2-credit');a.target='_blank';a.rel='noopener noreferrer';a.title=s.imageLicense+' — source and licence';return a;}
 function material(p,s,scope){const a=el('article','vmg-c2-material');a.id=scope===p.slug?s.slug:'material-'+p.slug+'-'+s.slug;const imgLink=link('',urlFor(p,s),'vmg-c2-image');imgLink.append(picture(p,s));const body=el('div','vmg-c2-copy');body.append(el('h3',null,s.name),el('p','vmg-c2-spec',s.specification||'Trade grade · Enquire for specifications'));const actions=el('div','vmg-c2-actions');actions.append(link('View Details',urlFor(p,s),'vmg-c2-detail'),c2Arrow('Get Quote',quote(p,s),'vmg-c2-quote'),waButton(p,s));body.append(actions);const cr=credit(s);if(cr)body.append(cr);a.append(imgLink,body);return a;}
 function category(p){const a=link('',p.url,'vmg-c2-category');a.append(picture(p));const copy=el('div');const caption=el('small','vmg-c2-category-caption',p.subproducts.length+' material'+(p.subproducts.length===1?'':'s'));caption.append(c2Icon('right'));copy.append(el('strong',null,title(p)),caption);a.append(copy);return a;}
