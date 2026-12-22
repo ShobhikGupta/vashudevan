@@ -14,7 +14,7 @@
   var FALLBACK_DURATION_MS = 2900;
   var MOVE_MS = 460;
   var HANDOFF_EASING = 'cubic-bezier(.22,1,.36,1)';
-  var POPUP_DELAY_MS = 7000;
+  var POPUP_DELAY_MS = 60000;
   var LOGO_ALPHA = { left: 30, top: 28, width: 1828, height: 665, canvasWidth: 1904, canvasHeight: 724 };
 
   var state = null;
@@ -93,6 +93,7 @@
   function signalComplete() {
     if (!isHome() || window.__vmgHomeIntroComplete) return;
     window.__vmgHomeIntroComplete = true;
+    window.__vmgHomeIntroCompletedAt = performance.now();
     document.dispatchEvent(new CustomEvent('vmg:home-intro-complete'));
     schedulePopup();
   }
