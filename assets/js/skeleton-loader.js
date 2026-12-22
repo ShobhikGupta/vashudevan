@@ -32,7 +32,7 @@
     window.clearTimeout(pageIndicatorHideTimer);
     if (pageIndicator) { pageIndicator.remove(); pageIndicator = null; }
   }
-  if ((previewLoadingTest || document.readyState !== 'complete') && currentPublicPath !== '/' && currentPublicPath !== '/index.html') {
+  if (!document.documentElement.dataset.vmgEarlyPreloader && (previewLoadingTest || document.readyState !== 'complete') && currentPublicPath !== '/' && currentPublicPath !== '/index.html') {
     // Start fetching before the delay so the animation is ready sooner.
     indicatorImage = document.createElement('img');
     indicatorImage.alt = '';

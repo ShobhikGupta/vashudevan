@@ -1,6 +1,26 @@
 <!doctype html>
 <html lang="en">
   <head>
+  <script>
+    (() => {
+      if (location.hostname !== 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev') return;
+      const root = document.documentElement;
+      const started = performance.now();
+      const demo = new URLSearchParams(location.search).get('vmg-loading-test') === '1';
+      const minimum = demo ? 3000 : 500;
+      root.classList.add('vmg-preview-preloading');
+      root.dataset.vmgEarlyPreloader = 'true';
+      const reveal = () => root.classList.remove('vmg-preview-preloading');
+      const failsafe = setTimeout(reveal, demo ? 3500 : 2200);
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          clearTimeout(failsafe);
+          reveal();
+        }, Math.max(0, minimum - (performance.now() - started)));
+      }, { once: true });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/vmg-preview-preloader.css?v=1">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About VMG | Global Recyclable-Metal Supply-Chain Partner</title>

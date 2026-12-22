@@ -1,0 +1,27 @@
+html.vmg-preview-preloading {
+  background: #fff;
+  overflow: hidden;
+}
+
+html.vmg-preview-preloading body {
+  visibility: hidden;
+}
+
+html.vmg-preview-preloading::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  background: #fff url("/assets/img/recycling-loader.gif") center / 78px 78px no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vmg-preview-preloading::before {
+    content: "♻";
+    background: #fff;
+    color: #278365;
+    font: 48px/1 system-ui, sans-serif;
+  }
+}
