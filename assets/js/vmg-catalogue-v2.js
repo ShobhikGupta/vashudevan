@@ -22,8 +22,7 @@ let previewPhotoCount = 0;
 function showUnavailablePhoto(img) {
   const description = img.alt;
   img.alt = description ? description + ' — photo unavailable' : 'Photo unavailable';
-  const placeholder = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><path fill="#eef1f3" d="M0 0h400v220H0z"/><text x="200" y="110" fill="#267258" font-family="sans-serif" font-size="52" text-anchor="middle">♻</text><text x="200" y="147" fill="#344554" font-family="sans-serif" font-size="18" text-anchor="middle">Photo unavailable</text></svg>';
-  img.src = 'data:image/svg+xml,' + encodeURIComponent(placeholder);
+  img.src = '/assets/img/product-photo-unavailable.svg';
 }
 
 function picture(p, s) {
