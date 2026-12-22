@@ -22,7 +22,16 @@ let previewPhotoCount = 0;
 function showUnavailablePhoto(img) {
   const description = img.alt;
   img.alt = description ? description + ' — photo unavailable' : 'Photo unavailable';
-  img.src = new URL('/assets/img/product-photo-unavailable.svg', location.origin).href;
+  img.classList.remove('vmg-image-pending');
+  const tile = el('span', 'vmg-photo-unavailable');
+  tile.setAttribute('role', 'img');
+  tile.setAttribute('aria-label', img.alt);
+  tile.style.cssText = 'display:grid;place-content:center;text-align:center;min-height:7rem;width:100%;height:100%;background:#eef1f3;color:#344554;font-size:.875rem';
+  const icon = el('span', null, '♻');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.cssText = 'color:#267258;font-size:2rem;line-height:1.15';
+  tile.append(icon, document.createTextNode('Photo unavailable'));
+  img.replaceWith(tile);
 }
 
 function picture(p, s) {
@@ -63,7 +72,7 @@ function picture(p, s) {
   img.addEventListener('error', nextPhoto);
   const startPhoto = () => {
     if (candidates.length) img.src = candidates[0];
-    else showUnavailablePhoto(img);
+    else queueMicrotask(() => showUnavailablePhoto(img));
   };
   if (testCard === 1 || testCard === 2) window.setTimeout(startPhoto, 3000);
   else startPhoto();
