@@ -5,6 +5,7 @@
     (() => {
       if (location.hostname !== 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev') return;
       const root = document.documentElement;
+      if (root.dataset.vmgCompulsoryPreloader) return;
       const started = performance.now();
       const demo = new URLSearchParams(location.search).get('vmg-loading-test') === '1';
       const minimum = demo ? 3000 : 500;
