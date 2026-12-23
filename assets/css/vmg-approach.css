@@ -698,3 +698,6 @@ body.home-view :is(#vmg-help .vmg-help-trigger,#vmg-help .vmg-bot-greeting,#back
  html body.home-view .home-main .vmg-approach .vmg-network-copy h2{font-size:30px!important}
  html body.home-view .home-main .vmg-approach .home-about-lead{font-size:14px!important}
 }
+
+/* One consistent market rail label on mobile and desktop. */
+.home-view .home-main .vmg-location-rail .vmg-location-key{display:none!important}

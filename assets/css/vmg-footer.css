@@ -415,24 +415,29 @@
  @keyframes vmg-wordmark-auto-sweep{0%{background-position:100% 0}33.33%,100%{background-position:0 0}}
 }}
 
-/* Use the lettering from the VMG logo as the footer wordmark. */
-@supports (mask-image: url("/assets/img/vmg-footer-wordmark-white.webp")) {
+/* VMG's supplied wordmark, with the existing green light sweep restored. */
+@supports (mask-image: url("/assets/img/vmg-footer-wordmark-v2.webp")) {
   .vmg-footer-wordmark .vmg-footer-wordmark-full,
   .vmg-footer-wordmark:hover .vmg-footer-wordmark-full,
   .vmg-footer-wordmark:not(:hover) .vmg-footer-wordmark-full {
-    display: block;
-    flex: 1 1 0;
-    min-inline-size: 0;
-    max-inline-size: 900px;
-    aspect-ratio: 638 / 119;
-    font-size: 0;
-    -webkit-text-stroke: 0;
-    color: transparent;
-    background: #fff;
-    mask: url("/assets/img/vmg-footer-wordmark-white.webp") center / contain no-repeat;
-    opacity: .88;
-    animation: none;
+    display:block; flex:1 1 0; min-inline-size:0; max-inline-size:900px;
+    aspect-ratio:577 / 108; font-size:0; -webkit-text-stroke:0; color:transparent;
+    background:rgba(255,255,255,.15);
+    mask:url("/assets/img/vmg-footer-wordmark-v2.webp") center / contain no-repeat;
+    animation:none;
   }
-  .vmg-footer-wordmark .vmg-footer-wordmark-short { display: none; }
-  .vmg-footer-wordmark:hover .vmg-footer-wordmark-full { opacity: 1; }
+  .vmg-footer-wordmark .vmg-footer-wordmark-short {display:none}
+  @media(prefers-reduced-motion:no-preference) {
+    .vmg-footer-wordmark:not(:hover) .vmg-footer-wordmark-full {
+      background:linear-gradient(105deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.15) 40%,#527d71 47%,#a7c9b6 50%,#527d71 53%,rgba(255,255,255,.15) 60%,rgba(255,255,255,.15) 100%);
+      background-size:250% 100%;background-position:100% 0;
+      animation:vmg-wordmark-auto-sweep 6s linear infinite;
+    }
+    @keyframes vmg-wordmark-auto-sweep {0%{background-position:100% 0}33.33%,100%{background-position:0 0}}
+  }
+  @media(hover:hover) and (pointer:fine) {
+    .vmg-footer-wordmark:hover .vmg-footer-wordmark-full {
+      background:radial-gradient(ellipse 215px 105px at var(--vmg-wordmark-light,50%) var(--vmg-wordmark-light-y,50%),#a7c9b6 0%,#527d71 35%,rgba(255,255,255,.15) 100%);
+    }
+  }
 }
