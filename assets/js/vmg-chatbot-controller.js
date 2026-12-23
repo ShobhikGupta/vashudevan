@@ -617,7 +617,6 @@
       cleanup.push(() => menuWatcher.disconnect());
     }
     listen(window, 'resize', navigationStateChanged, {passive:true});
-    navigationStateChanged();
     const closeHelp = restore => {
       if (!isOpen()) return;
       // Mirror the existing closeMenu state without removing its event listeners.
@@ -628,6 +627,7 @@
       syncModal();
       if (restore) requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
     };
+    navigationStateChanged();
     import('/assets/js/vmg-bot-search.js?v=20261221-loading2').then(({mountBotSearch})=>{
       mountBotSearch(menu,()=>{actionClosing=true;closeHelp(false);},trigger);
     }).catch(err=>console.warn('VMG Bot search',err));
