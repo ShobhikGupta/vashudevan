@@ -51,10 +51,20 @@ html.vmg-preview-page-loading::before {
 export async function onRequestGet(context) {
   const { hostname, pathname } = new URL(context.request.url);
   const response = await context.next();
-  if (hostname !== PREVIEW_HOST || pathname === '/' || pathname === '/index.html') return response;
+  if (hostname !== PREVIEW_HOST) return response;
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return response;
 
-  return new HTMLRewriter().on('head', {
-    element(head) { head.prepend(loader, { html: true }); }
-  }).transform(response);
+  const rewriter = new HTMLRewriter().on('img.vmg-header-logo-combined', {
+    element(image) {
+      if (image.getAttribute('src') === '/assets/img/vmg-combined-logo.png') {
+        image.setAttribute('src', '/assets/img/vmg-combined-logo.webp');
+      }
+    }
+  });
+  if (pathname !== '/' && pathname !== '/index.html') {
+    rewriter.on('head', {
+      element(head) { head.prepend(loader, { html: true }); }
+    });
+  }
+  return rewriter.transform(response);
 }

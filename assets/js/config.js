@@ -146,7 +146,7 @@ window.VMGSearchCore=(function coreFactory(){
   if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-grid7'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
   loadScript('/assets/js/skeleton-loader.js?v=20261222-early1', 'data-vmg-skeleton-loader-script');
   loadScript('/assets/js/vmg-feedback.js?v=20261220-grid7', 'data-vmg-feedback-script');
-  loadScript('/assets/js/vmg-help.js?v=20261220-bot4', 'data-vmg-help-script');
+  loadScript('/assets/js/vmg-help.js?v=20261223-brand-webp', 'data-vmg-help-script');
   loadScript('/assets/js/vmg-chatbot-controller.js?v=20261222-bot-restore1', 'data-vmg-chatbot-controller-script');
 })();
 
@@ -681,7 +681,7 @@ window.VMGSearchCore=(function coreFactory(){
       brand.className = 'vmg-search-heading-logo';
       brand.setAttribute('aria-hidden', 'true');
       var img = document.createElement('img');
-      img.src = '/assets/img/vmg-combined-logo.png';
+      img.src = location.hostname === 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev' ? '/assets/img/vmg-combined-logo.webp' : '/assets/img/vmg-combined-logo.png';
       img.alt = '';
       img.decoding = 'async';
       brand.appendChild(img);

@@ -62,7 +62,7 @@
         brand.insertBefore(image, brand.firstChild);
       }
       image.className = 'vmg-header-logo-combined';
-      image.src = '/assets/img/vmg-combined-logo.png';
+      image.src = location.hostname === 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev' ? '/assets/img/vmg-combined-logo.webp' : '/assets/img/vmg-combined-logo.png';
       image.alt = 'Vashudevan MetGlobal LLP';
       image.removeAttribute('width');
       image.removeAttribute('height');
