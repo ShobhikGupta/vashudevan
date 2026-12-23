@@ -5,9 +5,9 @@
   var POSTER_SRC = '/assets/img/vmg-home-intro-poster.webp?v=20260916a';
   var FALLBACK_SRC = '/assets/img/vmg-home-intro-fallback.webp?v=20260916a';
   var LOGO_SRC = '/assets/img/vmg-combined-logo.png';
-  var VIDEO_READY_MS = 1600; // Preserve a brief start timeout; a 480p source is a separate asset task.
+  var VIDEO_READY_MS = 1600;
   var VIDEO_START_TOLERANCE = 0.08;
-  var VIDEO_HANDOFF_AT = 3.45;
+  var VIDEO_HANDOFF_AT = 2.90;
   var VIDEO_SAFETY_MS = 6500;
   // Bound the entire intro, including stalled fallback downloads or media decoding.
   var INTRO_MAX_MS = 8500;
