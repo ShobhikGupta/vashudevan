@@ -441,3 +441,16 @@
     }
   }
 }
+
+/* Post-release: compact desktop footer and strictly mobile shortcut rail. */
+@media (min-width: 992px) {
+  html body .vmg-footer-shortcuts,
+  html body.vmg-footer-shortcuts-visible .vmg-footer-shortcuts { display:none!important; position:static!important; height:0!important; min-height:0!important; padding:0!important; margin:0!important; visibility:hidden!important; }
+  html body .vmg-footer-has-shortcuts .vmg-footer-main { padding-bottom:0!important; }
+  html body .vmg-footer-main-inner { padding-top:8px; padding-bottom:6px; }
+  html body .vmg-footer-wordmark { margin-top:0; margin-bottom:0; }
+}
+@media (max-width:991px) {
+  html body.menu-open #vmg-help,
+  html body.vmg-menu-page-lock #vmg-help { visibility:hidden!important; pointer-events:none!important; }
+}
