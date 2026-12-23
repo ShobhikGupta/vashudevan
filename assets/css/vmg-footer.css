@@ -414,3 +414,25 @@
  .vmg-footer-wordmark:not(:hover) .vmg-footer-wordmark-full{background:linear-gradient(105deg,#253448 0%,#253448 40%,#527d71 47%,#a7c9b6 50%,#527d71 53%,#253448 60%,#253448 100%);background-size:250% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;color:transparent;animation:vmg-wordmark-auto-sweep 6s linear infinite}
  @keyframes vmg-wordmark-auto-sweep{0%{background-position:100% 0}33.33%,100%{background-position:0 0}}
 }}
+
+/* Use the lettering from the VMG logo as the footer wordmark. */
+@supports (mask-image: url("/assets/img/vmg-footer-wordmark-white.webp")) {
+  .vmg-footer-wordmark .vmg-footer-wordmark-full,
+  .vmg-footer-wordmark:hover .vmg-footer-wordmark-full,
+  .vmg-footer-wordmark:not(:hover) .vmg-footer-wordmark-full {
+    display: block;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: 900px;
+    aspect-ratio: 638 / 119;
+    font-size: 0;
+    -webkit-text-stroke: 0;
+    color: transparent;
+    background: #fff;
+    mask: url("/assets/img/vmg-footer-wordmark-white.webp") center / contain no-repeat;
+    opacity: .88;
+    animation: none;
+  }
+  .vmg-footer-wordmark .vmg-footer-wordmark-short { display: none; }
+  .vmg-footer-wordmark:hover .vmg-footer-wordmark-full { opacity: 1; }
+}
