@@ -223,7 +223,10 @@
     }
     function showGreeting() {
       greetingDelayTimer = 0;
-      if (disposed || isOpen() || document.hidden || !greeting.hidden) return;
+      if (disposed || isOpen() || document.hidden || !greeting.hidden || (mobileSheet.matches && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-menu-page-lock')))) {
+        if (!disposed && greeting.hidden && !document.hidden) scheduleGreeting(GREETING_REPEAT_MS);
+        return;
+      }
       greetingHasShown = true;
       greeting.hidden = false;
       track('vmg_bot_greeting_view', {context: pageGreeting.context});
@@ -548,6 +551,17 @@
       htmlStyle.scrollBehavior = before;
     };
     const mobileSheet = matchMedia('(max-width: 900px)');
+    const mobileMenu = matchMedia('(max-width: 991px)');
+    function navigationStateChanged() {
+      if (!mobileMenu.matches) return;
+      const opened = document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-menu-page-lock') || !!document.querySelector('#site-nav.open');
+      root.classList.toggle('vmg-hidden-by-navigation', opened);
+      if (opened) {
+        hideGreeting('navigation_open');
+        if (isOpen()) closeHelp(false);
+      } else if (!isOpen()) scheduleGreeting(GREETING_DELAY_MS);
+    }
+
     function syncModal() {
       const sheet = isOpen() && mobileSheet.matches;
       root.classList.toggle('vmg-chatbot-sheet', sheet);
@@ -595,6 +609,15 @@
     classObserver.observe(root, {attributes:true,attributeFilter:['class']});
 
     const closeButton = header.querySelector('button');
+    if (typeof MutationObserver === 'function') {
+      const menuWatcher = new MutationObserver(navigationStateChanged);
+      menuWatcher.observe(document.body, {attributes:true,attributeFilter:['class']});
+      const siteMenu = document.getElementById('site-nav');
+      if (siteMenu) menuWatcher.observe(siteMenu, {attributes:true,attributeFilter:['class']});
+      cleanup.push(() => menuWatcher.disconnect());
+    }
+    listen(window, 'resize', navigationStateChanged, {passive:true});
+    navigationStateChanged();
     const closeHelp = restore => {
       if (!isOpen()) return;
       // Mirror the existing closeMenu state without removing its event listeners.
