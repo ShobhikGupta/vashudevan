@@ -34,7 +34,7 @@ html.vmg-preview-page-loading::before {
     let elapsed = false;
     let ready = document.readyState !== 'loading';
     const reveal = () => root.classList.remove('vmg-preview-page-loading');
-    const failSafe = setTimeout(reveal, 2000);
+    let failSafe;
     const revealWhenReady = () => {
       if (!ready || !elapsed) return;
       clearTimeout(failSafe);
@@ -45,6 +45,7 @@ html.vmg-preview-page-loading::before {
       revealWhenReady();
     }, { once: true });
     requestAnimationFrame(() => {
+      failSafe = setTimeout(reveal, 2000);
       setTimeout(() => {
         elapsed = true;
         revealWhenReady();
