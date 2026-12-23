@@ -1,11 +1,7 @@
 const PREVIEW_HOST = 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev';
 
-const loader = `<style>
-html.vmg-preview-page-loading {
-  background: #fff;
-  overflow: hidden;
-}
-html.vmg-preview-page-loading body { visibility: hidden !important; }
+const loader = `<link rel="preload" as="image" href="/assets/img/recycling-loader.gif">
+<style>
 html.vmg-preview-page-loading::before {
   content: "";
   position: fixed;
@@ -14,6 +10,15 @@ html.vmg-preview-page-loading::before {
   display: grid;
   place-items: center;
   background: #fff url("/assets/img/recycling-loader.gif") center / 80px auto no-repeat;
+  pointer-events: none;
+  will-change: opacity;
+  animation: vmg-preview-recycling-window 1500ms linear both;
+}
+
+/* Hold the full-screen cover, then reveal whatever the browser has rendered. */
+@keyframes vmg-preview-recycling-window {
+  0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.vmg-preview-page-loading::before {
@@ -21,6 +26,7 @@ html.vmg-preview-page-loading::before {
     background: #fff;
     color: #278365;
     font: 44px/1 system-ui, sans-serif;
+    animation-timing-function: steps(1, end);
   }
 }
 </style>
@@ -31,25 +37,9 @@ html.vmg-preview-page-loading::before {
     root.dataset.vmgEarlyPreloader = 'true';
     root.classList.add('vmg-preview-page-loading');
 
-    let elapsed = false;
-    let ready = document.readyState !== 'loading';
     const reveal = () => root.classList.remove('vmg-preview-page-loading');
-    let failSafe;
-    const revealWhenReady = () => {
-      if (!ready || !elapsed) return;
-      clearTimeout(failSafe);
-      reveal();
-    };
-    document.addEventListener('DOMContentLoaded', () => {
-      ready = true;
-      revealWhenReady();
-    }, { once: true });
-    requestAnimationFrame(() => {
-      failSafe = setTimeout(reveal, 2000);
-      setTimeout(() => {
-        elapsed = true;
-        revealWhenReady();
-      }, 1500);
+    root.addEventListener('animationend', event => {
+      if (event.target === root && event.animationName === 'vmg-preview-recycling-window') reveal();
     });
     // Restore the visible page when returning from the browser's back/forward cache.
     window.addEventListener('pageshow', event => {
