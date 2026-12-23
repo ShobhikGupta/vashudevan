@@ -454,3 +454,5 @@
   html body.menu-open #vmg-help,
   html body.vmg-menu-page-lock #vmg-help { visibility:hidden!important; pointer-events:none!important; }
 }
+
+@media(max-width:991px){html body #vmg-help.vmg-hidden-by-navigation{visibility:hidden!important;pointer-events:none!important}}
