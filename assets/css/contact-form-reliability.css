@@ -236,8 +236,12 @@
   flex-direction: column;
   align-items: center;
 }
+/* An empty verification host should not consume a form grid row. */
+.contact-form-new .vmg-turnstile-field:has(.vmg-turnstile:empty):not(:has(.error.show)) {
+  display: none;
+}
 .contact-form-new .vmg-turnstile {
-  min-height: 65px;
+  min-height: 0;
   width: 100%;
   display: flex;
   align-items: center;

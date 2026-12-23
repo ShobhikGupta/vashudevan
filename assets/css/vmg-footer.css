@@ -233,6 +233,10 @@
   line-height:.92;
   white-space:nowrap;
 }
+.vmg-footer-wordmark .vmg-footer-wordmark-full,
+.vmg-footer-wordmark .vmg-footer-wordmark-short {
+  -webkit-text-stroke: .55px rgba(255,255,255,.72);
+}
 .vmg-footer-wordmark .vmg-footer-wordmark-short{display:none}
 @media(hover:hover) and (pointer:fine){
   .vmg-footer-wordmark:hover .vmg-footer-emblem-wrap::before{
