@@ -86,8 +86,10 @@ export async function onRequestGet(context) {
     body.append(`<style>
       .vmg-brochure-status{position:fixed;z-index:2147483000;top:max(12px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);max-width:calc(100vw - 32px);display:flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #314455;border-radius:999px;background:#0b1b2c;color:#fff;box-shadow:0 5px 18px #07121f33;font:500 13px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
       .vmg-brochure-status.is-visible{opacity:1;transform:translate(-50%,0)}
-      .vmg-brochure-status-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#d3a16b}
-      @media(prefers-reduced-motion:reduce){.vmg-brochure-status{transition:none}}
+      .vmg-brochure-status-dot{width:14px;height:14px;box-sizing:border-box;flex:none;border:2px solid #d3a16b55;border-top-color:#e6bb89;border-radius:50%;animation:vmg-brochure-spin .8s linear infinite}
+      @keyframes vmg-brochure-spin{to{transform:rotate(360deg)}}
+      @media(max-width:767px){.vmg-brochure-status{top:calc(max(12px,env(safe-area-inset-top)) + 56px)}}
+      @media(prefers-reduced-motion:reduce){.vmg-brochure-status{transition:none}.vmg-brochure-status-dot{animation:none;border-color:#d3a16b}}
     </style><script>
       (function(){
         var node,timer;
