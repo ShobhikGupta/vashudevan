@@ -51,10 +51,36 @@ html.vmg-preview-page-loading::before {
 export async function onRequestGet(context) {
   const { hostname, pathname } = new URL(context.request.url);
   const response = await context.next();
-  if (hostname !== PREVIEW_HOST) return response;
+  const production = hostname === 'vashudevan.com' || hostname === 'www.vashudevan.com';
+  if (hostname !== PREVIEW_HOST && !production) return response;
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return response;
 
-  const rewriter = new HTMLRewriter().on('img.vmg-header-logo-combined', {
+  const rewriter = new HTMLRewriter();
+  // Only a public site key is injected, never a Turnstile secret. Keep the
+  // production gate closed until the existing Apps Script has been verified.
+  if (production) {
+    const siteKey = context.env.VMG_FORM_TURNSTILE_SITE_KEY;
+    if (context.env.VMG_PUBLIC_FORM_SECURITY_READY === 'true' &&
+        typeof siteKey === 'string' && /^[A-Za-z0-9_-]{10,100}$/.test(siteKey) &&
+        !/^1x00000000000000000000AA$/.test(siteKey)) {
+      const config = JSON.stringify({ formTurnstileSiteKey: siteKey, publicFormSecurityReady: true });
+      rewriter.on('head', { element(head) {
+        head.prepend('<script>window.AppConfig=Object.assign(window.AppConfig||{},' + config + ');</script>', { html: true });
+      }});
+    }
+  }
+  // Refresh only the shared assets changed in this release.
+  const urgentAssets = new Set(['config.js','vmg-popup-security.js','vmg-popup-premium.js','vmg-chatbot-controller.js','vmg-chatbot.css','vmg-footer.css','vmg-home-intro.js']);
+  function refreshAsset(element, attribute) {
+    const value = element.getAttribute(attribute);
+    if (!value || !/^\/assets\/(js|css)\//.test(value)) return;
+    const path = value.split('?')[0];
+    if (urgentAssets.has(path.split('/').pop())) element.setAttribute(attribute, path + '?v=20261226-urgent1');
+  }
+  rewriter.on('script[src]', { element(element) { refreshAsset(element, 'src'); } });
+  rewriter.on('link[rel="stylesheet"][href]', { element(element) { refreshAsset(element, 'href'); } });
+  if (production) return rewriter.transform(response);
+  rewriter.on('img.vmg-header-logo-combined', {
     element(image) {
       if (image.getAttribute('src') === '/assets/img/vmg-combined-logo.png') {
         image.setAttribute('src', '/assets/img/vmg-combined-logo.webp');

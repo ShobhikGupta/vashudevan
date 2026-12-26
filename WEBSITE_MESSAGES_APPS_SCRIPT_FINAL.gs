@@ -82,12 +82,22 @@ function doPost(e) {
       return vmgJson_({ success: false, message: 'Unknown submission source.' });
     }
 
-    var write = vmgAppendRoutedSubmission_(spreadsheet, target, data, attachmentReferences);
+    var writeLock = LockService.getScriptLock();
+    writeLock.waitLock(10000);
+    var write;
+    try {
+      write = vmgAppendRoutedSubmission_(spreadsheet, target, data, attachmentReferences);
+      SpreadsheetApp.flush();
+    } finally {
+      writeLock.releaseLock();
+    }
 
     // Preserve/add existing notification email logic here if your deployed project has it.
     // Do not return success until any required write/notification work has completed.
     return vmgJson_({
       success: true,
+      accepted: true,
+      written: true,
       routedTo: target,
       row: write.row,
       attachmentCount: attachmentReferences.length

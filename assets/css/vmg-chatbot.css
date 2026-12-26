@@ -533,3 +533,14 @@ body.vmg-chatbot-enabled #vmg-help.is-open .vmg-help-menu.vmg-bot-search-ready:h
 
 #vmg-help .vmg-bot-product:only-child{grid-column:1/-1}
 #vmg-help .vmg-bot-product:only-child .vmg-bot-product-name img{height:clamp(98px,17dvh,146px)}
+
+/* Keep the page-specific prompt clear of the controls in the stacked action rail. */
+@media(max-width:991px){
+  html body.vmg-chatbot-enabled #vmg-help.vmg-hidden-by-navigation {display:none!important}
+  html body.vmg-chatbot-enabled:has(.vmg-c2-edge:not([hidden])) #vmg-help>.vmg-bot-greeting:not([hidden]) {
+    top:50%;bottom:auto;right:calc(100% + 12px);translate:0 -140%;max-width:min(190px,calc(100vw - 155px))
+  }
+  html body.vmg-chatbot-enabled:has(.vmg-c2-edge:not([hidden])) #vmg-help>.vmg-bot-greeting::after {
+    right:-7px;bottom:7px;border-width:6px 0 6px 7px;border-color:transparent transparent transparent white
+  }
+}

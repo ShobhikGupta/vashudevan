@@ -77,6 +77,7 @@
     let greetingDelayTimer = 0;
     let greetingHideTimer = 0;
     let greetingHasShown = false;
+    let navigationWasOpen = false;
     let reactionTimer = 0;
     let reactionUntil = 0;
     let reactionPriority = 0;
@@ -223,8 +224,8 @@
     }
     function showGreeting() {
       greetingDelayTimer = 0;
-      if (disposed || isOpen() || document.hidden || !greeting.hidden || (mobileSheet.matches && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-menu-page-lock')))) {
-        if (!disposed && greeting.hidden && !document.hidden) scheduleGreeting(GREETING_REPEAT_MS);
+      if (disposed || isOpen() || document.hidden || !greeting.hidden || navigationWasOpen) {
+        if (!disposed && !navigationWasOpen && greeting.hidden && !document.hidden) scheduleGreeting(GREETING_REPEAT_MS);
         return;
       }
       greetingHasShown = true;
@@ -233,7 +234,7 @@
       greetingHideTimer = setTimeout(autoHideGreeting, GREETING_VISIBLE_MS);
     }
     function scheduleGreeting(delay = greetingHasShown ? GREETING_REPEAT_MS : GREETING_DELAY_MS) {
-      if (disposed || isOpen() || document.hidden || greetingDelayTimer || !greeting.hidden) return;
+      if (disposed || navigationWasOpen || isOpen() || document.hidden || greetingDelayTimer || !greeting.hidden) return;
       greetingDelayTimer = setTimeout(showGreeting, delay);
     }
     listen(greetingAction, 'click', () => {
@@ -553,13 +554,18 @@
     const mobileSheet = matchMedia('(max-width: 900px)');
     const mobileMenu = matchMedia('(max-width: 991px)');
     function navigationStateChanged() {
-      if (!mobileMenu.matches) return;
-      const opened = document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-menu-page-lock') || !!document.querySelector('#site-nav.open');
+      const opened = mobileMenu.matches && (document.body.classList.contains('menu-open') || document.body.classList.contains('vmg-menu-page-lock') || !!document.querySelector('#site-nav.open'));
+      if (opened === navigationWasOpen) return;
+      navigationWasOpen = opened;
       root.classList.toggle('vmg-hidden-by-navigation', opened);
       if (opened) {
         hideGreeting('navigation_open');
         if (isOpen()) closeHelp(false);
-      } else if (!isOpen()) scheduleGreeting(GREETING_DELAY_MS);
+      } else if (!isOpen()) {
+        clearTimeout(greetingDelayTimer);
+        greetingDelayTimer = 0;
+        scheduleGreeting(GREETING_DELAY_MS);
+      }
     }
 
     function syncModal() {

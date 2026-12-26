@@ -5,12 +5,17 @@
   var POSTER_SRC = '/assets/img/vmg-home-intro-poster.webp?v=20260916a';
   var FALLBACK_SRC = '/assets/img/vmg-home-intro-fallback.webp?v=20260916a';
   var LOGO_SRC = '/assets/img/vmg-combined-logo.png';
-  var VIDEO_READY_MS = 1600;
+  var VIDEO_READY_MS = 1200;
   var VIDEO_START_TOLERANCE = 0.08;
-  var VIDEO_HANDOFF_AT = 2.90;
+  var VIDEO_RATE = 1.5;
+  var VIDEO_480_SRC = '/assets/video/vmg-home-intro-480p.mp4?v=20261226';
+  function introVideoSource() {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 1.5)) ? VIDEO_480_SRC : VIDEO_SRC;
+  }
   var VIDEO_SAFETY_MS = 6500;
   // Bound the entire intro, including stalled fallback downloads or media decoding.
-  var INTRO_MAX_MS = 8500;
+  var INTRO_MAX_MS = 6500;
   var FALLBACK_DURATION_MS = 2900;
   var MOVE_MS = 460;
   var HANDOFF_EASING = 'cubic-bezier(.22,1,.36,1)';
@@ -272,6 +277,8 @@
     video.defaultMuted = true;
     video.playsInline = true;
     video.preload = 'auto';
+    video.defaultPlaybackRate = VIDEO_RATE;
+    video.playbackRate = VIDEO_RATE;
     video.controls = false;
     video.disablePictureInPicture = true;
     video.removeAttribute('autoplay');
@@ -291,7 +298,7 @@
       var watchFrame = function (_, metadata) {
         if (!state || state.introMode !== 'video' || state.finishing) return;
         var mediaTime = metadata && typeof metadata.mediaTime === 'number' ? metadata.mediaTime : video.currentTime;
-        if (mediaTime >= VIDEO_HANDOFF_AT) {
+        if (Number.isFinite(video.duration) && mediaTime >= video.duration - 0.035) {
           state.videoHandoffFrameId = 0;
           handoff();
           return;
@@ -309,7 +316,7 @@
 
     state.videoHandoffTimer = window.setInterval(function () {
       if (!state || state.introMode !== 'video' || state.finishing) return;
-      if (video.currentTime >= VIDEO_HANDOFF_AT) handoff();
+      if (Number.isFinite(video.duration) && video.currentTime >= video.duration - 0.035) handoff();
     }, 40);
   }
 
@@ -438,6 +445,7 @@
   function playPreparedVideo() {
     if (!state || state.introMode !== 'pending' || !state.video) return;
     var video = state.video;
+    video.playbackRate = VIDEO_RATE;
     state.preparing = false;
     state.playAttempts += 1;
     state.playResolved = false;
@@ -580,7 +588,7 @@
     video.className = 'vmg-home-intro-video vmg-home-intro-media';
     configureVideo(video);
     var source = document.createElement('source');
-    source.src = VIDEO_SRC;
+    source.src = introVideoSource();
     source.type = 'video/mp4';
     video.appendChild(source);
     root.insertBefore(video, proxy);

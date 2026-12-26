@@ -8,6 +8,12 @@
     'website-feedback': 'feedback_form',
     'trade-updates-subscription': 'subscription_form'
   };
+  var routes = {
+    main: 'CONTACT US MESSAGES',
+    popup: 'OPENING POP-UP MESSAGES',
+    'website-feedback': 'FEEDBACK',
+    'trade-updates-subscription': 'Trade Updates Subscription'
+  };
   var previewHost = 'feature-vmg-chatbot-strobi-p.vashudevan.pages.dev';
   var apiRequest;
   var unavailable = 'Security verification is temporarily unavailable. Please try again.';
@@ -119,6 +125,17 @@
     }).then(function (body) {
       if (!body || body.success !== true || body.accepted === false || (preview && body.preview !== true)) {
         throw new Error((body && body.message) || 'The server did not confirm your submission. Please try again.');
+      }
+      if (!preview) {
+        var routeMatches = body.routedTo === routes[data.source] ||
+          (data.source === 'trade-updates-subscription' && body.routedTo === 'NEWSLETTER');
+        var written = routeMatches && Number.isInteger(body.row) && body.row > 0 &&
+          body.written !== false && body.duplicate !== true;
+        var alreadySubscribed = data.source === 'trade-updates-subscription' &&
+          routeMatches && body.duplicate === true && body.written === false;
+        if (!written && !alreadySubscribed) {
+          throw new Error('The server did not confirm that your submission was saved. Please contact VMG if this continues.');
+        }
       }
       return body;
     });
