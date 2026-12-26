@@ -80,6 +80,30 @@ export async function onRequestGet(context) {
   rewriter.on('script[src]', { element(element) { refreshAsset(element, 'src'); } });
   rewriter.on('link[rel="stylesheet"][href]', { element(element) { refreshAsset(element, 'href'); } });
   if (production) return rewriter.transform(response);
+
+  // Preview-only brochure feedback. Keep the native links and browser download flow.
+  rewriter.on('body', { element(body) {
+    body.append(`<style>
+      .vmg-brochure-status{position:fixed;z-index:2147483000;top:max(12px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);max-width:calc(100vw - 32px);display:flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #314455;border-radius:999px;background:#0b1b2c;color:#fff;box-shadow:0 5px 18px #07121f33;font:500 13px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+      .vmg-brochure-status.is-visible{opacity:1;transform:translate(-50%,0)}
+      .vmg-brochure-status-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#d3a16b}
+      @media(prefers-reduced-motion:reduce){.vmg-brochure-status{transition:none}}
+    </style><script>
+      (function(){
+        var node,timer;
+        document.addEventListener('click',function(event){
+          if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+          var link=event.target.closest('a[href]');
+          if(!link)return;
+          var url;try{url=new URL(link.href,location.href)}catch(e){return}
+          if(url.origin!==location.origin||!/(?:brochure|company-profile).*\\.pdf$/i.test(url.pathname))return;
+          if(!node){node=document.createElement('div');node.className='vmg-brochure-status';node.setAttribute('role','status');node.setAttribute('aria-live','polite');var dot=document.createElement('span');dot.className='vmg-brochure-status-dot';dot.setAttribute('aria-hidden','true');node.appendChild(dot);node.appendChild(document.createElement('span'));document.body.appendChild(node)}
+          node.lastChild.textContent=link.hasAttribute('download')?'Starting brochure download…':'Opening brochure…';
+          node.classList.add('is-visible');clearTimeout(timer);timer=setTimeout(function(){node.classList.remove('is-visible')},3200);
+        });
+      })();
+    </script>`, {html:true});
+  }});
   rewriter.on('img.vmg-header-logo-combined', {
     element(image) {
       if (image.getAttribute('src') === '/assets/img/vmg-combined-logo.png') {
