@@ -65,6 +65,8 @@
       '.opening-popup-submit:disabled{background:#e9ebef!important;color:#98a2b3!important;box-shadow:none!important}',
       '@media(max-width:430px){.opening-popup-brand{margin-bottom:12px;padding-bottom:11px}.opening-popup-brand-logo{max-width:238px;height:auto;margin-bottom:8px}.opening-popup-contact-row{gap:7px;font-size:10.25px}.opening-popup-contact-item{gap:4px}.opening-popup-contact-item svg{width:15px;height:15px;flex-basis:15px}.opening-popup-contact-separator{height:15px}}',
       '@media(max-width:360px){.opening-popup-contact-row{font-size:9.7px;gap:5px}.opening-popup-contact-item{gap:3px}}',
+      '@media(max-width:720px){.opening-popup-overlay.vmg-popup-home-sheet{display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important}.vmg-popup-home-sheet .opening-popup-card.vmg-premium-card{box-sizing:border-box;width:100%!important;max-width:none!important;max-height:calc(100dvh - 28px)!important;overflow:auto;margin:0!important;border-radius:14px 14px 0 0!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important;animation:vmgHomeSheetIn 360ms cubic-bezier(.22,1,.36,1) forwards}.vmg-popup-home-sheet .opening-popup-card.vmg-premium-card.is-closing{animation:vmgHomeSheetOut 380ms cubic-bezier(.4,0,1,1) forwards}@keyframes vmgHomeSheetIn{from{opacity:1;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}@keyframes vmgHomeSheetOut{from{opacity:1;transform:translateY(0)}to{opacity:1;transform:translateY(100%)}}}',
+      '@media(max-width:720px) and (prefers-reduced-motion:reduce){.vmg-popup-home-sheet .opening-popup-card.vmg-premium-card,.vmg-popup-home-sheet .opening-popup-card.vmg-premium-card.is-closing{animation:none!important;opacity:1!important;transform:none!important}}',
       '@media(prefers-reduced-motion:reduce){.opening-popup-overlay.vmg-premium-overlay{animation:vmgPopupBackdropIn 120ms linear forwards}.opening-popup-overlay.vmg-premium-overlay.is-closing{animation:vmgPopupBackdropOut 120ms linear forwards}.opening-popup-card.vmg-premium-card{animation:vmgPopupFadeIn 120ms linear forwards;transform:none!important}.opening-popup-card.vmg-premium-card.is-closing{animation:vmgPopupFadeOut 120ms linear forwards;transform:none!important}@keyframes vmgPopupFadeIn{from{opacity:0}to{opacity:1}}@keyframes vmgPopupFadeOut{from{opacity:1}to{opacity:0}}}'
     ].join('');
     document.head.appendChild(style);
@@ -322,7 +324,7 @@
     ensureStyles();
 
     var overlay = document.createElement('div');
-    overlay.className = 'opening-popup-overlay vmg-premium-overlay';
+    overlay.className = 'opening-popup-overlay vmg-premium-overlay' + (isHomePage() ? ' vmg-popup-home-sheet' : '');
     overlay.setAttribute('aria-hidden', 'false');
 
     var card = document.createElement('div');
