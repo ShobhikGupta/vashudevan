@@ -70,12 +70,12 @@ export async function onRequestGet(context) {
     }
   }
   // Refresh only the shared assets changed in this release.
-  const urgentAssets = new Set(['config.js','vmg-popup-security.js','vmg-popup-premium.js','vmg-chatbot-controller.js','vmg-chatbot.css','vmg-footer.css','vmg-home-intro.js','vmg-catalogue-v2.js','vmg-catalogue-v2.css','vmg-inset-mobile-nav.css','vmg-mobile-search.js','main.js','vmg-approach.js','contact-page-shell.js']);
+  const urgentAssets = new Set(['vmg-submit-state.js','vmg-submit-state.css','vmg-feedback.js','vmg-footer.js','contact-form-v2.js','config.js','vmg-popup-security.js','vmg-popup-premium.js','vmg-chatbot-controller.js','vmg-chatbot.css','vmg-footer.css','vmg-home-intro.js','vmg-catalogue-v2.js','vmg-catalogue-v2.css','vmg-inset-mobile-nav.css','vmg-mobile-search.js','main.js','vmg-approach.js','contact-page-shell.js']);
   function refreshAsset(element, attribute) {
     const value = element.getAttribute(attribute);
     if (!value || !/^\/assets\/(js|css)\//.test(value)) return;
     const path = value.split('?')[0];
-    if (urgentAssets.has(path.split('/').pop())) element.setAttribute(attribute, path + '?v=20261226-mobile3');
+    if (urgentAssets.has(path.split('/').pop())) element.setAttribute(attribute, path + '?v=20261226-mobile4');
   }
   rewriter.on('script[src]', { element(element) { refreshAsset(element, 'src'); } });
   rewriter.on('link[rel="stylesheet"][href]', { element(element) { refreshAsset(element, 'href'); } });

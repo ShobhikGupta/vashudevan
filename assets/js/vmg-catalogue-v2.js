@@ -34,19 +34,20 @@ function showUnavailablePhoto(img) {
   img.replaceWith(tile);
 }
 
-function picture(p, s) {
+function picture(p, s, options) {
+  options = options || {};
   const img = el('img');
   img.classList.add('vmg-image-pending');
   img.addEventListener('load', () => img.classList.remove('vmg-image-pending'));
   const primary = s ? s.image : p.icon;
   const original = primary?.includes('/minerals/') && primary.endsWith('.webp') ? primary.replace(/\.webp$/, '.png') :
     primary?.includes('/brass-optimized/') ? primary.replace('/brass-optimized/', '/BRASS/').replace(/\.webp$/, '.jpg') : null;
-  const candidates = [primary, original, s?.fallbackImage].filter((path, index, paths) => typeof path === 'string' && path.trim() && paths.indexOf(path) === index);
+  const candidates = [options.preferred, primary, original, s?.fallbackImage].filter((path, index, paths) => typeof path === 'string' && path.trim() && paths.indexOf(path) === index);
   img.alt = (s ? s.name : title(p)) + ((p.division === 'minerals' || p.slug === 'ingots') ? ' — representative reference image' : '');
-  img.loading = 'lazy';
+  img.loading = options.eager ? 'eager' : 'lazy';
   img.decoding = 'async';
   img.referrerPolicy = 'no-referrer';
-  const testCard = previewPhotoTest && s ? ++previewPhotoCount : 0;
+  const testCard = previewPhotoTest && s && !options.eager ? ++previewPhotoCount : 0;
   if (testCard === 2) candidates.splice(0, candidates.length, 'data:image/png;base64,AAAA');
   let attempt = 0;
   let retried = false;
@@ -654,8 +655,10 @@ const list=nav.querySelector(':scope > ul'),drill=el('div','vmg-mobile-drill');
 }
 // One shared intent selector for all existing product quotation links.
 /* The same selected-product card is rendered for both enquiry channels. */
-function fillEnquirySummary(summary,name,category,p,material){
- const im=p&&material?picture(p,material):el('img');
+function fillEnquirySummary(summary,name,category,p,material,trigger){
+ const cardImage=trigger?.closest('article,figure')?.querySelector('img');
+ const preferred=cardImage && cardImage.complete && cardImage.naturalWidth ? cardImage.currentSrc : null;
+ const im=p&&material?picture(p,material,{eager:true,preferred}):el('img');
  if(!p||!material){im.src='/assets/img/LOGO.png';im.alt='';im.style.objectFit='contain';}
  im.loading='eager';im.alt='';
  const copy=el('div');copy.append(el('strong','vmg-c2-quote-material',name),el('span','vmg-c2-quote-category',category));summary.replaceChildren(im,copy);
@@ -743,7 +746,7 @@ function initQuoteIntent(){
   if(!waCurrent)return;
   const {p,s}=waCurrent,heading=el('h2',null,'WhatsApp Enquiry');heading.id='vmg-wa-title';
   const top=el('div','vmg-c2-quote-top'),close=button('','vmg-c2-quote-close');close.setAttribute('aria-label','Close WhatsApp enquiry');close.append(c2Icon('close'));close.onclick=()=>waDialog.close();top.append(heading,close);
-  const summary=el('div','vmg-wa-summary');fillEnquirySummary(summary,s.name,divName(p)+' / '+title(p),p,s);
+  const summary=el('div','vmg-wa-summary');fillEnquirySummary(summary,s.name,divName(p)+' / '+title(p),p,s,waTrigger);
   const stage=el('div','vmg-wa-stage');waDialog.replaceChildren(top,summary,stage);
   const choose=()=>{
    stage.replaceChildren(el('p','vmg-c2-quote-prompt','What would you like to do?'));

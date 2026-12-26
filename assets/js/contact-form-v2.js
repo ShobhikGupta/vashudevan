@@ -646,9 +646,9 @@
       if (!window.VMGFormSecurity) throw new Error('Security verification is temporarily unavailable. Please try again.');
       return window.VMGFormSecurity.submit(form, data, turnstileHost);
     }).then(function(result){
-      setSubmitState('success');
-      showResult(result.preview ? window.VMGFormSecurity.previewMessage : 'Thank you! Your message has been sent.', 'success');
-      resetSuccess(); showSuccessGlow();
+      setSubmitState(result.preview ? 'verified' : 'success');
+      showResult(result.preview ? window.VMGFormSecurity.previewMessage : 'Thank you! Your message has been sent.', result.preview ? '' : 'success');
+      resetSuccess(); if (!result.preview) showSuccessGlow();
       window.setTimeout(function(){ setSubmitState('idle'); }, 1800);
     }).catch(function(error){
       setSubmitState('error'); showResult(error && error.message ? error.message : 'Unable to send your message. Please try again.', 'error');

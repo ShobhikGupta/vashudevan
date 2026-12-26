@@ -1058,3 +1058,7 @@ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.v
  body>#vmg-c2-products-menu:not([hidden]){animation:vmgC2Sheet .28s cubic-bezier(.22,1,.36,1) both!important}
  .vmg-c2-catalogue-drawer[open]:not(.is-closing){animation:vmgC2DrawerIn .28s cubic-bezier(.22,1,.36,1) both!important}
 }
+
+/* Match the image slot when an enquiry photo cannot be retrieved. */
+.vmg-wa-summary>.vmg-photo-unavailable{width:54px!important;height:48px!important;min-height:48px!important;flex:none;font-size:8px!important;border-radius:5px;overflow:hidden}
+.vmg-wa-summary>.vmg-photo-unavailable>span{font-size:17px!important}

@@ -269,7 +269,7 @@
 
     security.submit(form, payload).then(function (result) {
       setStatus(result.preview ? security.previewMessage : 'Thank you. Your feedback has been sent.', 'is-success');
-      submitState(submitButton, 'success');
+      submitState(submitButton, result.preview ? 'verified' : 'success');
       resetForm();
       window.setTimeout(closeDrawer, 1300);
       window.setTimeout(function () { submitState(submitButton, 'idle'); }, 1400);

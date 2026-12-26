@@ -266,7 +266,8 @@
       }
 
       form.dataset.submitting = 'true';
-      button.disabled = true;
+      if (window.VMGSubmitState) window.VMGSubmitState.set(button, 'loading');
+      else button.disabled = true;
       success.classList.remove('is-success');
       success.style.display = 'block';
       success.textContent = 'Verifying securely…';
@@ -297,6 +298,7 @@
         clearTimer('reopen');
         success.classList.add('is-success');
         success.textContent = result.preview ? security.previewMessage : 'Thank you! Your details have been submitted.';
+        if (window.VMGSubmitState) window.VMGSubmitState.set(button, result.preview ? 'verified' : 'success');
         window.setTimeout(function () { if (active && active.card === card) closePopup(); }, 1400);
       }).catch(function (error) {
         if (!card.isConnected) return;

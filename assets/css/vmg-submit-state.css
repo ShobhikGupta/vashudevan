@@ -74,3 +74,7 @@
   .vmg-submit-state.is-submitting::after,
   .vmg-submit-state.is-success::after { display: none !important; }
 }
+
+/* The newsletter's copper spinner and check apply to every form, including disabled buttons. */
+.vmg-submit-state:is(.is-submitting,.is-success){background:#b87943!important;border-color:#b87943!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){.vmg-submit-state:is(.is-submitting,.is-success){color:#fff!important}}

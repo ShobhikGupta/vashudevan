@@ -136,8 +136,8 @@
       }
 
       submitting=true;
-      button.disabled=true;
-      button.textContent='Sending…';
+      if(window.VMGSubmitState) window.VMGSubmitState.set(button,'loading');
+      else { button.disabled=true; button.textContent='Sending…'; }
       status.textContent='Sending subscription request…';
 
       security.submit(form,{
@@ -147,16 +147,17 @@
       }).then(function(result){
           status.textContent=result.preview ? security.previewMessage : 'Thank you. Your subscription request was sent.';
           status.classList.add('is-success');
+          if(window.VMGSubmitState) { window.VMGSubmitState.set(button,result.preview ? 'verified' : 'success'); window.VMGSubmitState.idleAfter(button,1300); }
           form.reset();
         })
         .catch(function(error){
           status.textContent=error.message || 'Could not send the request. Please try again.';
           status.classList.add('is-error');
+          if(window.VMGSubmitState) window.VMGSubmitState.set(button,'error');
         })
         .finally(function(){
           submitting=false;
-          button.disabled=false;
-          button.textContent='Subscribe';
+          if(!window.VMGSubmitState) { button.disabled=false; button.textContent='Subscribe'; }
         });
     });
   }

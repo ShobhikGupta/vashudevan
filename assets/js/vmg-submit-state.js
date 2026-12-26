@@ -35,7 +35,7 @@
     document.head.appendChild(script);
   }
   load('/assets/js/vmg-country-phone.js?v=20260905a', 'data-vmg-country-phone');
-  load('/assets/js/vmg-popup-premium.js?v=20261210-turnstile', 'data-vmg-popup-premium');
+  load('/assets/js/vmg-popup-premium.js?v=20261226-mobile4', 'data-vmg-popup-premium');
 })();
 
 (function () {
@@ -83,12 +83,12 @@
       return;
     }
 
-    if (state === 'success') {
+    if (state === 'success' || state === 'verified') {
       button.classList.add('is-success');
       button.disabled = true;
       button.setAttribute('aria-busy', 'false');
-      button.setAttribute('aria-label', 'Sent');
-      if (reducedMotion.matches) button.textContent = '✓ Sent';
+      button.setAttribute('aria-label', state === 'verified' ? 'Preview verified; nothing sent' : 'Sent');
+      if (reducedMotion.matches) button.textContent = state === 'verified' ? '✓ Verified' : '✓ Sent';
       return;
     }
 
@@ -130,7 +130,7 @@
     var observer = new MutationObserver(function () {
       var text = (status.textContent || '').trim();
       if (status.classList.contains('is-success') && text) {
-        set(button, 'success');
+        set(button, /^Preview verification passed/i.test(text) ? 'verified' : 'success');
         idleAfter(button, 1300);
       } else if (status.classList.contains('is-error') && text) {
         set(button, 'error');
@@ -160,7 +160,7 @@
       var successObserver = new MutationObserver(function () {
         var style = window.getComputedStyle(success);
         var visible = style.display !== 'none' && style.visibility !== 'hidden' && (success.textContent || '').trim();
-        if (visible && success.classList.contains('is-success')) set(button, 'success');
+        if (visible && success.classList.contains('is-success')) set(button, /^Preview verification passed/i.test(success.textContent.trim()) ? 'verified' : 'success');
       });
       successObserver.observe(success, { attributes: true, childList: true, characterData: true, subtree: true });
     }
