@@ -164,7 +164,8 @@
         {
           "slug": "new-pro-mlc-tough-taboo",
           "name": "New Pro MLC (TOUGH TABOO)",
-          "image": "/assets/img/products/aluminum/new_pro_mlc_tough_taboo.png",
+          "image": "/assets/img/products/aluminum/new_pro_mlc_tough_taboo.webp",
+          "fallbackImage": "/assets/img/products/aluminum/new_pro_mlc_tough_taboo.png",
           "industries": [
             "metals-recycling"
           ]
