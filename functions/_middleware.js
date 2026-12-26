@@ -75,7 +75,7 @@ export async function onRequestGet(context) {
     const value = element.getAttribute(attribute);
     if (!value || !/^\/assets\/(js|css)\//.test(value)) return;
     const path = value.split('?')[0];
-    if (urgentAssets.has(path.split('/').pop())) element.setAttribute(attribute, path + '?v=20261226-mobile4');
+    if (urgentAssets.has(path.split('/').pop())) element.setAttribute(attribute, path + '?v=20261226-mobile5');
   }
   rewriter.on('script[src]', { element(element) { refreshAsset(element, 'src'); } });
   rewriter.on('link[rel="stylesheet"][href]', { element(element) { refreshAsset(element, 'href'); } });

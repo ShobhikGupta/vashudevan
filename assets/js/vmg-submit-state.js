@@ -35,7 +35,7 @@
     document.head.appendChild(script);
   }
   load('/assets/js/vmg-country-phone.js?v=20260905a', 'data-vmg-country-phone');
-  load('/assets/js/vmg-popup-premium.js?v=20261226-mobile4', 'data-vmg-popup-premium');
+  load('/assets/js/vmg-popup-premium.js?v=20261226-mobile5', 'data-vmg-popup-premium');
 })();
 
 (function () {
