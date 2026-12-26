@@ -58,6 +58,17 @@
     // contact-form-v2.js becomes the sole Contact form owner below.
     form.dataset.vmgReliabilityBound = 'true';
     window.VMG_CONTACT_FORM_MANAGED = true;
+    // Fail closed if the active secure controller cannot load. Never let the
+    // browser perform a native GET with the customer's contact details.
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      if(form.dataset.vmgV2Bound !== 'true'){
+        event.stopImmediatePropagation();
+        var status = form.querySelector('#form-result');
+        if(status)status.textContent='Secure enquiry form is still loading. Please try again shortly.';
+      }
+    }, true);
+
 
     var rows = form.querySelectorAll('.form-row');
     var phone = form.querySelector('#contact');
@@ -105,6 +116,28 @@
     if (window.VMGCountryPhone) loadV2();
     else ensureScript('/assets/js/vmg-country-phone.js?v=20260905a', 'data-vmg-country-phone-contact', loadV2);
   }
+
+  // Keep the existing contact grid; each copy control belongs to its own value.
+  document.querySelectorAll('.vmg-contact-info-column').forEach(function(column){
+    function attach(target,value,label) {
+      var row=document.createElement('span');row.className='vmg-contact-copy-row';
+      target.before(row);row.appendChild(target);
+      var btn=document.createElement('button');btn.type='button';btn.className='vmg-contact-copy';
+      btn.setAttribute('aria-label','Copy '+label);btn.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span>';
+      row.appendChild(btn);var timer;
+      btn.addEventListener('click',async function(){
+        try {if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value);
+          btn.querySelector('span').textContent='Copied';btn.setAttribute('aria-label',label+' copied');
+        } catch(_) {btn.querySelector('span').textContent='Try again';}
+        clearTimeout(timer);timer=setTimeout(function(){btn.querySelector('span').textContent='Copy';btn.setAttribute('aria-label','Copy '+label);},1800);
+      });
+    }
+    column.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]').forEach(function(a){
+      attach(a,a.textContent.trim(),a.href.startsWith('tel:')?'phone number':'email address');
+    });
+    var address=column.querySelector('p:has(.vmg-address-part)');
+    if(address){var value=address.textContent.trim();var inner=document.createElement('span');while(address.firstChild)inner.appendChild(address.firstChild);address.appendChild(inner);attach(inner,value,'office address');}
+  });
 
   var leftCard = document.querySelector('.contact-info-left');
   var rightCard = document.querySelector('.contact-form-new');

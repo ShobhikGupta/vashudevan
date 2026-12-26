@@ -434,3 +434,18 @@ html body .site-header.vmg-econship-header #site-nav .vmg-drill-links>a{display:
    html body .site-header.vmg-econship-header #site-nav .vmg-mobile-drill:not(.is-leaving) .vmg-drill-links>a:nth-child(n+4){animation-delay:185ms}
  }
 }
+
+/* Fill tall phone menus without leaving unused space below the brochure. Short
+   screens retain native scrolling, with the brochure inside the lower grid row. */
+@media(max-width:991px){
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]>ul{
+  min-height:0!important;justify-content:space-between!important;
+  padding-bottom:clamp(7px,1.4dvh,14px)!important
+ }
+ html body .site-header.vmg-econship-header #site-nav.site-nav[data-vmg-reveal]>ul>li.vmg-mobile-feedback-item{
+  margin-top:clamp(8px,1.5dvh,16px)!important;padding-top:clamp(6px,1.2dvh,12px)!important
+ }
+ html body .site-header.vmg-econship-header #site-nav .vmg-fullscreen-menu-footer{
+  align-self:end!important;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important
+ }
+}

@@ -35,14 +35,14 @@
       }
       const name=sub?sub.name:title(p),article=el('article','home-product-tile'),a=el('a'),figure=el('figure'),img=el('img'),caption=el('figcaption',null,name);
       a.href=sub?core.materialURL(p,sub):p.url;a.setAttribute('aria-label',(sub?'View ':'View category ')+name);
-      const candidates=[sub?.image,sub?.fallbackImage,p.icon,...p.subproducts.flatMap(s=>[s.image,s.fallbackImage])].filter((v,i,a)=>typeof v==='string'&&v&&a.indexOf(v)===i);
+      const src=sub?sub.image:p.icon;const original=src?.includes('/minerals/')&&src.endsWith('.webp')?src.replace(/\.webp$/,'.png'):src?.includes('/brass-optimized/')?src.replace('/brass-optimized/','/BRASS/').replace(/\.webp$/,'.jpg'):null;const candidates=[src,original,sub?.fallbackImage].filter((v,i,a)=>typeof v==='string'&&v&&a.indexOf(v)===i);
       let attempt=0;img.alt=name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
       img.addEventListener('error',()=>{attempt++;if(candidates[attempt])img.src=candidates[attempt];else img.style.visibility='hidden';});
       if(candidates.length)img.src=candidates[0];
       figure.append(img,caption);a.append(figure);article.append(a);return article;
     }
     function stop(){clearTimeout(timer);timer=0;}
-    function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&!motion.matches;}
+    function eligible(){return visible&&!paused&&!hovered&&!interacting&&!focusInside&&!document.hidden&&(!motion.matches||window.VMGMotion?.allowed());}
     function schedule(){stop();const list=[views.get(cp),views.get(pp)].filter(v=>v?.ready&&v.scrollable);if(eligible()&&list.length&&!Array.from(views.values()).some(v=>v.dragging))timer=setTimeout(()=>{list.forEach(v=>step(v,1));schedule();},1600);}
     function pauseBriefly(){interacting=true;stop();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{interacting=false;schedule();},2200);}
     // A short presentation-only buffer at each end lets the strip move in
@@ -104,7 +104,7 @@
     function go(view,n){
       if(!view.count||!view.scrollable)return;
       if(!view.ready)prepare(view);
-      jump(view,view.buffer+mod(n,view.count),motion.matches?'instant':'smooth');
+      jump(view,view.buffer+mod(n,view.count),motion.matches&&!window.VMGMotion?.allowed()?'instant':'smooth');
     }
     function step(view,dir){
       if(!view||!view.ready||!view.scrollable)return;
@@ -112,7 +112,7 @@
       const positions=offsets(view);
       if(!positions.length)return;
       if(!view.buffer){go(view,index(view,positions)+dir);return;}
-      jump(view,physicalIndex(view,positions)+dir,motion.matches?'instant':'smooth');
+      jump(view,physicalIndex(view,positions)+dir,motion.matches&&!window.VMGMotion?.allowed()?'instant':'smooth');
     }
     function sync(view){
       if(view.panel.hidden||!view.track.clientWidth||!view.ready)return;
@@ -180,7 +180,7 @@
       area.addEventListener('focusin',()=>{focusInside=!!area.querySelector(':focus-visible');if(focusInside)stop();else schedule();});
       area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget)){focusInside=false;schedule();}});
     }
-    document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);
+    document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);document.addEventListener('vmg:content-motion-change',schedule);
     if('IntersectionObserver'in window){const states=new Map();const observer=new IntersectionObserver(entries=>{entries.forEach(e=>states.set(e.target,e.isIntersecting&&e.intersectionRatio>=.25));visible=!!states.get(section)||!!states.get(industrySection);schedule();},{threshold:[0,.25]});observer.observe(section);if(industrySection)observer.observe(industrySection);}else visible=true;
     // Keep static content usable until the canonical catalogue resolves.
     load();

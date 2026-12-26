@@ -1,3 +1,23 @@
+/* Optional, site-only continuous motion for users who explicitly choose it.
+   OS reduced-motion remains respected for other animations and transitions. */
+(function(){
+ const media=matchMedia('(prefers-reduced-motion: reduce)');let selected=false;
+ try{selected=localStorage.getItem('vmg-content-motion')==='play'}catch(_){}
+ const on=()=>!media.matches||selected;
+ window.VMGMotion={allowed:on};
+ function update(){document.documentElement.classList.toggle('vmg-content-motion-opt-in',media.matches&&selected);
+   document.querySelectorAll('[data-vmg-motion-toggle]').forEach(b=>{b.hidden=!media.matches;b.textContent=selected?'Pause movement':'Play movement';b.setAttribute('aria-pressed',String(selected));});
+   document.dispatchEvent(new Event('vmg:content-motion-change'));}
+ function mount(){const rail=document.querySelector('.vmg-location-rail')||document.querySelector('.vmg-footer-mini-links');if(!rail)return;
+   if(rail.querySelector('[data-vmg-motion-toggle]'))return;
+   const b=document.createElement('button');b.type='button';b.className='vmg-content-motion-toggle';b.dataset.vmgMotionToggle='true';
+   b.addEventListener('click',()=>{selected=!selected;try{localStorage.setItem('vmg-content-motion',selected?'play':'pause')}catch(_){}update();});
+   if(rail.matches('ul')){const li=document.createElement('li');li.append(b);rail.append(li);li.hidden=!media.matches;media.addEventListener?.('change',()=>li.hidden=!media.matches);}else rail.append(b);
+   update();}
+ const style=document.createElement('style');style.textContent='.vmg-content-motion-toggle{flex:none;align-self:center;border:1px solid #ae916f;border-radius:5px;background:transparent;color:inherit;font:600 10px/1.2 Manrope,Arial,sans-serif;padding:4px 7px;min-height:26px;cursor:pointer;white-space:nowrap}.vmg-content-motion-toggle[hidden]{display:none!important}@media(min-width:769px){html.vmg-content-motion-opt-in .vmg-location-rail .country-ticker-track{animation:vmgOptionalMarketScroll 60s linear infinite!important}html.vmg-content-motion-opt-in .vmg-location-rail .country-ticker:focus-within .country-ticker-track{animation-play-state:paused!important}}@keyframes vmgOptionalMarketScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}';document.head.append(style);
+ media.addEventListener?.('change',update);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+ update();
+})();
 /* VMG shared search core: synchronous, available before all search consumers. */
 window.VMGSearchCore=(function coreFactory(){
  const normalize=v=>String(v??'').toLowerCase().replace(/aluminium/g,'aluminum').replace(/non[\s-]?ferrous/g,'nonferrous').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
@@ -139,8 +159,8 @@ window.VMGSearchCore=(function coreFactory(){
   }
   loadStylesheet('/assets/css/vmg-header-desk.css?v=20261220-review3','data-vmg-header-desk-css');
   loadScript('/assets/js/vmg-header-desk.js?v=20261220-review3','data-vmg-header-desk-js');
-  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261220-bot4', 'data-vmg-catalogue-v2-css');
-  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261222-photo5', 'data-vmg-catalogue-v2-js');
+  loadStylesheet('/assets/css/vmg-catalogue-v2.css?v=20261226-catalogue2', 'data-vmg-catalogue-v2-css');
+  loadScript('/assets/js/vmg-catalogue-v2.js?v=20261226-catalogue2', 'data-vmg-catalogue-v2-js');
   loadStylesheet('/assets/css/vmg-market-polish.css?v=20261209-ticker-slim2', 'data-vmg-market-polish');
   loadStylesheet('/assets/css/vmg-chatbot.css?v=20261226-urgent1', 'data-vmg-chatbot-styles');
   if (!document.querySelector('link[data-vmg-approach-style]')) { var approachStyle = document.createElement('link'); approachStyle.rel = 'stylesheet'; approachStyle.href = '/assets/css/vmg-approach.css?v=20261220-grid7'; approachStyle.setAttribute('data-vmg-approach-style','true'); document.head.appendChild(approachStyle); }
@@ -731,7 +751,7 @@ window.VMGSearchCore=(function coreFactory(){
  'use strict';
  // Reuse the pre-rendered stylesheet; older pages may still need the fallback.
  var style=document.querySelector('link[href*="vmg-inset-mobile-nav.css"]');
- var menuStyleHref='/assets/css/vmg-inset-mobile-nav.css?v=20261218-menu-motion2';
+ var menuStyleHref='/assets/css/vmg-inset-mobile-nav.css?v=20261226-menu2';
  if(!style){style=document.createElement('link');style.rel='stylesheet';style.href=menuStyleHref;document.head.appendChild(style);}
  else if(style.getAttribute('href')!==menuStyleHref){style.href=menuStyleHref;}
  function init(){

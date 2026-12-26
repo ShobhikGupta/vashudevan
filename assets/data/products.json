@@ -354,12 +354,12 @@
     {
       "slug": "brass",
       "name": "BRASS",
-      "icon": "/assets/img/products/BRASS/yellow_brass_honey.jpg",
+      "icon": "/assets/img/products/brass-optimized/yellow_brass_honey.webp",
       "subproducts": [
         {
           "slug": "pallu",
           "name": "(PALLU)",
-          "image": "/assets/img/products/BRASS/pallu.jpg",
+          "image": "/assets/img/products/brass-optimized/pallu.webp",
           "industries": [
             "metals-recycling"
           ]
@@ -367,7 +367,7 @@
         {
           "slug": "admiralty-brass-tubes-pales",
           "name": "Admiralty Brass Tubes (PALES)",
-          "image": "/assets/img/products/BRASS/admiralty_brass_tubes_pales.jpg",
+          "image": "/assets/img/products/brass-optimized/admiralty_brass_tubes_pales.webp",
           "industries": [
             "engineering-fabrication",
             "metals-recycling"
@@ -376,7 +376,7 @@
         {
           "slug": "alum-bronze-solids",
           "name": "Alum  Bronze Solids",
-          "image": "/assets/img/products/BRASS/alum_bronze_solids.jpg",
+          "image": "/assets/img/products/brass-optimized/alum_bronze_solids.webp",
           "industries": [
             "engineering-fabrication",
             "foundries",
@@ -386,7 +386,7 @@
         {
           "slug": "alum-bronze-turnings",
           "name": "Alum Bronze Turnings",
-          "image": "/assets/img/products/BRASS/alum_bronze_turnings.jpg",
+          "image": "/assets/img/products/brass-optimized/alum_bronze_turnings.webp",
           "industries": [
             "engineering-fabrication",
             "foundries",
@@ -396,7 +396,7 @@
         {
           "slug": "brass-auto-radiators-ocean",
           "name": "Brass Auto Radiators (OCEAN)",
-          "image": "/assets/img/products/BRASS/brass_auto_radiators_ocean.jpg",
+          "image": "/assets/img/products/brass-optimized/brass_auto_radiators_ocean.webp",
           "industries": [
             "automotive",
             "metals-recycling"
@@ -405,7 +405,7 @@
         {
           "slug": "clean-water-meter-shells",
           "name": "Clean Water Meter Shells",
-          "image": "/assets/img/products/BRASS/clean_water_meter_shells.jpg",
+          "image": "/assets/img/products/brass-optimized/clean_water_meter_shells.webp",
           "industries": [
             "metals-recycling"
           ]
@@ -413,7 +413,7 @@
         {
           "slug": "mn-bronze-solids",
           "name": "Mn Bronze Solids",
-          "image": "/assets/img/products/BRASS/mn_bronze_solids.jpg",
+          "image": "/assets/img/products/brass-optimized/mn_bronze_solids.webp",
           "industries": [
             "engineering-fabrication",
             "metals-recycling"
@@ -422,7 +422,7 @@
         {
           "slug": "propeller-scrap",
           "name": "Propeller Scrap",
-          "image": "/assets/img/products/BRASS/propeller_scrap.jpg",
+          "image": "/assets/img/products/brass-optimized/propeller_scrap.webp",
           "industries": [
             "engineering-fabrication",
             "metals-recycling"
@@ -431,7 +431,7 @@
         {
           "slug": "pump-barrel-brass",
           "name": "Pump Barrel Brass",
-          "image": "/assets/img/products/BRASS/pump_barrel_brass.jpg",
+          "image": "/assets/img/products/brass-optimized/pump_barrel_brass.webp",
           "industries": [
             "engineering-fabrication",
             "metals-recycling"
@@ -440,7 +440,7 @@
         {
           "slug": "red-brass-ebony",
           "name": "Red Brass (EBONY)",
-          "image": "/assets/img/products/BRASS/red_brass_ebony.jpg",
+          "image": "/assets/img/products/brass-optimized/red_brass_ebony.webp",
           "industries": [
             "foundries",
             "metals-recycling"
@@ -449,7 +449,7 @@
         {
           "slug": "yellow-brass-honey",
           "name": "Yellow Brass (HONEY)",
-          "image": "/assets/img/products/BRASS/yellow_brass_honey.jpg",
+          "image": "/assets/img/products/brass-optimized/yellow_brass_honey.webp",
           "industries": [
             "foundries",
             "metals-recycling"
@@ -970,12 +970,12 @@
       "name": "Ball Clay",
       "division": "minerals",
       "url": "/products/minerals/ball-clay/",
-      "icon": "/assets/img/products/minerals/ball-clay.png",
+      "icon": "/assets/img/products/minerals/ball-clay.webp",
       "subproducts": [
         {
           "slug": "ball-clay",
           "name": "Ball Clay",
-          "image": "/assets/img/products/minerals/ball-clay.png",
+          "image": "/assets/img/products/minerals/ball-clay.webp",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/ball-clay.svg",
@@ -990,12 +990,12 @@
       "name": "China Clay (Kaolin)",
       "division": "minerals",
       "url": "/products/minerals/china-clay/",
-      "icon": "/assets/img/products/minerals/china-clay-kutch.png",
+      "icon": "/assets/img/products/minerals/china-clay-kutch.webp",
       "subproducts": [
         {
           "slug": "calcined-kaolin",
           "name": "Calcined Kaolin",
-          "image": "/assets/img/products/minerals/calcined-kaolin.png",
+          "image": "/assets/img/products/minerals/calcined-kaolin.webp",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/calcined-kaolin.svg",
@@ -1007,7 +1007,7 @@
         {
           "slug": "china-clay-kutch",
           "name": "China Clay (Kaolin)",
-          "image": "/assets/img/products/minerals/china-clay-kutch.png",
+          "image": "/assets/img/products/minerals/china-clay-kutch.webp",
           "specification": "Kutch specification; technical data on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/china-clay-kutch.svg",
@@ -1019,7 +1019,7 @@
         {
           "slug": "hydrous-kaolin",
           "name": "Hydrous Kaolin",
-          "image": "/assets/img/products/minerals/hydrous-kaolin.png",
+          "image": "/assets/img/products/minerals/hydrous-kaolin.webp",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/hydrous-kaolin.svg",
@@ -1035,12 +1035,12 @@
       "name": "Manufactured Sand (M-Sand)",
       "division": "minerals",
       "url": "/products/minerals/m-sand/",
-      "icon": "/assets/img/products/minerals/m-sand.png",
+      "icon": "/assets/img/products/minerals/m-sand.webp",
       "subproducts": [
         {
           "slug": "m-sand",
           "name": "Manufactured Sand (M-Sand)",
-          "image": "/assets/img/products/minerals/m-sand.png",
+          "image": "/assets/img/products/minerals/m-sand.webp",
           "specification": "Grading and specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/m-sand.svg",
@@ -1055,12 +1055,12 @@
       "name": "Quartz",
       "division": "minerals",
       "url": "/products/minerals/quartz/",
-      "icon": "/assets/img/products/minerals/quartz-sand.png",
+      "icon": "/assets/img/products/minerals/quartz-sand.webp",
       "subproducts": [
         {
           "slug": "quartz-sand",
           "name": "Quartz Sand",
-          "image": "/assets/img/products/minerals/quartz-sand.png",
+          "image": "/assets/img/products/minerals/quartz-sand.webp",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/quartz-sand.svg",
@@ -1072,7 +1072,7 @@
         {
           "slug": "silica-flour",
           "name": "Silica Flour",
-          "image": "/assets/img/products/minerals/silica-flour.png",
+          "image": "/assets/img/products/minerals/silica-flour.webp",
           "specification": "Particle size and purity on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/silica-flour.svg",
@@ -1088,12 +1088,12 @@
       "name": "Silica Sand",
       "division": "minerals",
       "url": "/products/minerals/silica-sand/",
-      "icon": "/assets/img/products/minerals/silica-sand.png",
+      "icon": "/assets/img/products/minerals/silica-sand.webp",
       "subproducts": [
         {
           "slug": "construction-sand",
           "name": "Construction Sand",
-          "image": "/assets/img/products/minerals/construction-sand.png",
+          "image": "/assets/img/products/minerals/construction-sand.webp",
           "specification": "Construction grade; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/construction-sand.svg",
@@ -1104,7 +1104,7 @@
         {
           "slug": "dry-silica-sand",
           "name": "Dry Silica Sand",
-          "image": "/assets/img/products/minerals/dry-silica-sand.png",
+          "image": "/assets/img/products/minerals/dry-silica-sand.webp",
           "specification": "Dry supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/dry-silica-sand.svg",
@@ -1113,7 +1113,7 @@
         {
           "slug": "foundry-grade-sand",
           "name": "Foundry Grade Sand",
-          "image": "/assets/img/products/minerals/foundry-grade-sand.png",
+          "image": "/assets/img/products/minerals/foundry-grade-sand.webp",
           "specification": "35–80 mesh",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/foundry-grade-sand.svg",
@@ -1124,7 +1124,7 @@
         {
           "slug": "glass-grade-sand",
           "name": "Glass Grade Sand",
-          "image": "/assets/img/products/minerals/glass-grade-sand.png",
+          "image": "/assets/img/products/minerals/glass-grade-sand.webp",
           "specification": "Technical specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/glass-grade-sand.svg",
@@ -1135,7 +1135,7 @@
         {
           "slug": "washed-silica-sand",
           "name": "Washed Silica Sand",
-          "image": "/assets/img/products/minerals/washed-silica-sand.png",
+          "image": "/assets/img/products/minerals/washed-silica-sand.webp",
           "specification": "Washed supply; specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/washed-silica-sand.svg",
@@ -1144,7 +1144,7 @@
         {
           "slug": "wet-silica-sand",
           "name": "Wet Silica Sand",
-          "image": "/assets/img/products/minerals/wet-silica-sand.png",
+          "image": "/assets/img/products/minerals/wet-silica-sand.webp",
           "specification": "Moisture specification on request",
           "imageType": "Representative reference photograph; not a VMG sample",
           "fallbackImage": "/assets/img/products/minerals/wet-silica-sand.svg",

@@ -106,7 +106,12 @@
       vertical-align: top;
     }
   </style>
-</head>
+<style>
+.vmg-contact-copy-row{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0;width:100%}
+.vmg-contact-copy-row>:first-child{min-width:0;overflow-wrap:anywhere;flex:1 1 auto}
+.vmg-contact-copy{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:4px;background:transparent;border:1px solid #dce3e8;border-radius:6px;min-height:32px;padding:4px 7px;color:#596a77;font:600 11px/1.2 Manrope,Arial,sans-serif;cursor:pointer}
+.vmg-contact-copy:hover,.vmg-contact-copy:focus-visible{color:#93602f;border-color:#b88960}
+</style></head>
 
 <body>
   <header class="site-header vmg-econship-header" data-vmg-static-header="true" data-vmg-shell-v2="true">
@@ -194,7 +199,7 @@
     <section class="section vmg-contact-form-section" aria-labelledby="vmg-send-message">
       <div class="container vmg-contact-form-grid">
         <div class="contact-form-container">
-          <form class="contact-form-new" id="contact-form" novalidate>
+          <form class="contact-form-new" id="contact-form" method="post" novalidate>
             <div class="form-header">
               <h2 id="vmg-send-message">Send Us a Message</h2>
             </div>
@@ -559,8 +564,7 @@
 
   <script src="/assets/js/config.js?v=20261220-grid7"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.5.12/build/js/intlTelInput.min.js"></script>
-  <script src="/assets/js/contact-page-shell.js?v=20261210-turnstile"></script>
-  <script src="/assets/js/contact-form.js?v=20260904a"></script>
+  <script src="/assets/js/contact-page-shell.js?v=20261226-copy1"></script>
   <script src="/assets/js/vmg-mobile-search.js?v=20261220-grid7" defer></script>
 </body>
 

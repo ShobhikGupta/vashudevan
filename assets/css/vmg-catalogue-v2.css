@@ -1040,3 +1040,21 @@ body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-industry-control:not([hidden])+.v
  .vmg-c2-quote-dialog:not(.vmg-wa-dialog)[open]{animation:vmg-wa-sheet-in 360ms cubic-bezier(.22,1,.36,1) both}
 }
 @media(prefers-reduced-motion:reduce){.vmg-c2-quote-dialog[open]{animation:none!important}}
+
+/* Shared mobile category controls: clear icon, fixed touch target, and one menu surface. */
+@media(max-width:991px){
+ html body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-category-pills>.vmg-c2-browse{
+  width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;
+  background:#fff!important;color:#93602f!important;border:1px solid #d5c4b5!important;
+  border-radius:8px!important;box-shadow:4px 0 0 white,8px 0 8px -7px #0a172860!important
+ }
+ html body.vmg-c2-explorer #vmg-catalogue-v2 .vmg-c2-browse .vmg-c2-icon{width:18px!important;height:18px!important;stroke-width:1.8!important}
+ html body.vmg-c2-footer-sheet .site-header.vmg-econship-header{
+  transform:none!important;top:0!important;visibility:visible!important;pointer-events:auto!important;transition:none!important
+ }
+ html body.vmg-c2-footer-sheet .site-header.vmg-econship-header .vmg-nav-brand-row{visibility:visible!important;opacity:1!important;transform:none!important}
+}
+@media(max-width:991px) and (prefers-reduced-motion:no-preference){
+ body>#vmg-c2-products-menu:not([hidden]){animation:vmgC2Sheet .28s cubic-bezier(.22,1,.36,1) both!important}
+ .vmg-c2-catalogue-drawer[open]:not(.is-closing){animation:vmgC2DrawerIn .28s cubic-bezier(.22,1,.36,1) both!important}
+}

@@ -111,15 +111,15 @@ document.querySelectorAll('.home-trade-grid').forEach(track=>{
  const pos=card=>card.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft-(track.clientWidth-card.clientWidth)/2;
  const jump=(card,smooth=false)=>track.scrollTo({left:pos(card),behavior:smooth?'smooth':'instant'});
  const nearest=()=>[...track.children].reduce((best,c)=>Math.abs(pos(c)-track.scrollLeft)<Math.abs(pos(best)-track.scrollLeft)?c:best,track.firstElementChild);
- function schedule(){clearTimeout(timer);if(!active||!visible||held||paused||reduced.matches||document.hidden)return;timer=setTimeout(()=>{const next=nearest().nextElementSibling||cards[0];jump(next,true);schedule()},2600)}
+ function schedule(){clearTimeout(timer);if(!active||!visible||held||paused||(reduced.matches&&!window.VMGMotion?.allowed())||document.hidden)return;timer=setTimeout(()=>{const next=nearest().nextElementSibling||cards[0];jump(next,true);schedule()},2600)}
  function settleScroll(){clearTimeout(settle);if(!active||held)return;const n=nearest();if(n===cloneFirst)jump(cards[0]);else if(n===cloneLast)jump(cards.at(-1));}
  function clone(c){const n=c.cloneNode(true);n.setAttribute('aria-hidden','true');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));n.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);return n}
- function setup(){if(mobileApproach.matches&&!active){active=true;cloneLast=clone(cards.at(-1));cloneFirst=clone(cards[0]);track.prepend(cloneLast);track.append(cloneFirst);requestAnimationFrame(()=>{jump(cards[0]);schedule()})}else if(!mobileApproach.matches&&active){active=false;cloneFirst.remove();cloneLast.remove();track.scrollLeft=0;clearTimeout(timer)}pause.hidden=!active||reduced.matches}
+ function setup(){if(mobileApproach.matches&&!active){active=true;cloneLast=clone(cards.at(-1));cloneFirst=clone(cards[0]);track.prepend(cloneLast);track.append(cloneFirst);requestAnimationFrame(()=>{jump(cards[0]);schedule()})}else if(!mobileApproach.matches&&active){active=false;cloneFirst.remove();cloneLast.remove();track.scrollLeft=0;clearTimeout(timer)}pause.hidden=!active||(reduced.matches&&!window.VMGMotion?.allowed())}
  pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Resume automatic trade cards':'Pause automatic trade cards');schedule()};
  const hold=()=>{held=true;clearTimeout(timer)};const release=()=>{if(!held)return;held=false;clearTimeout(settle);settle=setTimeout(settleScroll,180);schedule()};
  track.addEventListener('touchstart',hold,{passive:true});track.addEventListener('touchend',release,{passive:true});track.addEventListener('touchcancel',release,{passive:true});track.addEventListener('pointerdown',hold,{passive:true});window.addEventListener('pointerup',release,{passive:true});window.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')release()},{passive:true});
  track.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(settleScroll,150)},{passive:true});
  track.addEventListener('focusin',()=>{paused=true;pause.textContent='Play';schedule()});document.addEventListener('visibilitychange',schedule);
  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:.25}).observe(track);else visible=true;
- mobileApproach.addEventListener('change',setup);reduced.addEventListener('change',()=>{setup();schedule()});setup();
+ mobileApproach.addEventListener('change',setup);reduced.addEventListener('change',()=>{setup();schedule()});document.addEventListener('vmg:content-motion-change',()=>{setup();schedule()});setup();
 });
