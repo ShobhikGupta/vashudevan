@@ -35,7 +35,7 @@
     document.head.appendChild(script);
   }
   load('/assets/js/vmg-country-phone.js?v=20260905a', 'data-vmg-country-phone');
-  load('/assets/js/vmg-popup-premium.js?v=20261226-mobile5', 'data-vmg-popup-premium');
+  load('/assets/js/vmg-popup-premium.js?v=20261226-mobile6', 'data-vmg-popup-premium');
 })();
 
 (function () {
@@ -107,6 +107,8 @@
   }
 
   function prepare(button) {
+    if (!button) return button;
+    if (originals.has(button)) return button;
     remember(button);
     button.setAttribute('aria-busy', 'false');
     return button;
